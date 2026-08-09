@@ -15,6 +15,7 @@ export default function DataSiswaUpdate() {
     nisn: '',
     full_name: '',
     class_name: '',
+    password: '',
     status: 'Aktif'
   });
 
@@ -44,6 +45,7 @@ export default function DataSiswaUpdate() {
           nisn: data.nisn || '',
           full_name: data.full_name || '',
           class_name: data.class_name || '',
+          password: data.password || '',
           status: data.status || 'Aktif'
         });
       }

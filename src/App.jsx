@@ -14,6 +14,22 @@ import DataSiswaCreate from './pages/nearschool/create';
 import DataSiswaUpdate from './pages/nearschool/update';
 import DataSiswaDelete from './pages/nearschool/delete';
 
+import DataSekolah from './pages/nearschool/DataSekolah';
+import DataGuru from './pages/nearschool/DataGuru';
+import Akademik from './pages/nearschool/Akademik';
+import Keuangan from './pages/nearschool/Keuangan';
+import PPDB from './pages/nearschool/PPDB';
+import Laporan from './pages/nearschool/Laporan';
+import Pengumuman from './pages/nearschool/Pengumuman';
+import Pengaturan from './pages/nearschool/Pengaturan';
+
+// CBT Modules
+import BankSoal from './pages/nearschool/cbt/BankSoal';
+import EditSoal from './pages/nearschool/cbt/EditSoal';
+import JadwalUjian from './pages/nearschool/cbt/JadwalUjian';
+import MonitorUjian from './pages/nearschool/cbt/MonitorUjian';
+import UjianSiswa from './pages/nearschool/cbt/UjianSiswa';
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -40,15 +56,20 @@ export default function App() {
         <Route path="/nearschool/data-siswa/update/:id" element={<DataSiswaUpdate />} />
         <Route path="/nearschool/data-siswa/delete/:id" element={<DataSiswaDelete />} />
 
-        {/* NearSchool Placeholder Routes */}
-        <Route path="/nearschool/data-sekolah" element={<PlaceholderPage title="Data Sekolah" description="Modul profil instansi dan infrastruktur sedang dibangun." />} />
-        <Route path="/nearschool/data-guru" element={<PlaceholderPage title="Data Guru & Staf" description="Sistem kepegawaian untuk guru dan staf akan segera hadir." />} />
-        <Route path="/nearschool/akademik" element={<PlaceholderPage title="Sistem Akademik" description="Manajemen kurikulum, jadwal pelajaran, dan nilai siswa." />} />
-        <Route path="/nearschool/keuangan" element={<PlaceholderPage title="Keuangan & SPP" description="Fitur pembayaran SPP dan laporan arus kas dalam pengerjaan." />} />
-        <Route path="/nearschool/ppdb" element={<PlaceholderPage title="Modul PPDB" description="Penerimaan Peserta Didik Baru (PPDB) versi digital." />} />
-        <Route path="/nearschool/laporan" element={<PlaceholderPage title="Laporan & Statistik" description="Generate laporan akademik dan absensi." />} />
-        <Route path="/nearschool/pengumuman" element={<PlaceholderPage title="Papan Pengumuman" description="Modul notifikasi terpusat untuk warga sekolah." />} />
-        <Route path="/nearschool/pengaturan" element={<PlaceholderPage title="Pengaturan Sistem" description="Konfigurasi tahun ajaran, role, dan pengaturan aplikasi." />} />
+        {/* NearSchool Principal Modules */}
+        <Route path="/nearschool/data-sekolah" element={<DataSekolah />} />
+        <Route path="/nearschool/data-guru" element={<DataGuru />} />
+        <Route path="/nearschool/akademik" element={<Akademik />} />
+        <Route path="/nearschool/keuangan" element={<Keuangan />} />
+        <Route path="/nearschool/ppdb" element={<PPDB />} />
+        <Route path="/nearschool/laporan" element={<Laporan />} />
+        <Route path="/nearschool/pengumuman" element={<Pengumuman />} />
+        {/* CBT Routing */}
+        <Route path="/nearschool/cbt/bank-soal" element={<BankSoal />} />
+        <Route path="/nearschool/cbt/bank-soal/edit/:id" element={<EditSoal />} />
+        <Route path="/nearschool/cbt/jadwal" element={<JadwalUjian />} />
+        <Route path="/nearschool/cbt/hasil" element={<MonitorUjian />} />
+        <Route path="/nearschool/cbt/ujian" element={<UjianSiswa />} />
 
       </Routes>
     </BrowserRouter>

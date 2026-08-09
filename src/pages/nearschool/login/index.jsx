@@ -8,13 +8,50 @@ export default function NearschoolLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('Siswa');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    // Bypass Supabase Auth for 'Siswa', check against students table instead
+    if (role === 'Siswa') {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Cek NIS di tabel students (variabel state bernama 'email' menampung input pengguna)
+        const { data, error: fetchError } = await supabase
+          .from('students')
+          .select('*')
+          .eq('nis', email)
+          .single();
+
+        if (fetchError || !data) {
+          throw new Error('NIS atau Email tidak ditemukan.');
+        }
+
+        if (data.password !== password) {
+          throw new Error('Kata sandi salah.');
+        }
+
+        // Sukses
+        localStorage.setItem('nearschool_role', role);
+        localStorage.setItem('nearschool_student_id', data.id);
+        navigate('/nearschool/dashboard/kepala-sekolah');
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     if (!isSupabaseConfigured) {
-      setError('Supabase belum dikonfigurasi. Silakan lengkapi file .env');
+      // If not configured, just do demo login
+      localStorage.setItem('nearschool_role', role);
+      navigate('/nearschool/dashboard/kepala-sekolah');
       return;
     }
 
@@ -28,6 +65,7 @@ export default function NearschoolLogin() {
 
       if (error) throw error;
       if (data.session) {
+        localStorage.setItem('nearschool_role', role);
         navigate('/nearschool/dashboard/kepala-sekolah');
       }
     } catch (err) {
@@ -70,13 +108,13 @@ export default function NearschoolLogin() {
 
           <form onSubmit={handleLogin}>
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Email</label>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Email / NIS</label>
               <input 
-                type="email" 
+                type="text" 
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Masukkan email Anda"
+                placeholder={role === 'Siswa' ? "Masukkan NIS atau Email Siswa" : "Masukkan email terdaftar"}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box' }}
               />
             </div>
@@ -91,9 +129,24 @@ export default function NearschoolLogin() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Masukkan password Anda"
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box' }}
               />
+            </div>
+
+            <div style={{ marginBottom: '24px' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Masuk Sebagai (Role)</label>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
+              >
+                <option value="Kepala Sekolah">Kepala Sekolah (Admin)</option>
+                <option value="Guru">Guru</option>
+                <option value="Tata Usaha">Tata Usaha</option>
+                <option value="Siswa">Siswa</option>
+                <option value="Orang Tua">Orang Tua</option>
+              </select>
             </div>
             
             <button 

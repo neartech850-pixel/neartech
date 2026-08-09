@@ -71,6 +71,7 @@ export default function DataSiswaRead() {
                 <th style={{ padding: '16px', fontWeight: '600' }}>NIS</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Nama Lengkap</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Kelas</th>
+                <th style={{ padding: '16px', fontWeight: '600' }}>Kata Sandi</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Status</th>
                 <th style={{ padding: '16px', fontWeight: '600', textAlign: 'right' }}>Aksi</th>
               </tr>
@@ -95,6 +96,7 @@ export default function DataSiswaRead() {
                     <td style={{ padding: '16px', color: '#1e293b', fontWeight: '500' }}>{student.nis}</td>
                     <td style={{ padding: '16px', color: '#1e293b' }}>{student.full_name}</td>
                     <td style={{ padding: '16px', color: '#475569' }}>{student.class_name}</td>
+                    <td style={{ padding: '16px', color: '#475569', fontFamily: 'monospace' }}>{student.password || '123456'}</td>
                     <td style={{ padding: '16px' }}>
                       <span style={{ 
                         padding: '4px 12px', 

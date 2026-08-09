@@ -1,36 +1,40 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
-  LayoutDashboard, Users, UserCog, GraduationCap, 
-  Wallet, FileText, Bell, Settings, School, BookOpen, LogOut,
-  Menu, X
+  LayoutDashboard, Users, School, GraduationCap, 
+  Wallet, BookOpen, FileText, Bell, Settings, 
+  LogOut, Menu, X, UserCog,
+  Database, CalendarClock, MonitorCheck, Laptop
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import './SuiteLayout.css';
 
-export default function SuiteLayout({ children, role = 'Kepala Sekolah', userName = 'Pak Kepala Sekolah' }) {
+export default function SuiteLayout({ children, role: propRole = "User", userName = "Guest" }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Read role from localStorage for demo purposes, fallback to prop
+  const role = localStorage.getItem('nearschool_role') || propRole;
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
 
     // Check initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
+      if (!session && role !== 'Siswa') {
         navigate('/nearschool/login');
-      } else {
+      } else if (session) {
         setUser(session.user);
       }
     });
 
     // Listen for auth state changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) {
+      if (!session && role !== 'Siswa') {
         navigate('/nearschool/login');
-      } else {
+      } else if (session) {
         setUser(session.user);
       }
     });
@@ -47,18 +51,46 @@ export default function SuiteLayout({ children, role = 'Kepala Sekolah', userNam
     navigate('/nearschool/login');
   };
 
-  const navItems = [
-    { name: 'Dashboard', path: '/nearschool/dashboard', icon: <LayoutDashboard /> },
-    { name: 'Data Sekolah', path: '/nearschool/data-sekolah', icon: <School /> },
-    { name: 'Data Siswa', path: '/nearschool/data-siswa', icon: <Users /> },
-    { name: 'Data Guru', path: '/nearschool/data-guru', icon: <UserCog /> },
-    { name: 'Akademik', path: '/nearschool/akademik', icon: <GraduationCap /> },
-    { name: 'Keuangan', path: '/nearschool/keuangan', icon: <Wallet /> },
-    { name: 'PPDB', path: '/nearschool/ppdb', icon: <BookOpen /> },
-    { name: 'Laporan', path: '/nearschool/laporan', icon: <FileText /> },
-    { name: 'Pengumuman', path: '/nearschool/pengumuman', icon: <Bell /> },
-    { name: 'Pengaturan', path: '/nearschool/pengaturan', icon: <Settings /> },
-  ];
+  const getNavItems = () => {
+    const allItems = [
+      { name: 'Dashboard', path: '/nearschool/dashboard', icon: <LayoutDashboard /> },
+      { name: 'Data Sekolah', path: '/nearschool/data-sekolah', icon: <School /> },
+      { name: 'Data Siswa', path: '/nearschool/data-siswa', icon: <Users /> },
+      { name: 'Data Guru', path: '/nearschool/data-guru', icon: <UserCog /> },
+      { name: 'Akademik', path: '/nearschool/akademik', icon: <GraduationCap /> },
+      { name: 'Keuangan', path: '/nearschool/keuangan', icon: <Wallet /> },
+      { name: 'PPDB', path: '/nearschool/ppdb', icon: <BookOpen /> },
+      { name: 'Bank Soal (CBT)', path: '/nearschool/cbt/bank-soal', icon: <Database /> },
+      { name: 'Jadwal Ujian', path: '/nearschool/cbt/jadwal', icon: <CalendarClock /> },
+      { name: 'Monitor Ujian', path: '/nearschool/cbt/hasil', icon: <MonitorCheck /> },
+      { name: 'Laporan', path: '/nearschool/laporan', icon: <FileText /> },
+      { name: 'Pengumuman', path: '/nearschool/pengumuman', icon: <Bell /> },
+      { name: 'Pengaturan', path: '/nearschool/pengaturan', icon: <Settings /> },
+    ];
+
+    if (role === 'Guru') {
+      return allItems.filter(item => 
+        ['Dashboard', 'Data Siswa', 'Akademik', 'Bank Soal (CBT)', 'Jadwal Ujian', 'Monitor Ujian', 'Pengumuman'].includes(item.name)
+      );
+    }
+    
+    if (role === 'Tata Usaha') {
+      return allItems.filter(item => 
+        ['Dashboard', 'Data Sekolah', 'Data Siswa', 'Data Guru', 'Keuangan', 'PPDB', 'Laporan', 'Pengumuman'].includes(item.name)
+      );
+    }
+
+    if (role === 'Orang Tua' || role === 'Siswa') {
+      return allItems.filter(item => 
+        ['Dashboard', 'Akademik', 'Keuangan', 'Pengumuman'].includes(item.name)
+      );
+    }
+
+    // Default to Kepala Sekolah (Admin)
+    return allItems;
+  };
+
+  const navItems = getNavItems();
 
   const currentDate = new Date().toLocaleDateString('id-ID', {
     weekday: 'long',

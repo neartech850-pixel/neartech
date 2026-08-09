@@ -13,6 +13,7 @@ export default function DataSiswaCreate() {
     nisn: '',
     full_name: '',
     class_name: '',
+    password: '',
     status: 'Aktif'
   });
 
