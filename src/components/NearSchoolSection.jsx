@@ -63,15 +63,15 @@ export default function NearSchoolSection({ onOpenDemo }) {
             </ul>
 
             <div className="nearschool-cta-box" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              <button 
-                className="nearschool-demo-btn"
-                onClick={() => onOpenDemo && onOpenDemo('NearSchool Suite')}
-                type="button"
-              >
-                <Sparkles size={16} />
-                <span>Jadwalkan Demo</span>
-              </button>
-              
+              <Link to="/nearschool/login" style={{ textDecoration: 'none' }}>
+                <button 
+                  className="nearschool-demo-btn"
+                  type="button"
+                >
+                  <Sparkles size={16} />
+                  <span>Jadwalkan Demo</span>
+                </button>
+              </Link>
               <Link to="/nearschool/login" style={{ textDecoration: 'none' }}>
                 <button 
                   className="nearschool-demo-btn"

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Users, UserCog, GraduationCap, 
-  Wallet, FileText, Bell, Settings, School, BookOpen, LogOut 
+  Wallet, FileText, Bell, Settings, School, BookOpen, LogOut,
+  Menu, X
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import './SuiteLayout.css';
@@ -11,6 +12,7 @@ export default function SuiteLayout({ children, role = 'Kepala Sekolah', userNam
   const location = useLocation();
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -67,13 +69,23 @@ export default function SuiteLayout({ children, role = 'Kepala Sekolah', userNam
 
   return (
     <div className="suite-layout-root">
+      {/* Mobile Overlay */}
+      {mobileMenuOpen && (
+        <div className="suite-mobile-overlay" onClick={() => setMobileMenuOpen(false)}></div>
+      )}
+
       {/* Sidebar */}
-      <aside className="suite-sidebar">
+      <aside className={`suite-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="suite-sidebar-header">
-          <div className="suite-sidebar-icon">
-            <School size={20} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="suite-sidebar-icon">
+              <School size={20} />
+            </div>
+            <h2>NearSchool</h2>
           </div>
-          <h2>NearSchool</h2>
+          <button className="suite-sidebar-close" onClick={() => setMobileMenuOpen(false)}>
+            <X size={24} />
+          </button>
         </div>
         
         <nav className="suite-sidebar-nav">
@@ -84,6 +96,7 @@ export default function SuiteLayout({ children, role = 'Kepala Sekolah', userNam
                 key={idx} 
                 to={item.path} 
                 className={`suite-nav-item ${isActive ? 'active' : ''}`}
+                onClick={() => setMobileMenuOpen(false)}
               >
                 {item.icon}
                 {item.name}
@@ -97,9 +110,14 @@ export default function SuiteLayout({ children, role = 'Kepala Sekolah', userNam
       <div className="suite-main-wrapper">
         {/* Topbar */}
         <header className="suite-topbar">
-          <div className="suite-topbar-welcome">
-            <h1>Selamat datang, {user?.email || userName}</h1>
-            <p>Berikut ringkasan data sekolah hari ini.</p>
+          <div className="suite-topbar-left">
+            <button className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
+              <Menu size={24} />
+            </button>
+            <div className="suite-topbar-welcome">
+              <h1>Selamat datang, {user?.email || userName}</h1>
+              <p>Berikut ringkasan data sekolah hari ini.</p>
+            </div>
           </div>
           
           <div className="suite-topbar-actions">

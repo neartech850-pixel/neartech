@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   GraduationCap, Plus, Utensils, Store, 
   Code, Globe, Smartphone, Network, Palette, Headphones,
@@ -10,6 +11,7 @@ import ParallaxCardDeck, { ParallaxDeckCard } from './ParallaxCardDeck';
 import ParallaxTiltCard from './ParallaxTiltCard';
 
 export default function SolutionsSection({ onSelectSuite }) {
+  const navigate = useNavigate();
   const getSuiteIcon = (id) => {
     switch (id) {
       case 'nearschool': return <GraduationCap size={28} color="#FFFFFF" strokeWidth={2.2} />;
@@ -319,7 +321,11 @@ export default function SolutionsSection({ onSelectSuite }) {
                           style={{ background: category.gradient }}
                           onClick={(e) => {
                             e.stopPropagation();
-                            onSelectSuite && onSelectSuite(suite);
+                            if (suite.id === 'nearschool') {
+                              navigate('/nearschool/login');
+                            } else {
+                              onSelectSuite && onSelectSuite(suite);
+                            }
                           }}
                           type="button"
                         >

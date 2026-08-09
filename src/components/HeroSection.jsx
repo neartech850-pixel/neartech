@@ -1,10 +1,12 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Shield, Zap, TrendingUp, Layers, ChevronRight, Sparkles } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useMultiLayerParallax } from '../hooks/useCardParallax';
 import ParallaxTiltCard from './ParallaxTiltCard';
 
 export default function HeroSection({ onOpenConsultation }) {
+  const navigate = useNavigate();
   // Parallax offsets for building, badge 1, badge 2, badge 3
   const [visualRef, offsets] = useMultiLayerParallax([0.06, 0.22, -0.16, 0.28]);
   const [bldgY, badge1Y, badge2Y, badge3Y] = offsets;
@@ -71,17 +73,17 @@ export default function HeroSection({ onOpenConsultation }) {
                 <span>Konsultasi Proyek Gratis</span>
                 <ArrowRight size={18} />
               </button>
-              <a 
-                href="#solusi" 
+              <button 
                 className="hero-secondary-btn"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.querySelector('#solusi')?.scrollIntoView({ behavior: 'smooth' });
+                  navigate('/nearschool/login');
                 }}
+                style={{ background: 'transparent', border: '1px solid rgba(255, 255, 255, 0.2)', color: 'white', cursor: 'pointer', padding: '14px 28px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600' }}
               >
                 <span>Eksplor Produk Suite</span>
                 <ChevronRight size={16} />
-              </a>
+              </button>
             </div>
           </div>
 

@@ -86,7 +86,7 @@ export default function NearschoolRegister() {
           )}
 
           <form onSubmit={handleRegister}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+            <div className="form-grid-2">
               <div>
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Nama Sekolah</label>
                 <input 

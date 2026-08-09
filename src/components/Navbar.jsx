@@ -113,6 +113,18 @@ export default function Navbar({ onOpenConsultation }) {
                 {link.label}
               </a>
             ))}
+            <div style={{ padding: '16px 20px', color: '#64748b', fontSize: '0.85rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '8px' }}>Produk Kami</div>
+            <Link 
+              to="/nearschool/login"
+              className="mobile-link-item"
+              style={{ paddingLeft: '32px' }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              NearSchool Suite
+            </Link>
+            <div className="mobile-link-item" style={{ paddingLeft: '32px', opacity: 0.5 }}>
+              NearClinic Suite (Segera)
+            </div>
           </div>
           <button
             className="mobile-cta-btn"

@@ -22,7 +22,6 @@ export function ParallaxDeckCard({
   // As subsequent cards scroll over this one, scale it down slightly and subtly darken
   const scale = 1 - (progress * 0.05);
   const opacity = 1 - (progress * 0.15);
-  const blur = progress * 4;
 
   return (
     <div 
@@ -34,7 +33,6 @@ export function ParallaxDeckCard({
         '--card-accent': accentColor,
         '--card-scale': scale,
         '--card-opacity': opacity,
-        '--card-blur': `${blur}px`,
       }}
       {...rest}
     >
@@ -43,8 +41,7 @@ export function ParallaxDeckCard({
         style={{
           transform: `scale(${scale})`,
           opacity: opacity,
-          filter: blur > 0.5 ? `blur(${blur}px)` : 'none',
-          willChange: 'transform, opacity, filter',
+          willChange: 'transform, opacity',
         }}
       >
         {children}
