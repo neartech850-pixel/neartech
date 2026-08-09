@@ -1,0 +1,1 @@
+export default function NearclinicRead() { return (<div>nearclinic read page</div>); }

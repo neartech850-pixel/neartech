@@ -1,0 +1,1 @@
+export default function NearclinicDelete() { return (<div>nearclinic delete page</div>); }

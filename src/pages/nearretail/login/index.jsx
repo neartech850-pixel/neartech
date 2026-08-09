@@ -1,0 +1,1 @@
+export default function NearretailLogin() { return (<div>nearretail login</div>); }

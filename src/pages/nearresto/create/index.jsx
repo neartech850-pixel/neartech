@@ -1,0 +1,1 @@
+export default function NearrestoCreate() { return (<div>nearresto create page</div>); }

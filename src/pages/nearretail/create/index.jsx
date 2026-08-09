@@ -1,0 +1,1 @@
+export default function NearretailCreate() { return (<div>nearretail create page</div>); }

@@ -1,0 +1,1 @@
+export default function NearrestoLogin() { return (<div>nearresto login</div>); }

@@ -1,0 +1,1 @@
+export default function NearclinicLogin() { return (<div>nearclinic login</div>); }

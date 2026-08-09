@@ -1,0 +1,1 @@
+export default function NearclinicUpdate() { return (<div>nearclinic update page</div>); }

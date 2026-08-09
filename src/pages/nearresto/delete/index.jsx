@@ -1,0 +1,1 @@
+export default function NearrestoDelete() { return (<div>nearresto delete page</div>); }

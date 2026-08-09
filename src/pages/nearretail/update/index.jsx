@@ -1,0 +1,1 @@
+export default function NearretailUpdate() { return (<div>nearretail update page</div>); }

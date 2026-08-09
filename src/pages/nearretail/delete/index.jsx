@@ -1,0 +1,1 @@
+export default function NearretailDelete() { return (<div>nearretail delete page</div>); }

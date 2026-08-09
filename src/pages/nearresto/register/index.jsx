@@ -1,0 +1,1 @@
+export default function NearrestoRegister() { return (<div>nearresto register page</div>); }

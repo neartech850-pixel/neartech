@@ -1,0 +1,1 @@
+export default function NearclinicRegister() { return (<div>nearclinic register page</div>); }

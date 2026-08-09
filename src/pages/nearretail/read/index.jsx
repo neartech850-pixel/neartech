@@ -1,0 +1,1 @@
+export default function NearretailRead() { return (<div>nearretail read page</div>); }

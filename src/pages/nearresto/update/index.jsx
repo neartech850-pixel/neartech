@@ -1,0 +1,1 @@
+export default function NearrestoUpdate() { return (<div>nearresto update page</div>); }

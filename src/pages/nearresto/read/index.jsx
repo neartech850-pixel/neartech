@@ -1,0 +1,1 @@
+export default function NearrestoRead() { return (<div>nearresto read page</div>); }

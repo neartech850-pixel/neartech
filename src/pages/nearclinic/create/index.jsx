@@ -1,0 +1,1 @@
+export default function NearclinicCreate() { return (<div>nearclinic create page</div>); }
