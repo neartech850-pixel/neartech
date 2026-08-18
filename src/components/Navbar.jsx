@@ -67,10 +67,18 @@ export default function Navbar({ onOpenConsultation }) {
                   NearSchool Suite
                   <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Sekolah</span>
                 </Link>
-                <div style={{ padding: '12px', color: '#1e293b', fontWeight: '500', borderRadius: '6px', opacity: 0.5 }}>
+                <Link to="/nearclinic/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
                   NearClinic Suite
-                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Segera Hadir</span>
-                </div>
+                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Klinik</span>
+                </Link>
+                <Link to="/nearresto/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
+                  NearResto Suite
+                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Restoran</span>
+                </Link>
+                <Link to="/nearretail/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
+                  NearRetail Suite
+                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Retail</span>
+                </Link>
               </div>
             )}
           </div>
@@ -122,9 +130,30 @@ export default function Navbar({ onOpenConsultation }) {
             >
               NearSchool Suite
             </Link>
-            <div className="mobile-link-item" style={{ paddingLeft: '32px', opacity: 0.5 }}>
-              NearClinic Suite (Segera)
-            </div>
+            <Link 
+              to="/nearclinic/login"
+              className="mobile-link-item"
+              style={{ paddingLeft: '32px' }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              NearClinic Suite
+            </Link>
+            <Link 
+              to="/nearresto/login"
+              className="mobile-link-item"
+              style={{ paddingLeft: '32px' }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              NearResto Suite
+            </Link>
+            <Link 
+              to="/nearretail/login"
+              className="mobile-link-item"
+              style={{ paddingLeft: '32px' }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              NearRetail Suite
+            </Link>
           </div>
           <button
             className="mobile-cta-btn"
