@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Vercel state and environment files must never be committed.
+.vercel/
+.env*
+**/.env*
+
+# Local account credentials, operational documents, and scratch data.
+/create_users.js
+/seed_users.js
+/scratch_*.mjs
+/payload.json
+/transcript_update.txt
+/*.doc
+
+# Supabase CLI connection state stays on this machine.
+/supabase/.temp/
+/supabase/.branches/

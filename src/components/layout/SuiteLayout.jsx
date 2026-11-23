@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Users, School, GraduationCap, 
-  Wallet, BookOpen, FileText, Bell, Settings, 
-  LogOut, Menu, X, UserCog,
-  Database, CalendarClock, MonitorCheck, Laptop
+  Wallet, FileText, Bell, Settings,
+  LogOut, Menu, X, UserCog, Fingerprint, ArrowLeft,
+  Database, CalendarClock, MonitorCheck
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
+import NearSchoolChatbot from '../chat/NearSchoolChatbot';
 import './SuiteLayout.css';
 
 export default function SuiteLayout({ children, role: propRole = "User", userName = "Guest" }) {
@@ -15,51 +16,82 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
-  // Read role from localStorage for demo purposes, fallback to prop
-  const role = localStorage.getItem('nearschool_role') || propRole;
+  const storedRole = localStorage.getItem('nearschool_role');
+  const role = storedRole || propRole;
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
 
-    // Check initial session
+    let cancelled = false;
+
+    // Guru menggunakan kredensial di tabel teachers, bukan Supabase Auth.
+    if (storedRole === 'Guru') {
+      const teacherId = localStorage.getItem('nearschool_teacher_id');
+      if (!teacherId) {
+        navigate('/nearschool/login', { replace: true });
+        return;
+      }
+
+      supabase.from('teachers').select('id, full_name, status').eq('id', teacherId).maybeSingle()
+        .then(({ data, error }) => {
+          if (cancelled) return;
+          if (error || !data || data.status !== 'active') {
+            localStorage.removeItem('nearschool_teacher_id');
+            localStorage.removeItem('nearschool_role');
+            navigate('/nearschool/login', { replace: true });
+          } else {
+            setUser({ full_name: data.full_name });
+          }
+        });
+
+      return () => { cancelled = true; };
+    }
+
+    if (storedRole === 'Murid') return;
+
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session && role !== 'Siswa') {
-        navigate('/nearschool/login');
-      } else if (session) {
+      if (cancelled) return;
+      if (!session) {
+        navigate('/nearschool/login', { replace: true });
+      } else {
         setUser(session.user);
       }
     });
 
     // Listen for auth state changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session && role !== 'Siswa') {
+      if (!session) {
         navigate('/nearschool/login');
       } else if (session) {
         setUser(session.user);
       }
     });
 
-    return () => subscription.unsubscribe();
-  }, [navigate]);
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+  }, [navigate, storedRole]);
 
   const handleLogout = async () => {
-    if (!isSupabaseConfigured) {
-      navigate('/nearschool/login');
-      return;
+    localStorage.removeItem('nearschool_role');
+    localStorage.removeItem('nearschool_teacher_id');
+    localStorage.removeItem('nearschool_student_id');
+    if (isSupabaseConfigured) {
+      await supabase.auth.signOut();
     }
-    await supabase.auth.signOut();
     navigate('/nearschool/login');
   };
 
   const getNavItems = () => {
     const allItems = [
-      { name: 'Dashboard', path: '/nearschool/dashboard', icon: <LayoutDashboard /> },
+      { name: 'Dashboard', path: role === 'Guru' ? '/nearschool/dashboard/guru' : '/nearschool/dashboard', icon: <LayoutDashboard /> },
       { name: 'Data Sekolah', path: '/nearschool/data-sekolah', icon: <School /> },
-      { name: 'Data Siswa', path: '/nearschool/data-siswa', icon: <Users /> },
+      { name: 'Data Murid', path: '/nearschool/data-murid', icon: <Users /> },
       { name: 'Data Guru', path: '/nearschool/data-guru', icon: <UserCog /> },
+      { name: 'Absensi', path: '/nearschool/absensi', icon: <Fingerprint /> },
       { name: 'Akademik', path: '/nearschool/akademik', icon: <GraduationCap /> },
       { name: 'Keuangan', path: '/nearschool/keuangan', icon: <Wallet /> },
-      { name: 'PPDB', path: '/nearschool/ppdb', icon: <BookOpen /> },
       { name: 'Bank Soal (CBT)', path: '/nearschool/cbt/bank-soal', icon: <Database /> },
       { name: 'Jadwal Ujian', path: '/nearschool/cbt/jadwal', icon: <CalendarClock /> },
       { name: 'Monitor Ujian', path: '/nearschool/cbt/hasil', icon: <MonitorCheck /> },
@@ -70,19 +102,19 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
 
     if (role === 'Guru') {
       return allItems.filter(item => 
-        ['Dashboard', 'Data Siswa', 'Akademik', 'Bank Soal (CBT)', 'Jadwal Ujian', 'Monitor Ujian', 'Pengumuman'].includes(item.name)
+        ['Dashboard', 'Data Murid', 'Absensi', 'Akademik', 'Bank Soal (CBT)', 'Jadwal Ujian', 'Monitor Ujian', 'Pengumuman'].includes(item.name)
       );
     }
     
     if (role === 'Tata Usaha') {
       return allItems.filter(item => 
-        ['Dashboard', 'Data Sekolah', 'Data Siswa', 'Data Guru', 'Keuangan', 'PPDB', 'Laporan', 'Pengumuman'].includes(item.name)
+        ['Dashboard', 'Data Sekolah', 'Data Murid', 'Data Guru', 'Absensi', 'Keuangan', 'Laporan', 'Pengumuman'].includes(item.name)
       );
     }
 
-    if (role === 'Orang Tua' || role === 'Siswa') {
+    if (role === 'Orang Tua' || role === 'Murid') {
       return allItems.filter(item => 
-        ['Dashboard', 'Akademik', 'Keuangan', 'Pengumuman'].includes(item.name)
+        ['Dashboard', 'Absensi', 'Akademik', 'Keuangan', 'Pengumuman'].includes(item.name)
       );
     }
 
@@ -146,8 +178,11 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
             <button className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
               <Menu size={24} />
             </button>
+            <Link className="suite-topbar-home-link" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
             <div className="suite-topbar-welcome">
-              <h1>Selamat datang, {user?.email || userName}</h1>
+              <h1>Selamat datang, {user?.full_name || user?.email || userName}</h1>
               <p>Berikut ringkasan data sekolah hari ini.</p>
             </div>
           </div>
@@ -166,7 +201,7 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
             </button>
             <div className="suite-user-profile">
               <img 
-                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.email || userName)}&background=2563eb&color=fff`} 
+                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || user?.email || userName)}&background=2563eb&color=fff`}
                 alt="Profile" 
                 className="suite-user-avatar"
               />
@@ -179,6 +214,11 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
           {children}
         </main>
       </div>
+
+      {/* AI Assistant (Khusus Admin / Kepala Sekolah) */}
+      {(role === 'Tata Usaha' || role === 'Kepala Sekolah' || role === 'Admin' || !['Guru', 'Murid', 'Orang Tua'].includes(role)) && (
+        <NearSchoolChatbot />
+      )}
     </div>
   );
 }

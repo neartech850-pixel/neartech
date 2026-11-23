@@ -3,7 +3,7 @@ import { Clock, ChevronLeft, ChevronRight, CheckCircle2, AlertTriangle, Monitor,
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../../../lib/supabaseClient';
 
-export default function UjianSiswa() {
+export default function UjianMurid() {
   const navigate = useNavigate();
   const [token, setToken] = useState('');
   const [studentName, setStudentName] = useState('');
@@ -132,7 +132,7 @@ export default function UjianSiswa() {
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', width: '100%', maxWidth: '400px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
             <Monitor size={48} color="#3b82f6" style={{ marginBottom: '16px' }} />
-            <h1 style={{ margin: '0 0 8px', fontSize: '1.5rem', color: '#1e293b' }}>Portal Ujian Siswa (CBT)</h1>
+            <h1 style={{ margin: '0 0 8px', fontSize: '1.5rem', color: '#1e293b' }}>Portal Ujian Murid (CBT)</h1>
             <p style={{ margin: 0, color: '#64748b' }}>Masukkan Token Ujian dari Pengawas</p>
           </div>
           
@@ -188,7 +188,7 @@ export default function UjianSiswa() {
             <span style={{ fontSize: '1.2rem', fontWeight: '700', letterSpacing: '1px' }}>01:14:23</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img src={`https://ui-avatars.com/api/?name=${participant.student_name}&background=2563eb&color=fff`} alt="Siswa" style={{ width: '40px', height: '40px', borderRadius: '50%' }} />
+            <img src={`https://ui-avatars.com/api/?name=${participant.student_name}&background=2563eb&color=fff`} alt="Murid" style={{ width: '40px', height: '40px', borderRadius: '50%' }} />
             <div style={{ textAlign: 'right' }}>
               <p style={{ margin: '0 0 2px', fontWeight: '600', fontSize: '0.9rem' }}>{participant.student_name}</p>
               <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>Peserta CBT</p>

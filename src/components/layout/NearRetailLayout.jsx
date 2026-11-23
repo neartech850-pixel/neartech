@@ -3,9 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, ShoppingBag, Package, Tags, 
   Wallet, Users, Bell, Settings, 
-  LogOut, Menu, X, UserCog
+  LogOut, Menu, X, UserCog, ArrowLeft
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
+import AdminChatbot from '../chat/AdminChatbot';
 import './SuiteLayout.css';
 
 export default function NearRetailLayout({ children, role: propRole = "Admin", userName = "Guest" }) {
@@ -14,32 +15,67 @@ export default function NearRetailLayout({ children, role: propRole = "Admin", u
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
-  // Read role from localStorage for demo purposes, fallback to prop
-  const role = localStorage.getItem('nearretail_role') || propRole;
+  const [role, setRole] = useState(localStorage.getItem('nearretail_role') || propRole);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured) {
+      setIsCheckingAuth(false);
+      return;
+    }
+
+    const verifyRoleAndAccess = async (sessionUser) => {
+      if (!sessionUser && role !== 'Pelanggan') {
+        navigate('/nearretail/login');
+        return;
+      }
+      
+      if (sessionUser) {
+        setUser(sessionUser);
+        
+        // Fetch actual role from DB to prevent localStorage tampering
+        const { data: userData } = await supabase
+          .from('nret_users')
+          .select('role')
+          .eq('email', sessionUser.email)
+          .single();
+          
+        const actualRole = userData?.role || role;
+        setRole(actualRole);
+        localStorage.setItem('nearretail_role', actualRole);
+
+        // RBAC: Route Guarding
+        const path = location.pathname;
+        let isAllowed = true;
+
+        if (actualRole === 'Kasir') {
+          const allowedPaths = ['/dashboard', '/transaksi', '/pelanggan'];
+          if (!allowedPaths.some(p => path.includes(p))) isAllowed = false;
+        } else if (actualRole === 'Gudang') {
+          const allowedPaths = ['/dashboard', '/barang'];
+          if (!allowedPaths.some(p => path.includes(p))) isAllowed = false;
+        }
+
+        if (!isAllowed) {
+          alert(`Akses Ditolak! Role Anda (${actualRole}) tidak memiliki izin mengakses halaman ini.`);
+          navigate('/nearretail/dashboard');
+        }
+      }
+      setIsCheckingAuth(false);
+    };
 
     // Check initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session && role !== 'Pelanggan') {
-        navigate('/nearretail/login');
-      } else if (session) {
-        setUser(session.user);
-      }
+      verifyRoleAndAccess(session?.user);
     });
 
     // Listen for auth state changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session && role !== 'Pelanggan') {
-        navigate('/nearretail/login');
-      } else if (session) {
-        setUser(session.user);
-      }
+      verifyRoleAndAccess(session?.user);
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate, role]);
+  }, [navigate, location.pathname]);
 
   const handleLogout = async () => {
     if (!isSupabaseConfigured) {
@@ -65,7 +101,7 @@ export default function NearRetailLayout({ children, role: propRole = "Admin", u
 
     if (role === 'Kasir') {
       return allItems.filter(item => 
-        ['Dashboard', 'Transaksi', 'Keuangan', 'Notifikasi'].includes(item.name)
+        ['Dashboard', 'Transaksi', 'Pelanggan', 'Notifikasi'].includes(item.name)
       );
     }
     
@@ -87,6 +123,14 @@ export default function NearRetailLayout({ children, role: propRole = "Admin", u
     month: 'long',
     day: 'numeric'
   });
+
+  if (isCheckingAuth) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#f8fafc', color: '#64748b' }}>
+        Memverifikasi Akses...
+      </div>
+    );
+  }
 
   return (
     <div className="suite-layout-root">
@@ -135,6 +179,9 @@ export default function NearRetailLayout({ children, role: propRole = "Admin", u
             <button className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
               <Menu size={24} />
             </button>
+            <Link className="suite-topbar-home-link" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
             <div className="suite-topbar-welcome">
               <h1>Selamat datang, {user?.email || userName}</h1>
               <p>Berikut ringkasan performa toko hari ini.</p>
@@ -168,6 +215,9 @@ export default function NearRetailLayout({ children, role: propRole = "Admin", u
           {children}
         </main>
       </div>
+
+      {/* Admin Chatbot Floating Widget */}
+      {role === 'Admin' && <AdminChatbot />}
     </div>
   );
 }

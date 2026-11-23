@@ -1,0 +1,205 @@
+.is-landing-mode .cover-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  color: #172139;
+  background: rgba(250, 252, 255, .97);
+  border-bottom: 1px solid #e5ebf5;
+  box-shadow: 0 4px 18px rgba(22, 45, 84, .06);
+}
+
+.cover-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(100% - 9vw, 1320px);
+  min-height: 72px;
+  margin-inline: auto;
+  padding-block: 10px;
+}
+
+.cover-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.cover-nav-brand .brand-logo-container.size-large .brand-vector-logo {
+  width: 35px;
+  height: 35px;
+}
+
+.cover-nav-brand .brand-logo-container.size-large .brand-logo-name {
+  color: #10213e;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.cover-nav-tagline {
+  max-width: 145px;
+  padding-left: 14px;
+  border-left: 1px solid #cad5e8;
+  color: #66758e;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cover-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 22px);
+  margin-left: auto;
+}
+
+.cover-nav-group { position: relative; }
+
+.cover-nav-group-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #344663;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cover-nav-group-toggle svg { transition: transform .2s ease; }
+.cover-nav-group-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.cover-nav-group-toggle:hover,
+.cover-nav-group-toggle[aria-expanded='true'] { background: #edf4ff; color: #1462d9; }
+.cover-nav-group-toggle:focus-visible,
+.cover-nav-dropdown a:focus-visible,
+.cover-nav-cta:focus-visible,
+.cover-nav-toggle:focus-visible { outline: 2px solid #1462d9; outline-offset: 2px; }
+
+.cover-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  min-width: 196px;
+  padding: 9px;
+  border: 1px solid #e4eaf5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(16, 34, 63, .16);
+}
+
+.cover-nav-dropdown[hidden] { display: none; }
+.cover-nav-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 7px;
+  color: #243957;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.cover-nav-dropdown a:hover { background: #edf4ff; color: #1462d9; }
+
+.cover-nav-cta {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1462d9;
+  color: #fff;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cover-nav-cta:hover { background: #0d53bf; }
+
+.cover-nav-toggle {
+  display: none;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #eaf1fc;
+  color: #2865c9;
+  cursor: pointer;
+}
+.cover-nav-toggle:hover { background: #dce9fb; }
+
+.is-landing-mode :is(#tentang-kami, #solusi, #proses, #roadmap, .suite-carousel-card) {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 1100px) {
+  .cover-nav-tagline { display: none; }
+}
+
+@media (max-width: 900px) {
+  .cover-nav-inner {
+    justify-content: space-between;
+    width: calc(100% - 32px);
+    min-height: 64px;
+    padding-block: 8px;
+  }
+  .cover-nav-brand .brand-logo-container.size-large .brand-vector-logo { width: 32px; height: 32px; }
+  .cover-nav-brand .brand-logo-container.size-large .brand-logo-name { font-size: 1.4rem; }
+  .cover-nav-toggle { display: grid; }
+  .cover-nav-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    max-height: calc(100dvh - 80px);
+    margin: 0;
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid #e4eaf5;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(16, 34, 63, .17);
+  }
+  .cover-nav-menu.is-open { display: flex; }
+  .cover-nav-group-toggle {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: .95rem;
+    text-align: left;
+  }
+  .cover-nav-dropdown {
+    position: static;
+    width: auto;
+    min-width: 0;
+    margin: 2px 6px 8px;
+    padding: 5px;
+    border: 0;
+    border-left: 2px solid #bdd6fb;
+    border-radius: 0 8px 8px 0;
+    background: #f6f9ff;
+    box-shadow: none;
+  }
+  .cover-nav-dropdown a { padding: 9px 12px; white-space: normal; }
+  .cover-nav-cta { width: 100%; margin-top: 6px; }
+  .is-landing-mode :is(#tentang-kami, #solusi, #proses, #roadmap, .suite-carousel-card) {
+    scroll-margin-top: 80px;
+  }
+}

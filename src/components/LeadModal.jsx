@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Send, Sparkles, CheckCircle2, MessageCircle, Phone, Mail, Building, User } from 'lucide-react';
+import { X, Send, CheckCircle2, MessageCircle, Phone, Mail, Building, User } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { submitContactLead, isSupabaseConfigured } from '../lib/supabaseClient';
 import { companyInfo } from '../data/companyData';
@@ -61,9 +61,6 @@ export default function LeadModal({ isOpen, onClose, preselectedSuite = '' }) {
         {!submitted ? (
           <>
             <div className="modal-header">
-              <div className="modal-icon-badge">
-                <Sparkles size={24} color="#0066FF" />
-              </div>
               <h3 className="modal-title">Konsultasi &amp; Permintaan Demo</h3>
               <p className="modal-subtitle">
                 Diskusikan kebutuhan transformasi digital institusi atau bisnis Anda bersama tim konsultan NearTech.

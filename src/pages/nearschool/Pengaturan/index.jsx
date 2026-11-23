@@ -48,8 +48,8 @@ export default function Pengaturan() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0' }}>
               <div>
-                <p style={{ margin: '0 0 4px', fontWeight: '500', color: '#1e293b' }}>Akses Portal Siswa</p>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>Izinkan siswa login ke dashboard mereka.</p>
+                <p style={{ margin: '0 0 4px', fontWeight: '500', color: '#1e293b' }}>Akses Portal Murid</p>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>Izinkan murid login ke dashboard mereka.</p>
               </div>
               <div style={{ width: '44px', height: '24px', background: '#10b981', borderRadius: '12px', position: 'relative', cursor: 'pointer' }}>
                 <div style={{ width: '20px', height: '20px', background: 'white', borderRadius: '50%', position: 'absolute', top: '2px', right: '2px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}></div>

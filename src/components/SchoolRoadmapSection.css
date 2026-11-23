@@ -1,0 +1,33 @@
+﻿.school-roadmap-section { background: #fff; scroll-margin-top: 88px; }
+.school-roadmap-section .section-badge-header { margin-bottom: 0; }
+.school-roadmap-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.school-roadmap-grid::before { content: ''; position: absolute; right: 12%; bottom: 48px; left: 12%; border-top: 2px dashed #c7d3e2; }
+.school-roadmap-stage { --roadmap-color: #1d63c8; --roadmap-surface: #f0f6ff; --roadmap-border: #c8ddfa; position: relative; display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.school-roadmap-green { --roadmap-color: #168a6b; --roadmap-surface: #effaf6; --roadmap-border: #c7eadb; }
+.school-roadmap-orange { --roadmap-color: #e97925; --roadmap-surface: #fff7ed; --roadmap-border: #f9dfbf; }
+.school-roadmap-purple { --roadmap-color: #843bb3; --roadmap-surface: #f8f2fc; --roadmap-border: #e7d4f1; }
+.school-roadmap-stage-panel { flex: 1; overflow: hidden; border: 1px solid var(--roadmap-border); border-radius: 22px; background: var(--roadmap-surface); box-shadow: 0 8px 24px -12px rgba(23,42,72,.12); }
+.school-roadmap-stage-heading { color: var(--roadmap-color); }
+.school-roadmap-stage-heading h3 { margin: 0; padding: 19px 16px; background: var(--roadmap-color); color: #fff; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: .04em; }
+.school-roadmap-stage-heading p { display: grid; place-items: center; min-height: 68px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--roadmap-border); font-size: .875rem; font-weight: 650; line-height: 1.5; letter-spacing: .015em; text-wrap: balance; }
+.school-roadmap-card { padding: 24px 20px 28px; }
+.school-roadmap-card ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.school-roadmap-card li { display: flex; align-items: flex-start; gap: 10px; color: #243449; font-size: 1rem; font-weight: 500; line-height: 1.6; }
+.school-roadmap-card li svg { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px; padding: 4px; border-radius: 50%; background: var(--roadmap-color); color: #fff; }
+.school-roadmap-icon { position: relative; display: grid; flex-shrink: 0; place-items: center; width: 96px; height: 96px; margin: 24px auto 0; border: 2px solid var(--roadmap-color); border-radius: 50%; background: var(--roadmap-surface); color: var(--roadmap-color); box-shadow: 0 0 0 7px #fff, 0 12px 20px -12px rgba(23,42,72,.22); }
+.school-roadmap-stage:not(:last-child)::after { content: ''; position: absolute; right: -14px; bottom: 44px; width: 9px; height: 9px; border-top: 2px solid #9cafc6; border-right: 2px solid #9cafc6; transform: rotate(45deg); }
+.school-roadmap-quote { position: relative; max-width: 920px; margin: 38px auto 0; padding: 24px 64px; border: 1px solid #e6ebf2; border-radius: 18px; background: #f3f6fa; color: #344761; font-family: var(--font-display); font-size: clamp(1.125rem,1.7vw,1.375rem); font-weight: 500; line-height: 1.6; text-align: center; text-wrap: balance; }
+.school-roadmap-quote::before, .school-roadmap-quote::after { position: absolute; top: 24px; color: #bbc8d8; font-family: Georgia, serif; font-size: 3.5rem; line-height: 1; }
+.school-roadmap-quote::before { content: '\201C'; left: 24px; }
+.school-roadmap-quote::after { content: '\201D'; right: 24px; }
+@media (max-width: 1050px) and (min-width: 901px) { .school-roadmap-grid { gap: 16px; } .school-roadmap-card { padding: 22px 14px; } }
+@media (max-width: 900px) { .school-roadmap-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 20px; } .school-roadmap-grid::before, .school-roadmap-stage:not(:last-child)::after { display: none; } }
+@media (max-width: 560px) {
+  .school-roadmap-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; }
+  .school-roadmap-stage-heading p { min-height: 0; }
+  .school-roadmap-icon { width: 80px; height: 80px; margin-top: 18px; }
+  .school-roadmap-quote { margin-top: 30px; padding: 22px 38px; }
+  .school-roadmap-quote::before { left: 12px; font-size: 2.5rem; }
+  .school-roadmap-quote::after { right: 12px; font-size: 2.5rem; }
+  .school-roadmap-quote-break { display: none; }
+}

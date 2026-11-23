@@ -8,38 +8,47 @@ export default function NearschoolLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('Siswa');
+  const [role, setRole] = useState('Guru');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    // Bypass Supabase Auth for 'Siswa', check against students table instead
-    if (role === 'Siswa') {
+    // Bypass Supabase Auth for 'Guru', check against teachers table
+    if (role === 'Guru') {
       try {
         setLoading(true);
         setError(null);
+        if (!isSupabaseConfigured) {
+          throw new Error('Layanan login belum dikonfigurasi. Hubungi admin sekolah.');
+        }
         
-        // Cek NIS di tabel students (variabel state bernama 'email' menampung input pengguna)
+        // Cek unique_code di tabel teachers (variabel state 'email' menampung input pengguna)
         const { data, error: fetchError } = await supabase
-          .from('students')
-          .select('*')
-          .eq('nis', email)
-          .single();
+          .from('teachers')
+          .select('id, password, status')
+          .eq('unique_code', email.trim())
+          .maybeSingle();
 
-        if (fetchError || !data) {
-          throw new Error('NIS atau Email tidak ditemukan.');
+        if (fetchError) {
+          throw new Error(`Gagal memeriksa akun guru: ${fetchError.message}`);
+        }
+        if (!data) {
+          throw new Error('Kode Unik tidak ditemukan.');
         }
 
         if (data.password !== password) {
           throw new Error('Kata sandi salah.');
         }
+        if (data.status !== 'active') {
+          throw new Error('Akun guru tidak aktif. Hubungi admin sekolah.');
+        }
 
         // Sukses
         localStorage.setItem('nearschool_role', role);
-        localStorage.setItem('nearschool_student_id', data.id);
-        navigate('/nearschool/dashboard/kepala-sekolah');
+        localStorage.setItem('nearschool_teacher_id', data.id);
+        navigate('/nearschool/dashboard/guru');
       } catch (err) {
         setError(err.message);
       } finally {
@@ -87,7 +96,7 @@ export default function NearschoolLogin() {
             Kelola Sekolah Lebih Efisien & Modern
           </h1>
           <p style={{ fontSize: '1.1rem', opacity: 0.8, lineHeight: '1.6' }}>
-            Satu platform untuk semua kebutuhan administrasi, akademik, hingga komunikasi dengan orang tua siswa.
+            Satu platform untuk semua kebutuhan administrasi, akademik, hingga komunikasi dengan orang tua murid.
           </p>
         </div>
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
@@ -108,13 +117,15 @@ export default function NearschoolLogin() {
 
           <form onSubmit={handleLogin}>
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Email / NIS</label>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>
+                {role === 'Guru' ? 'Kode Unik Guru' : 'Email'}
+              </label>
               <input 
                 type="text" 
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={role === 'Siswa' ? "Masukkan NIS atau Email Siswa" : "Masukkan email terdaftar"}
+                placeholder={role === 'Guru' ? "Masukkan Kode Unik Anda" : "Masukkan email terdaftar"}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box' }}
               />
             </div>
@@ -141,10 +152,9 @@ export default function NearschoolLogin() {
                 onChange={(e) => setRole(e.target.value)}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
               >
-                <option value="Kepala Sekolah">Kepala Sekolah (Admin)</option>
+                <option value="Kepala Sekolah">Kepala Sekolah</option>
+                <option value="Admin Akademik">Admin Akademik / TU</option>
                 <option value="Guru">Guru</option>
-                <option value="Tata Usaha">Tata Usaha</option>
-                <option value="Siswa">Siswa</option>
                 <option value="Orang Tua">Orang Tua</option>
               </select>
             </div>
@@ -167,7 +177,14 @@ export default function NearschoolLogin() {
             </button>
           </form>
           
-          <div style={{ marginTop: '32px', textAlign: 'center', fontSize: '0.95rem', color: '#64748b' }}>
+          <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '0.95rem', color: '#64748b' }}>
+            Murid?{' '}
+            <Link to="/nearschool/login/murid" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'none' }}>
+              Masuk ke Portal Murid
+            </Link>
+          </div>
+
+          <div style={{ marginTop: '16px', textAlign: 'center', fontSize: '0.95rem', color: '#64748b' }}>
             Belum sekolah Anda terdaftar?{' '}
             <Link to="/nearschool/register" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'none' }}>
               Daftar Sekarang

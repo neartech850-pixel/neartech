@@ -1,0 +1,53 @@
+export const aiProductCatalog = [
+  {
+    slug: 'customer-service',
+    name: 'AI Customer Service',
+    tagline: 'Asisten AI untuk Layanan Pelanggan',
+    card_description: 'Jawab pertanyaan pelanggan secara otomatis 24/7.',
+    description: 'Menjawab pertanyaan pelanggan berdasarkan informasi bisnis seperti jam operasional, produk, harga, lokasi, kebijakan, dan reservasi. Pertanyaan yang perlu penanganan manusia dapat diteruskan kepada staf.',
+    target: 'F&B, sekolah, klinik, properti, travel, e-commerce, dan tim layanan pelanggan.',
+    example: 'Pelanggan menanyakan jam buka restoran dan meminta reservasi untuk enam orang. AI menjawab jam operasional lalu membantu mengumpulkan detail reservasi untuk staf.',
+    route_path: '/ai/customer-service',
+    sort_order: 1,
+  },
+  {
+    slug: 'sales-assistant',
+    name: 'AI Sales Assistant',
+    tagline: 'Asisten AI untuk Mendukung Penjualan',
+    card_description: 'Kualifikasi lead, follow-up, dan kelola CRM.',
+    description: 'Membantu tim sales membaca informasi calon pelanggan, mengelompokkan tingkat ketertarikan, merangkum kebutuhan, menyiapkan pesan tindak lanjut, dan mencatat aktivitas ke CRM.',
+    target: 'Tim sales, pemasaran, dan pemilik bisnis.',
+    example: 'AI merangkum kebutuhan restoran yang mencari website dan POS, menandai prospek berdasarkan kesiapan, lalu menyusun draf follow-up untuk ditinjau tim sales.',
+    route_path: '/ai/sales-assistant',
+    sort_order: 2,
+  },
+  {
+    slug: 'internal-assistant',
+    name: 'AI Internal Assistant',
+    tagline: 'Asisten AI untuk Produktivitas Tim',
+    card_description: 'Akses informasi perusahaan dengan mudah.',
+    description: 'Menjadikan SOP, katalog, daftar harga, panduan kerja, kebijakan HR, dan dokumen perusahaan sebagai sumber pengetahuan yang dapat ditanyakan karyawan.',
+    target: 'Karyawan, HR, dan tim operasional perusahaan.',
+    example: 'Karyawan bertanya tentang prosedur refund. AI mencari jawaban dari SOP internal yang diizinkan dan menunjukkan informasi rujukannya.',
+    route_path: '/ai/internal-assistant',
+    sort_order: 3,
+  },
+  {
+    slug: 'data-analyst',
+    name: 'AI Data Analyst',
+    tagline: 'Analitik Bisnis dengan Bantuan AI',
+    card_description: 'Dapatkan insight dan rekomendasi dari data bisnis Anda.',
+    description: 'Membantu pemilik dan tim memahami perubahan kinerja, membandingkan periode, menemukan pola, dan merangkum hal yang perlu ditinjau. Keputusan tetap berada di tangan manusia.',
+    target: 'Pemilik bisnis, manajemen, dan tim operasional.',
+    example: 'Saat penjualan turun, AI membandingkan periode dan menunjukkan waktu atau produk yang paling berpengaruh, lalu memberi beberapa hal yang dapat dipertimbangkan.',
+    route_path: '/ai/data-analyst',
+    sort_order: 4,
+  },
+];
+
+export const aiProductPresentation = {
+  'customer-service': { tone: 'mint', icon: 'messages' },
+  'sales-assistant': { tone: 'purple', icon: 'brain' },
+  'internal-assistant': { tone: 'blue', icon: 'bot' },
+  'data-analyst': { tone: 'orange', icon: 'chart' },
+};

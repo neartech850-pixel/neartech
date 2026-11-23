@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, UserCheck, Maximize2, ShieldCheck, Clock, CheckCircle } from 'lucide-react';
+import { Maximize2, ShieldCheck, Clock, CheckCircle } from 'lucide-react';
 import { whyChooseUs, companyInfo } from '../data/companyData';
 import BrandLogo from './BrandLogo';
 import ParallaxTiltCard from './ParallaxTiltCard';
@@ -7,8 +7,6 @@ import ParallaxTiltCard from './ParallaxTiltCard';
 export default function WhyUsSection({ onOpenConsultation }) {
   const getWhyIcon = (id) => {
     switch (id) {
-      case 1: return <Award size={24} color="#0066FF" />;
-      case 2: return <UserCheck size={24} color="#0066FF" />;
       case 3: return <Maximize2 size={24} color="#0066FF" />;
       case 4: return <ShieldCheck size={24} color="#0066FF" />;
       case 5: return <Clock size={24} color="#0066FF" />;
@@ -22,9 +20,7 @@ export default function WhyUsSection({ onOpenConsultation }) {
       id="kontak"
     >
       <div className="section-container">
-        {/* Section Header with Blue Badge */}
         <div className="section-badge-header">
-          <div className="badge-number">06</div>
           <div className="badge-title-group">
             <h2 className="badge-title">MENGAPA MEMILIH NEARTECH?</h2>
             <span className="badge-subtitle">Nilai Tambah dan Komitmen Layanan Teknologi Terbaik untuk Pertumbuhan Bisnis Anda</span>

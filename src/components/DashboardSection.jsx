@@ -36,9 +36,7 @@ export default function DashboardSection() {
       id="dashboard"
     >
       <div className="section-container">
-        {/* Section Header with Blue Badge */}
         <div className="section-badge-header">
-          <div className="badge-number">04</div>
           <div className="badge-title-group">
             <h2 className="badge-title">TAMPILAN DASHBOARD NEARSCHOOL SUITE</h2>
             <span className="badge-subtitle">Antarmuka Modern, Intuitif, dan Responsif untuk Pengambilan Keputusan Cepat</span>

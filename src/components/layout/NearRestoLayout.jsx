@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Utensils, Receipt, ClipboardList, 
   Wallet, Users, Bell, Settings, 
-  LogOut, Menu, X, UserCog
+  LogOut, Menu, X, UserCog, ArrowLeft
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import './SuiteLayout.css';
@@ -141,6 +141,9 @@ export default function NearRestoLayout({ children, role: propRole = "Admin", us
             <button className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
               <Menu size={24} />
             </button>
+            <Link className="suite-topbar-home-link" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
             <div className="suite-topbar-welcome">
               <h1>Selamat datang, {user?.email || userName}</h1>
               <p>Berikut ringkasan operasional resto hari ini.</p>

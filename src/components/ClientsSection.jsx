@@ -69,9 +69,7 @@ export default function ClientsSection() {
 
   return (
     <section className="section-container clients-section" id="klien">
-      {/* Section Header with Blue Badge */}
       <div className="section-badge-header">
-        <div className="badge-number">06</div>
         <h2 className="badge-title">KLIEN KAMI</h2>
       </div>
 

@@ -1,0 +1,76 @@
+export const aiProductGuides = {
+  'customer-service': {
+    introduction: 'Pelanggan sering menanyakan hal yang sama: jam buka, menu, harga, lokasi, dan reservasi. Asisten ini menjawab dari informasi bisnis yang Anda siapkan, lalu melibatkan staf saat percakapan membutuhkan penanganan manusia.',
+    flow: ['Pelanggan bertanya', 'AI mencari informasi bisnis', 'AI menjawab atau membantu proses', 'Staf menangani kasus khusus'],
+    capabilities: [
+      { title: 'Jawaban untuk pertanyaan rutin', text: 'Memberikan informasi jam operasional, produk, harga, lokasi, dan kebijakan sesuai materi bisnis yang tersedia.' },
+      { title: 'Bantuan proses awal', text: 'Mengumpulkan kebutuhan pelanggan, misalnya tanggal, waktu, dan jumlah tamu untuk permintaan reservasi.' },
+      { title: 'Alihkan ke staf', text: 'Meneruskan keluhan, permintaan khusus, atau pertanyaan yang belum memiliki jawaban tepercaya kepada tim layanan.' },
+      { title: 'Layanan lebih konsisten', text: 'Membantu pelanggan mendapat respons awal yang jelas, termasuk di luar jam kerja staf jika kanalnya tersedia.' },
+    ],
+    scenarioTitle: 'Pertanyaan dan reservasi restoran',
+    scenarioIntro: 'Contoh ilustratif percakapan ketika informasi restoran sudah disiapkan untuk asisten.',
+    scenarioItems: [
+      { label: 'Pelanggan', text: 'Kak, besok restoran buka jam berapa?' },
+      { label: 'AI Customer Service', text: 'Besok restoran buka pukul 10.00–22.00 WIB. Apakah Anda ingin melakukan reservasi?' },
+      { label: 'Pelanggan', text: 'Ya, untuk enam orang pukul 19.00.' },
+      { label: 'Langkah berikutnya', text: 'AI mengumpulkan detail reservasi dan meneruskannya ke sistem atau staf sesuai alur yang disepakati.' },
+    ],
+    principle: 'Jawaban mengikuti informasi bisnis yang diberikan. Jika informasi tidak tersedia atau kasus memerlukan pertimbangan manusia, percakapan dialihkan ke staf.',
+  },
+  'sales-assistant': {
+    introduction: 'Saat banyak calon pelanggan masuk, tim sales perlu tahu siapa yang harus dihubungi lebih dulu dan apa kebutuhannya. Asisten ini membantu merangkum lead, menyusun prioritas, menyiapkan tindak lanjut, dan menjaga catatan CRM tetap rapi.',
+    flow: ['Lead masuk', 'AI merangkum kebutuhan', 'AI mengelompokkan prioritas', 'Aktivitas dicatat di CRM', 'Sales meninjau dan follow-up'],
+    capabilities: [
+      { title: 'Ringkasan kebutuhan lead', text: 'Membaca informasi awal seperti jenis usaha, kebutuhan, anggaran, dan waktu rencana pembelian.' },
+      { title: 'Prioritas hot, warm, cold', text: 'Membantu mengelompokkan prospek berdasarkan sinyal ketertarikan dan kelengkapan informasi, dengan kriteria yang disepakati tim.' },
+      { title: 'Draf tindak lanjut', text: 'Menyiapkan pesan follow-up yang relevan dengan percakapan atau proposal sebelumnya untuk ditinjau sales.' },
+      { title: 'Catatan CRM', text: 'Membantu mencatat ringkasan interaksi, status, dan langkah berikutnya agar proses penjualan mudah dipantau.' },
+    ],
+    scenarioTitle: 'Memilah calon pelanggan yang masuk',
+    scenarioIntro: 'Contoh ilustratif saat tim menerima banyak lead dengan kesiapan yang berbeda.',
+    scenarioItems: [
+      { label: 'Hot lead', text: 'Restoran A membutuhkan website dan POS, menyebut anggaran Rp30–50 juta, dan siap berdiskusi.' },
+      { label: 'Warm lead', text: 'Sekolah B mencari website dan PPDB, tetapi masih membandingkan pilihan.' },
+      { label: 'Cold lead', text: 'Perusahaan C belum menyampaikan kebutuhan atau jadwal yang jelas.' },
+      { label: 'Tindak lanjut', text: 'AI menyiapkan draf pesan sesuai konteks; sales memeriksa dan menentukan kapan pesan dikirim.' },
+    ],
+    principle: 'AI membantu memprioritaskan dan menyiapkan pekerjaan sales. Penilaian peluang, isi penawaran, dan komunikasi akhir tetap dapat ditinjau oleh tim.',
+  },
+  'internal-assistant': {
+    introduction: 'SOP, katalog, daftar harga, panduan kerja, dan kebijakan HR sering tersebar di banyak dokumen. Asisten ini membantu karyawan bertanya lewat chat dan menemukan jawaban dari pengetahuan internal yang diizinkan.',
+    flow: ['Dokumen disiapkan', 'Hak akses ditentukan', 'Karyawan bertanya', 'AI menjawab dari sumber internal'],
+    capabilities: [
+      { title: 'Pencarian pengetahuan internal', text: 'Menemukan informasi relevan dari SOP, PDF, katalog, daftar harga, dan dokumen produk yang disediakan.' },
+      { title: 'Jawaban yang mudah dipahami', text: 'Merangkum prosedur panjang menjadi langkah yang lebih jelas untuk pekerjaan sehari-hari.' },
+      { title: 'Rujukan dokumen', text: 'Menunjukkan sumber internal yang digunakan agar karyawan dapat memeriksa aturan aslinya.' },
+      { title: 'Akses sesuai izin', text: 'Membatasi sumber pengetahuan sesuai dokumen dan hak akses yang ditentukan perusahaan.' },
+    ],
+    scenarioTitle: 'Mencari prosedur refund',
+    scenarioIntro: 'Contoh ilustratif ketika SOP refund perusahaan sudah tersedia dan boleh diakses karyawan.',
+    scenarioItems: [
+      { label: 'Karyawan', text: 'Bagaimana prosedur refund pelanggan?' },
+      { label: 'AI Internal Assistant', text: 'Menurut SOP Refund, periksa bukti transaksi, verifikasi alasan pengajuan, lalu teruskan persetujuan sesuai batas kewenangan.' },
+      { label: 'Rujukan', text: 'Asisten mengarahkan karyawan ke bagian SOP yang menjadi dasar jawaban.' },
+    ],
+    principle: 'Asisten hanya menggunakan pengetahuan perusahaan yang diizinkan. Kebijakan resmi dan persetujuan tetap mengikuti penanggung jawab serta dokumen sumber.',
+  },
+  'data-analyst': {
+    introduction: 'Dashboard menunjukkan angka, tetapi pemilik bisnis juga perlu memahami penyebab perubahan dan pilihan tindak lanjut. Asisten ini membantu membandingkan data, menjelaskan pola, dan menyusun saran untuk dipertimbangkan.',
+    flow: ['Data bisnis tersedia', 'AI membandingkan dan mencari pola', 'AI menjelaskan temuan', 'Manusia mengambil keputusan'],
+    capabilities: [
+      { title: 'Analisis perubahan kinerja', text: 'Membandingkan penjualan, pesanan, atau indikator lain antarperiode berdasarkan data yang tersedia.' },
+      { title: 'Temukan bagian yang berpengaruh', text: 'Menyoroti produk, waktu, cabang, atau segmen yang paling berkaitan dengan perubahan.' },
+      { title: 'Penjelasan dalam bahasa biasa', text: 'Menjawab pertanyaan bisnis tanpa mengharuskan pemilik membaca seluruh grafik satu per satu.' },
+      { title: 'Saran untuk ditinjau', text: 'Memberi opsi tindakan berdasarkan pola data, disertai konteks agar tim dapat menilai kelayakannya.' },
+    ],
+    scenarioTitle: 'Memahami penurunan penjualan',
+    scenarioIntro: 'Angka di bawah hanya ilustrasi; hasil nyata bergantung pada kualitas dan cakupan data bisnis.',
+    scenarioItems: [
+      { label: 'Pemilik bisnis', text: 'Kenapa penjualan bulan ini turun?' },
+      { label: 'AI Data Analyst', text: 'Penjualan turun 8% dibanding bulan sebelumnya. Penurunan terbesar terlihat pada hari kerja pukul 14.00–17.00; transaksi minuman turun 15%.' },
+      { label: 'Pilihan tindakan', text: 'Pertimbangkan promo pada jam tersebut atau paket makanan dan minuman, lalu uji dampaknya dengan data berikutnya.' },
+    ],
+    principle: 'AI membantu memahami data, bukan menggantikan pemilik bisnis. Keputusan akhir tetap dibuat manusia setelah mempertimbangkan konteks operasional.',
+  },
+};

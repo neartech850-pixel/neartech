@@ -3,7 +3,7 @@ import React from 'react';
 export default function BrandLogo({ 
   variant = 'light', // 'light' | 'dark'
   size = 'normal',   // 'small' | 'normal' | 'large'
-  withTagline = false 
+  withTagline = false
 }) {
   const isDarkTheme = variant === 'dark';
 
@@ -81,7 +81,7 @@ export default function BrandLogo({
 
       {/* Brand Typography */}
       <div className="brand-logo-text-wrap">
-        <span className="brand-logo-name">neartech</span>
+        <span className="brand-logo-name">eartech</span>
         {withTagline && (
           <span className="brand-logo-tagline">Empowering Businesses Through Technology</span>
         )}

@@ -304,6 +304,32 @@
   gap: 16px;
 }
 
+.suite-topbar-home-link {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e1e8f1;
+  border-radius: 10px;
+  background: #fff;
+  color: #334d72;
+  box-shadow: 0 2px 6px #15284b0a;
+  transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.suite-topbar-home-link:hover {
+  transform: translateX(-2px);
+  border-color: #bcd2f4;
+  background: #f4f8ff;
+  color: #1459d4;
+}
+
+.suite-topbar-home-link:focus-visible {
+  outline: 3px solid #78a7ff;
+  outline-offset: 3px;
+}
+
 .suite-mobile-toggle {
   display: none;
   background: none;
@@ -412,4 +438,64 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 24px;
+}
+
+/* Chatbot Mobile Responsiveness */
+@media (max-width: 768px) {
+  .nearschool-chatbot-window {
+    width: 100vw !important;
+    height: 100vh !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    border-radius: 0 !important;
+    z-index: 100000 !important;
+  }
+  
+  .suite-topbar-welcome h1 {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+  }
+  
+  .suite-topbar-actions {
+    gap: 12px;
+  }
+  
+  .suite-topbar-actions button span {
+    display: none !important;
+  }
+  
+  .page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+  
+  .page-header-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  
+  .page-header-actions button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  
+  .search-filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .search-filter-row .search-input-container {
+    width: 100% !important;
+  }
+  .search-filter-row .bulk-actions {
+    width: 100% !important;
+    flex-direction: column !important;
+  }
+  .search-filter-row .bulk-actions button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
 }

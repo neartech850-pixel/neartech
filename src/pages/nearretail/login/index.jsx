@@ -29,9 +29,35 @@ export default function NearretailLogin() {
         password,
       });
 
-      if (error) throw error;
+      if (error) {
+        if (error.message === 'Invalid login credentials') {
+          throw new Error('Email atau kata sandi salah. Jika lupa kata sandi, pilih Lupa Sandi.');
+        }
+        throw error;
+      }
       if (data.session) {
-        localStorage.setItem('nearretail_role', role);
+        // Fetch role from nret_users
+        const { data: userData, error: userError } = await supabase
+          .from('nret_users')
+          .select('role')
+          .eq('email', email)
+          .single();
+
+        if (userError || !userData) {
+          // If not registered in our employee table, sign out
+          await supabase.auth.signOut();
+          throw new Error("Akun Anda tidak terdaftar sebagai Pegawai.");
+        }
+
+        const realRole = userData.role;
+
+        // Strict Role Validation
+        if (realRole !== role) {
+          await supabase.auth.signOut();
+          throw new Error(`Akses ditolak! Anda terdaftar sebagai ${realRole}, bukan ${role}.`);
+        }
+
+        localStorage.setItem('nearretail_role', realRole);
         navigate('/nearretail/dashboard');
       }
     } catch (err) {
@@ -88,7 +114,7 @@ export default function NearretailLogin() {
             <div style={{ marginBottom: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <label style={{ fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Kata Sandi</label>
-                <a href="#" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>Lupa Sandi?</a>
+                <Link to="/nearretail/reset-password" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>Lupa Sandi?</Link>
               </div>
               <input 
                 type="password" 
@@ -107,7 +133,7 @@ export default function NearretailLogin() {
                 onChange={(e) => setRole(e.target.value)}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
               >
-                <option value="Admin">Manajer Toko</option>
+                <option value="Admin">Manajer Toko (Admin)</option>
                 <option value="Kasir">Kasir</option>
                 <option value="Gudang">Staf Gudang</option>
               </select>

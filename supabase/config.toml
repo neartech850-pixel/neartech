@@ -1,0 +1,2 @@
+[functions.neartech-customer-chat]
+verify_jwt = false

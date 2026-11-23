@@ -15,8 +15,17 @@ export default function NearrestoLogin() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    const getFriendlyName = (roleStr) => {
+      if (roleStr === 'Admin') return 'Manajer Utama';
+      if (roleStr === 'Kasir') return 'Kasir Budi';
+      if (roleStr === 'Koki') return 'Chef Juna';
+      if (roleStr === 'Pelayan') return 'Pelayan Siti';
+      return 'Staf Resto';
+    };
+
     if (!isSupabaseConfigured) {
       localStorage.setItem('nearresto_role', role);
+      localStorage.setItem('nearresto_name', getFriendlyName(role));
       navigate('/nearresto/dashboard');
       return;
     }
@@ -30,8 +39,21 @@ export default function NearrestoLogin() {
       });
 
       if (error) throw error;
+      
+      // Strict Security Check: Hanya izinkan domain nearresto.com
+      if (!email.toLowerCase().endsWith('@nearresto.com')) {
+        await supabase.auth.signOut();
+        throw new Error("Akses ditolak: Akun ini bukan milik staf NearResto (Anda menggunakan email klinik/sekolah).");
+      }
+
+      // Strict Role Check: Pastikan email cocok dengan jabatan yang dipilih
+      if (!email.toLowerCase().startsWith(role.toLowerCase())) {
+        await supabase.auth.signOut();
+        throw new Error(`Akses ditolak: Email ini tidak memiliki hak akses sebagai ${role}.`);
+      }
       if (data.session) {
         localStorage.setItem('nearresto_role', role);
+        localStorage.setItem('nearresto_name', getFriendlyName(role));
         navigate('/nearresto/dashboard');
       }
     } catch (err) {
@@ -104,7 +126,15 @@ export default function NearrestoLogin() {
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Masuk Sebagai (Role)</label>
               <select
                 value={role}
-                onChange={(e) => setRole(e.target.value)}
+                onChange={(e) => {
+                  const newRole = e.target.value;
+                  setRole(newRole);
+                  // Auto-fill demo credentials
+                  if (newRole === 'Admin') { setEmail('admin@nearresto.com'); setPassword('admin123'); }
+                  else if (newRole === 'Kasir') { setEmail('kasir@nearresto.com'); setPassword('kasir123'); }
+                  else if (newRole === 'Koki') { setEmail('koki@nearresto.com'); setPassword('koki123'); }
+                  else if (newRole === 'Pelayan') { setEmail('pelayan@nearresto.com'); setPassword('pelayan123'); }
+                }}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
               >
                 <option value="Admin">Manajer / Owner</option>

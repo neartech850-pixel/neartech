@@ -42,7 +42,7 @@ export default function PPDB() {
           <thead>
             <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
               <th style={{ padding: '16px', fontWeight: '600' }}>No. Registrasi</th>
-              <th style={{ padding: '16px', fontWeight: '600' }}>Nama Calon Siswa</th>
+              <th style={{ padding: '16px', fontWeight: '600' }}>Nama Calon Murid</th>
               <th style={{ padding: '16px', fontWeight: '600' }}>Asal Sekolah</th>
               <th style={{ padding: '16px', fontWeight: '600' }}>Jalur</th>
               <th style={{ padding: '16px', fontWeight: '600' }}>Status</th>

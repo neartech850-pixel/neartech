@@ -87,21 +87,21 @@ export default function MonitorUjian() {
           <div style={{ background: '#eff6ff', padding: '16px', borderRadius: '12px', color: '#3b82f6' }}><Users size={24} /></div>
           <div>
             <h3 style={{ margin: '0 0 4px', fontSize: '0.9rem', color: '#64748b' }}>Total Peserta Aktif</h3>
-            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{totalPeserta} Siswa</p>
+            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{totalPeserta} Murid</p>
           </div>
         </div>
         <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ background: '#ecfdf5', padding: '16px', borderRadius: '12px', color: '#10b981' }}><CheckCircle2 size={24} /></div>
           <div>
             <h3 style={{ margin: '0 0 4px', fontSize: '0.9rem', color: '#64748b' }}>Selesai Ujian</h3>
-            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{selesaiUjian} Siswa</p>
+            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{selesaiUjian} Murid</p>
           </div>
         </div>
         <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ background: '#fee2e2', padding: '16px', borderRadius: '12px', color: '#ef4444' }}><AlertTriangle size={24} /></div>
           <div>
             <h3 style={{ margin: '0 0 4px', fontSize: '0.9rem', color: '#64748b' }}>Terindikasi Curang</h3>
-            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{terindikasiCurang} Siswa</p>
+            <p style={{ margin: 0, fontSize: '1.4rem', fontWeight: '700', color: '#1e293b' }}>{terindikasiCurang} Murid</p>
           </div>
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function MonitorUjian() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
-                <th style={{ padding: '16px', fontWeight: '600' }}>ID / Nama Siswa</th>
+                <th style={{ padding: '16px', fontWeight: '600' }}>ID / Nama Murid</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>IP Address</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Progress Pengerjaan (Live)</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Status</th>
@@ -145,7 +145,7 @@ export default function MonitorUjian() {
             <tbody>
               {participants.length === 0 ? (
                 <tr>
-                  <td colSpan="5" style={{ padding: '32px', textAlign: 'center', color: '#94a3b8' }}>Belum ada siswa yang masuk ke sesi ujian ini.</td>
+                  <td colSpan="5" style={{ padding: '32px', textAlign: 'center', color: '#94a3b8' }}>Belum ada murid yang masuk ke sesi ujian ini.</td>
                 </tr>
               ) : participants.map((p) => (
                 <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.3s' }}>

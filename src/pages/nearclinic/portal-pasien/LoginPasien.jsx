@@ -16,7 +16,16 @@ export default function LoginPasien() {
     setError(null);
 
     if (!isSupabaseConfigured) {
-      setError('Supabase belum dikonfigurasi.');
+      // Bypass untuk mode demo
+      if (rm.toUpperCase() === 'RM-00123' && dob === '1990-01-01') {
+        localStorage.setItem('nearclinic_role', 'Pasien');
+        localStorage.setItem('nearclinic_name', 'Budi Pasien Demo');
+        localStorage.setItem('nearclinic_patient_id', 'demo-patient-1');
+        localStorage.setItem('nearclinic_patient_rm', 'RM-00123');
+        navigate('/nearclinic/portal-pasien/dashboard');
+      } else {
+        setError('Mode Demo (tanpa database): Silakan gunakan RM: RM-00123 dan Tanggal Lahir: 1990-01-01');
+      }
       return;
     }
 

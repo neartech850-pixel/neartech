@@ -1,0 +1,18 @@
+# Upload only the files required to build the application.
+/*
+!/src/
+!/public/
+!/index.html
+!/package.json
+!/package-lock.json
+!/vite.config.js
+!/vercel.json
+!/.vercelignore
+
+# Environment files and local credentials must never be uploaded.
+.env*
+**/.env*
+.git/
+node_modules/
+.vercel/
+dist/

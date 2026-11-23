@@ -34,12 +34,10 @@ export default function AboutSection() {
       id="tentang-kami"
     >
       <div className="section-container">
-        {/* Section Header with Blue Badge */}
         <div className="section-badge-header">
-          <div className="badge-number">01</div>
           <div className="badge-title-group">
-            <h2 className="badge-title">TENTANG KAMI</h2>
-            <span className="badge-subtitle">Membangun Ekosistem Digital Berkelanjutan untuk Indonesia</span>
+            <h2 className="badge-title">Teknologi yang dekat dengan Anda.</h2>
+            <span className="badge-subtitle">Partner untuk langkah digital berikutnya.</span>
           </div>
         </div>
 

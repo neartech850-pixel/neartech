@@ -1,8 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { 
   Check, Globe, FileText, UserCheck, BookOpen, CreditCard, 
-  Award, GraduationCap, Users, Sparkles, ArrowRight, ShieldCheck, Smartphone,
+  Award, GraduationCap, Users, ShieldCheck, Smartphone,
   Lock, TrendingUp, Radio, SmartphoneCharging
 } from 'lucide-react';
 import { nearSchoolAdvantages, nearSchoolModules } from '../data/companyData';
@@ -22,7 +21,7 @@ export default function NearSchoolSection({ onOpenDemo }) {
       case 6: return <Award size={22} />;
       case 7: return <GraduationCap size={22} />;
       case 8: return <Users size={22} />;
-      default: return <Sparkles size={22} />;
+      default: return null;
     }
   };
 
@@ -32,11 +31,9 @@ export default function NearSchoolSection({ onOpenDemo }) {
       id="nearschool"
     >
       <div className="section-container">
-        {/* Section Header with Blue Badge */}
         <div className="section-badge-header">
-          <div className="badge-number">03</div>
           <div className="badge-title-group">
-            <h2 className="badge-title">NEARSCHOOL SUITE</h2>
+            <h2 className="badge-title">Sekolah terhubung. Masa depan terbuka.</h2>
             <span className="badge-subtitle">Sistem Informasi Manajemen Sekolah Terintegrasi (SIMS Modern)</span>
           </div>
         </div>
@@ -63,25 +60,13 @@ export default function NearSchoolSection({ onOpenDemo }) {
             </ul>
 
             <div className="nearschool-cta-box" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              <Link to="/nearschool/login" style={{ textDecoration: 'none' }}>
-                <button 
-                  className="nearschool-demo-btn"
-                  type="button"
-                >
-                  <Sparkles size={16} />
-                  <span>Jadwalkan Demo</span>
-                </button>
-              </Link>
-              <Link to="/nearschool/login" style={{ textDecoration: 'none' }}>
-                <button 
-                  className="nearschool-demo-btn"
-                  style={{ background: '#fff', color: '#0066FF', border: '1px solid #0066FF' }}
-                  type="button"
-                >
-                  <span>Buka Aplikasi NearSchool</span>
-                  <ArrowRight size={16} />
-                </button>
-              </Link>
+              <button
+                className="nearschool-demo-btn"
+                type="button"
+                onClick={() => onOpenDemo?.('NearSchool Suite')}
+              >
+                <span>Jadwalkan Demo</span>
+              </button>
             </div>
           </div>
 

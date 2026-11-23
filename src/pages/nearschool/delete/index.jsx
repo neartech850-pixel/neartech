@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertTriangle, Trash2, Loader2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 
-export default function DataSiswaDelete() {
+export default function DataMuridDelete() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -25,7 +25,7 @@ export default function DataSiswaDelete() {
         .eq('id', id);
 
       if (error) throw error;
-      navigate('/nearschool/data-siswa');
+      navigate('/nearschool/data-murid');
     } catch (err) {
       setError(err.message);
       setLoading(false);
@@ -41,9 +41,9 @@ export default function DataSiswaDelete() {
             <AlertTriangle size={32} color="#ef4444" />
           </div>
           
-          <h2 style={{ margin: '0 0 12px', color: '#1e293b' }}>Hapus Data Siswa?</h2>
+          <h2 style={{ margin: '0 0 12px', color: '#1e293b' }}>Hapus Data Murid?</h2>
           <p style={{ margin: '0 0 24px', color: '#64748b', lineHeight: '1.6' }}>
-            Anda yakin ingin menghapus data siswa dengan ID <strong>{id}</strong>? Tindakan ini tidak dapat dibatalkan dan semua riwayat akademik siswa ini akan terhapus.
+            Anda yakin ingin menghapus data murid dengan ID <strong>{id}</strong>? Tindakan ini tidak dapat dibatalkan dan semua riwayat akademik murid ini akan terhapus.
           </p>
 
           {error && (
@@ -53,7 +53,7 @@ export default function DataSiswaDelete() {
           )}
 
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-            <Link to="/nearschool/data-siswa" style={{ textDecoration: 'none', flex: 1 }}>
+            <Link to="/nearschool/data-murid" style={{ textDecoration: 'none', flex: 1 }}>
               <button type="button" disabled={loading} style={{ width: '100%', padding: '12px 24px', background: '#f8fafc', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer' }}>
                 Batal
               </button>

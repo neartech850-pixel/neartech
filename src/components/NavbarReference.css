@@ -1,0 +1,123 @@
+.is-landing-mode .cover-nav { color: #172139; }
+.is-landing-mode .cover-nav-inner {
+  width: min(100% - 9vw, 1320px);
+  padding-block: 22px 12px;
+  align-items: center;
+}
+.is-landing-mode .cover-nav-brand { flex-direction: row; align-items: center; gap: 14px; }
+.is-landing-mode .cover-nav-brand .brand-logo-container.size-large .brand-vector-logo { width: 35px; height: 35px; }
+.is-landing-mode .cover-nav-brand .brand-logo-container.size-large .brand-logo-name { font-size: 1.55rem; }
+.is-landing-mode .cover-nav-brand .brand-logo-container.is-dark .brand-logo-name { color: #10213e; }
+.is-landing-mode .cover-nav-tagline {
+  max-width: 145px;
+  padding-left: 14px;
+  border-left: 1px solid #cad5e8;
+  color: #66758e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.is-landing-mode .cover-nav-toggle { color: #2865c9; }
+.is-landing-mode .cover-nav-toggle:hover,
+.is-landing-mode .cover-nav-toggle:focus-visible { background: #e6edfb; }
+.is-landing-mode .cover-nav-dots { background-image: radial-gradient(circle, #2e6fd4 1.25px, transparent 1.5px); }
+
+@media (max-width: 700px) {
+  .is-landing-mode .cover-nav-inner { width: min(100% - 44px, 600px); margin-inline: auto; padding-top: 22px; }
+}
+
+@media (max-width: 460px) {
+  .is-landing-mode .cover-nav-tagline { display: none; }
+}
+
+/* Keep the navigation available above every section of the landing page. */
+.is-landing-mode .cover-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  background: rgba(250, 252, 255, .96);
+  border-bottom: 1px solid #e5ebf5;
+  box-shadow: 0 4px 18px rgba(22, 45, 84, .06);
+}
+
+.is-landing-mode .cover-nav-inner {
+  min-height: 72px;
+  padding-block: 10px;
+  gap: 24px;
+}
+
+.cover-nav-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2.2vw, 32px);
+  margin-left: auto;
+}
+
+.cover-nav-desktop a {
+  color: #344663;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.cover-nav-desktop a:hover,
+.cover-nav-desktop a:focus-visible { color: #1462d9; }
+.cover-nav-desktop a:focus-visible { outline: 2px solid #1462d9; outline-offset: 5px; border-radius: 2px; }
+
+.is-landing-mode .cover-nav-toggle {
+  flex: 0 0 44px;
+  background: #eaf1fc;
+  border-radius: 9px;
+}
+
+.is-landing-mode .cover-nav-toggle:hover,
+.is-landing-mode .cover-nav-toggle:focus-visible { background: #dce9fb; }
+
+.is-landing-mode .cover-nav-menu {
+  top: calc(100% + 8px);
+  right: max(4.5vw, calc((100vw - 1320px) / 2));
+  max-height: calc(100dvh - 96px);
+  border: 1px solid #e4eaf5;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(16, 34, 63, .17);
+}
+
+.is-landing-mode .cover-nav-menu :is(a, button) { color: #243957; }
+.is-landing-mode .cover-nav-menu :is(a, button):hover,
+.is-landing-mode .cover-nav-menu :is(a, button):focus-visible { background: #edf4ff; }
+.is-landing-mode .cover-nav-menu-label { color: #6680a7; }
+.is-landing-mode .cover-nav-menu button:last-child { color: #fff; background: #1462d9; }
+.is-landing-mode .cover-nav-menu button:last-child:hover,
+.is-landing-mode .cover-nav-menu button:last-child:focus-visible { background: #0d53bf; }
+
+.is-landing-mode :is(#tentang-kami, #solusi, #proses, #roadmap, .suite-carousel-card) {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 900px) {
+  .cover-nav-desktop { display: none; }
+  .is-landing-mode .cover-nav-tagline { display: none; }
+  .is-landing-mode .cover-nav-inner { justify-content: space-between; }
+}
+
+@media (max-width: 700px) {
+  .is-landing-mode .cover-nav-inner {
+    width: calc(100% - 32px);
+    min-height: 64px;
+    margin-inline: auto;
+    padding-block: 8px;
+  }
+  .is-landing-mode .cover-nav-brand { gap: 0; }
+  .is-landing-mode .cover-nav-brand .brand-logo-container.size-large .brand-vector-logo { width: 32px; height: 32px; }
+  .is-landing-mode .cover-nav-brand .brand-logo-container.size-large .brand-logo-name { font-size: 1.4rem; }
+  .is-landing-mode .cover-nav-toggle { width: 44px; height: 44px; }
+  .is-landing-mode .cover-nav-menu {
+    right: 16px;
+    width: min(340px, calc(100vw - 32px));
+    max-height: calc(100dvh - 80px);
+  }
+  .is-landing-mode :is(#tentang-kami, #solusi, #proses, #roadmap, .suite-carousel-card) {
+    scroll-margin-top: 80px;
+  }
+}

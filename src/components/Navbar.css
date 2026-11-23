@@ -1,0 +1,113 @@
+.is-landing-mode .cover-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  color: #fff;
+}
+
+.cover-nav-inner {
+  width: min(100% - 12vw, 1320px);
+  margin-inline: auto;
+  padding-block: 38px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cover-nav-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cover-nav-brand .brand-logo-container.size-large .brand-vector-logo {
+  width: clamp(38px, 4vw, 54px);
+  height: clamp(38px, 4vw, 54px);
+}
+
+.cover-nav-brand .brand-logo-container.size-large .brand-logo-name {
+  font-size: clamp(1.65rem, 2.9vw, 2.5rem);
+  font-weight: 700;
+}
+
+.cover-nav-tagline {
+  font-size: clamp(.72rem, 1vw, .9rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #eef4ff;
+}
+
+.cover-nav-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #88b9ed;
+  cursor: pointer;
+}
+
+.cover-nav-toggle:hover,
+.cover-nav-toggle:focus-visible { background: rgba(255, 255, 255, .1); }
+.cover-nav-toggle:focus-visible { outline: 2px solid #66c7ff; outline-offset: 3px; }
+
+.cover-nav-dots {
+  width: 29px;
+  height: 29px;
+  display: block;
+  background-image: radial-gradient(circle, #477fba 1.25px, transparent 1.5px);
+  background-size: 7px 7px;
+}
+
+.cover-nav-menu {
+  position: absolute;
+  top: 100%;
+  right: max(6vw, calc((100vw - 1320px) / 2));
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100svh - 90px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px;
+  border: 1px solid rgba(159, 202, 247, .16);
+  border-radius: 12px;
+  background: #081d39;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .32);
+}
+
+.cover-nav-menu a,
+.cover-nav-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #f1f6ff;
+  text-align: left;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cover-nav-menu a:hover,
+.cover-nav-menu button:hover,
+.cover-nav-menu :is(a, button):focus-visible { background: #174572; }
+.cover-nav-menu :is(a, button):focus-visible { outline: 2px solid #66c7ff; }
+.cover-nav-menu-label { padding: 14px 12px 4px; color: #92b2d6; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.cover-nav-menu button { margin-top: 10px; background: #0866d4; text-align: center; }
+
+@media (max-width: 700px) {
+  .cover-nav-inner { width: auto; margin-inline: 6%; padding-top: 34px; }
+  .cover-nav-brand { gap: 10px; }
+  .cover-nav-menu { right: 6%; }
+}

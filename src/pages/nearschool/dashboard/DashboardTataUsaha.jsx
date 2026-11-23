@@ -1,8 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import SuiteLayout from '../../../components/layout/SuiteLayout';
-import { Mail, ArrowDownToLine, ArrowUpFromLine, Box, Wallet, FileText } from 'lucide-react';
+import { Mail, ArrowDownToLine, ArrowUpFromLine, Box, Wallet, FileText, Loader2 } from 'lucide-react';
+import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 
 export default function DashboardTataUsaha() {
+  const [totalPemasukan, setTotalPemasukan] = useState(0);
+  const [totalPengeluaran, setTotalPengeluaran] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchKeuangan();
+  }, []);
+
+  const fetchKeuangan = async () => {
+    try {
+      if (!isSupabaseConfigured) return;
+      
+      const { data, error } = await supabase
+        .from('school_transactions')
+        .select('type, amount');
+
+      if (error) throw error;
+      
+      const trxs = data || [];
+      const pemasukan = trxs.filter(t => t.type === 'Pemasukan').reduce((sum, t) => sum + Number(t.amount), 0);
+      const pengeluaran = trxs.filter(t => t.type === 'Pengeluaran').reduce((sum, t) => sum + Number(t.amount), 0);
+      
+      setTotalPemasukan(pemasukan);
+      setTotalPengeluaran(pengeluaran);
+    } catch (err) {
+      console.error('Error fetching keuangan:', err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatRupiah = (number) => {
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+  };
+
   return (
     <SuiteLayout role="Tata Usaha" userName="Pak Rudi">
       
@@ -65,23 +101,23 @@ export default function DashboardTataUsaha() {
           </div>
         </div>
 
-        {/* Data Siswa Stats */}
+        {/* Data Murid Stats */}
         <div className="dashboard-card">
           <div className="dashboard-card-header">
-            <h3>Data Siswa</h3>
+            <h3>Data Murid</h3>
             <a href="#" className="card-action-link">Lihat Detail</a>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
-              <span style={{ color: '#64748b' }}>Total Siswa</span>
+              <span style={{ color: '#64748b' }}>Total Murid</span>
               <span style={{ fontWeight: '600', color: '#1e293b' }}>1.250</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
-              <span style={{ color: '#64748b' }}>Siswa Aktif</span>
+              <span style={{ color: '#64748b' }}>Murid Aktif</span>
               <span style={{ fontWeight: '600', color: '#10b981' }}>1.210</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#64748b' }}>Siswa Non-Aktif</span>
+              <span style={{ color: '#64748b' }}>Murid Non-Aktif</span>
               <span style={{ fontWeight: '600', color: '#ef4444' }}>40</span>
             </div>
           </div>
@@ -117,16 +153,20 @@ export default function DashboardTataUsaha() {
         <div className="dashboard-card">
           <div className="dashboard-card-header">
             <h3>Keuangan Sekolah</h3>
-            <a href="#" className="card-action-link">Lihat Laporan</a>
+            <a href="/nearschool/keuangan" className="card-action-link">Lihat Laporan</a>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <p style={{ margin: '0 0 8px', color: '#64748b', fontSize: '0.9rem' }}>Pemasukan Bulan Ini</p>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#10b981' }}>Rp 312.750.000</h2>
+              <p style={{ margin: '0 0 8px', color: '#64748b', fontSize: '0.9rem' }}>Pemasukan Total</p>
+              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#10b981' }}>
+                {loading ? <Loader2 size={20} className="spin" /> : formatRupiah(totalPemasukan)}
+              </h2>
             </div>
             <div>
-              <p style={{ margin: '0 0 8px', color: '#64748b', fontSize: '0.9rem' }}>Pengeluaran Bulan Ini</p>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ef4444' }}>Rp 198.450.000</h2>
+              <p style={{ margin: '0 0 8px', color: '#64748b', fontSize: '0.9rem' }}>Pengeluaran Total</p>
+              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ef4444' }}>
+                {loading ? <Loader2 size={20} className="spin" /> : formatRupiah(totalPengeluaran)}
+              </h2>
             </div>
           </div>
         </div>

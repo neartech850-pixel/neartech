@@ -1,12 +1,13 @@
 import React from 'react';
-import { X, Check, ArrowRight, Sparkles, Building, Target, Layers } from 'lucide-react';
+import { X, Check, ArrowRight, Target, Layers } from 'lucide-react';
 
 export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
   if (!suite) return null;
+  const hasModuleDetails = Boolean(suite.moduleDetails?.length);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-card-dialog suite-detail-dialog" onClick={(e) => e.stopPropagation()}>
+      <div className={`modal-card-dialog suite-detail-dialog${hasModuleDetails ? ' suite-solution-dialog' : ''}`} role="dialog" aria-modal="true" aria-labelledby="suite-modal-title" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close-btn" onClick={onClose} aria-label="Tutup Modal">
           <X size={20} />
         </button>
@@ -16,8 +17,7 @@ export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
           className="suite-modal-header" 
           style={{ backgroundColor: suite.color }}
         >
-          <span className="suite-modal-page-badge">{suite.page}</span>
-          <h2 className="suite-modal-title">{suite.name}</h2>
+          <h2 className="suite-modal-title" id="suite-modal-title">{suite.name}</h2>
           <p className="suite-modal-sub">{suite.subtitle}</p>
         </div>
 
@@ -25,8 +25,7 @@ export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
           {/* Overview */}
           <div className="suite-info-block">
             <h4 className="block-title">
-              <Sparkles size={18} color={suite.color} />
-              <span>Tentang Produk</span>
+              <span>{hasModuleDetails ? 'Tentang Solusi' : 'Tentang Produk'}</span>
             </h4>
             <p className="block-text">{suite.description}</p>
           </div>
@@ -44,9 +43,22 @@ export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
           <div className="suite-info-block">
             <h4 className="block-title">
               <Layers size={18} color={suite.color} />
-              <span>Modul &amp; Fitur Utama</span>
+              <span>{hasModuleDetails ? 'Cakupan Layanan' : 'Modul & Fitur Utama'}</span>
             </h4>
-            <div className="modal-modules-grid">
+            {hasModuleDetails ? (
+              <ol className="solution-module-details">
+                {suite.moduleDetails.map((mod, i) => (
+                  <li key={mod.title} className="solution-module-detail">
+                    <div className="solution-module-heading">
+                      <span className="solution-module-number" style={{ backgroundColor: suite.color }} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      <h5>{mod.title}</h5>
+                    </div>
+                    <p className="solution-module-description">{mod.description}</p>
+                    <p className="solution-module-example"><strong>Contoh penggunaan:</strong> {mod.example}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : <div className="modal-modules-grid">
               {suite.modules?.map((mod, i) => (
                 <div key={i} className="modal-module-chip">
                   <div className="chip-check-circle" style={{ backgroundColor: suite.color }}>
@@ -55,7 +67,7 @@ export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
                   <span>{mod}</span>
                 </div>
               ))}
-            </div>
+            </div>}
           </div>
 
           {/* Modal Action CTA */}
@@ -68,7 +80,7 @@ export default function SuiteDetailModal({ suite, onClose, onBookDemo }) {
                 onBookDemo(suite.name);
               }}
             >
-              <span>Jadwalkan Demo {suite.name}</span>
+              <span>{suite.actionLabel || `Jadwalkan Demo ${suite.name}`}</span>
               <ArrowRight size={16} />
             </button>
             <button className="suite-close-secondary-btn" onClick={onClose}>

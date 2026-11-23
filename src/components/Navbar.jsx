@@ -1,168 +1,124 @@
-import React, { useState, useEffect } from 'react';
-import BrandLogo from './BrandLogo';
-import { Menu, X, Sparkles, MessageCircle, ChevronDown } from 'lucide-react';
-import { useParallax } from '../hooks/useParallax';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
+import './NavbarDropdown.css';
+
+const sections = [
+  { label: 'Tentang Kami', href: '#tentang-kami' },
+  { label: 'Solusi', href: '#solusi' },
+  { label: 'Proses', href: '#proses' },
+  { label: 'Roadmap', href: '#roadmap' },
+];
+
+const products = [
+  { label: 'NearSchool Suite', href: '#nearschool' },
+  { label: 'NearClinic Suite', href: '#nearclinic' },
+  { label: 'NearResto Suite', href: '#nearresto' },
+  { label: 'NearRetail Suite', href: '#nearretail' },
+];
+
+const applications = [
+  { label: 'NearSchool', path: '/nearschool/login' },
+  { label: 'NearClinic', path: '/nearclinic/login' },
+  { label: 'NearResto', path: '/nearresto/login' },
+  { label: 'NearRetail', path: '/nearretail/login' },
+];
+
+const groups = [
+  { id: 'jelajahi', label: 'Jelajahi', items: sections },
+  { id: 'produk', label: 'Produk Kami', items: products },
+  { id: 'aplikasi', label: 'Buka Aplikasi', items: applications },
+];
 
 export default function Navbar({ onOpenConsultation }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const { scrollProgress } = useParallax();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
+  const navRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (!menuOpen && !openGroup) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        setOpenGroup(null);
+        if (menuOpen) toggleRef.current?.focus();
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const onPointerDown = (event) => {
+      if (!navRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+        setOpenGroup(null);
+      }
+    };
+    const onScroll = () => {
+      setMenuOpen(false);
+      setOpenGroup(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [menuOpen, openGroup]);
 
-  const navLinks = [
-    { label: 'Tentang Kami', href: '#tentang-kami' },
-    { label: 'Solusi', href: '#solusi' },
-    { label: 'Proses', href: '#proses' }
-  ];
-
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) element.scrollIntoView({ behavior: 'smooth' });
+  const goToSection = (event, href) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    setOpenGroup(null);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <header className={`navbar-header ${scrolled ? 'is-scrolled' : ''}`}>
-      {/* Scroll Parallax Reading Progress Indicator */}
-      <div 
-        className="navbar-scroll-progress-bar"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-      ></div>
-      <div className="navbar-container">
-        {/* Logo */}
-        <a href="#" className="navbar-logo-link" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-          <BrandLogo variant="light" size="small" withTagline={false} />
+    <header className="cover-nav" ref={navRef}>
+      <div className="cover-nav-inner">
+        <a className="cover-nav-brand" href="#hero" onClick={(event) => goToSection(event, '#hero')} aria-label="Neartech, kembali ke awal">
+          <BrandLogo variant="dark" size="large" />
+          <span className="cover-nav-tagline">Empowering Businesses Through Technology</span>
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="navbar-desktop-nav">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="navbar-nav-item"
-              onClick={(e) => handleNavClick(e, link.href)}
-            >
-              {link.label}
-            </a>
-          ))}
-          
-          <div className="navbar-dropdown-wrapper" style={{ position: 'relative' }} onMouseEnter={() => setDropdownOpen(true)} onMouseLeave={() => setDropdownOpen(false)}>
-            <span className="navbar-nav-item" style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              Produk Kami <ChevronDown size={16} />
-            </span>
-            {dropdownOpen && (
-              <div style={{ position: 'absolute', top: '100%', left: '0', background: 'white', borderRadius: '8px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', minWidth: '220px', padding: '12px', zIndex: 100 }}>
-                <Link to="/nearschool/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                  NearSchool Suite
-                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Sekolah</span>
-                </Link>
-                <Link to="/nearclinic/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                  NearClinic Suite
-                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Klinik</span>
-                </Link>
-                <Link to="/nearresto/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                  NearResto Suite
-                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Restoran</span>
-                </Link>
-                <Link to="/nearretail/login" style={{ display: 'block', padding: '12px', textDecoration: 'none', color: '#1e293b', fontWeight: '500', borderRadius: '6px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                  NearRetail Suite
-                  <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 'normal' }}>Aplikasi Manajemen Retail</span>
-                </Link>
+        <nav className={`cover-nav-menu${menuOpen ? ' is-open' : ''}`} id="cover-nav-menu" aria-label="Navigasi utama">
+          {groups.map(({ id, label, items }) => (
+            <div className="cover-nav-group" key={id}>
+              <button
+                className="cover-nav-group-toggle"
+                type="button"
+                aria-expanded={openGroup === id}
+                aria-controls={`cover-nav-${id}`}
+                onClick={() => setOpenGroup((current) => current === id ? null : id)}
+              >
+                {label}<ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <div className="cover-nav-dropdown" id={`cover-nav-${id}`} hidden={openGroup !== id}>
+                {items.map(({ label: itemLabel, href, path }) => path ? (
+                  <Link key={path} to={path} onClick={() => { setMenuOpen(false); setOpenGroup(null); }}>{itemLabel}</Link>
+                ) : (
+                  <a key={href} href={href} onClick={(event) => goToSection(event, href)}>{itemLabel}</a>
+                ))}
               </div>
-            )}
-          </div>
+            </div>
+          ))}
+          <button className="cover-nav-cta" type="button" onClick={() => { setMenuOpen(false); setOpenGroup(null); onOpenConsultation(); }}>
+            Konsultasi Gratis
+          </button>
         </nav>
 
-        {/* Action Controls */}
-        <div className="navbar-actions">
-          {/* CTA Button */}
-          <button
-            className="navbar-cta-btn"
-            onClick={onOpenConsultation}
-            type="button"
-          >
-            <Sparkles size={18} />
-            <span>Konsultasi Gratis</span>
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="navbar-mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
+        <button
+          className="cover-nav-toggle"
+          ref={toggleRef}
+          type="button"
+          aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          aria-controls="cover-nav-menu"
+          aria-expanded={menuOpen}
+          onClick={() => { setMenuOpen((open) => !open); setOpenGroup(null); }}
+        >
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
       </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="navbar-mobile-drawer">
-          <div className="mobile-links-list">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="mobile-link-item"
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div style={{ padding: '16px 20px', color: '#64748b', fontSize: '0.85rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '8px' }}>Produk Kami</div>
-            <Link 
-              to="/nearschool/login"
-              className="mobile-link-item"
-              style={{ paddingLeft: '32px' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              NearSchool Suite
-            </Link>
-            <Link 
-              to="/nearclinic/login"
-              className="mobile-link-item"
-              style={{ paddingLeft: '32px' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              NearClinic Suite
-            </Link>
-            <Link 
-              to="/nearresto/login"
-              className="mobile-link-item"
-              style={{ paddingLeft: '32px' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              NearResto Suite
-            </Link>
-            <Link 
-              to="/nearretail/login"
-              className="mobile-link-item"
-              style={{ paddingLeft: '32px' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              NearRetail Suite
-            </Link>
-          </div>
-          <button
-            className="mobile-cta-btn"
-            onClick={() => { setMobileMenuOpen(false); onOpenConsultation(); }}
-          >
-            <MessageCircle size={20} /> Hubungi Konsultan NearTech
-          </button>
-        </div>
-      )}
     </header>
   );
 }

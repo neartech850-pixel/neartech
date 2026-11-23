@@ -24,12 +24,10 @@ export default function ProcessSection() {
       id="proses"
     >
       <div className="section-container">
-        {/* Section Header with Blue Badge */}
         <div className="section-badge-header">
-          <div className="badge-number">05</div>
           <div className="badge-title-group">
-            <h2 className="badge-title">PROSES KERJA KAMI</h2>
-            <span className="badge-subtitle">Metodologi Implementasi Terstruktur, Transparan, dan Teruji</span>
+            <h2 className="badge-title">Dari ide menjadi solusi nyata.</h2>
+            <span className="badge-subtitle">Kami mendampingi setiap tahap perjalanan digital Anda.</span>
           </div>
         </div>
 
@@ -43,16 +41,17 @@ export default function ProcessSection() {
             />
           </div>
 
-          <div className="process-steps-row">
+          <div className="process-steps-row" role="list" aria-label="Roadmap proses kerja">
             {workProcess.map((item, index) => (
               <ParallaxTiltCard 
                 key={item.step} 
                 className="process-step-node"
                 maxTilt={8}
                 perspective={800}
+                role="listitem"
               >
                 {/* Step Number Tag */}
-                <span className="step-num-pill">Langkah 0{item.step}</span>
+                <span className="step-num-pill">Langkah {item.step}</span>
 
                 {/* Top Circular Node with Icon */}
                 <div className="step-circle-wrapper">

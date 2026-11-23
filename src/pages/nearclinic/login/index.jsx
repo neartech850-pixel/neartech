@@ -30,6 +30,13 @@ export default function NearclinicLogin() {
       });
 
       if (error) throw error;
+
+      // Strict Security Check: Hanya izinkan domain nearclinic.com
+      if (!email.toLowerCase().endsWith('@nearclinic.com')) {
+        await supabase.auth.signOut();
+        throw new Error("Akses ditolak: Akun ini bukan milik staf NearClinic (Anda menggunakan email restoran/sekolah).");
+      }
+
       if (data.session) {
         // Cek ID ke tabel nc_staffs untuk verifikasi peran sesungguhnya
         const { data: staffData, error: staffError } = await supabase

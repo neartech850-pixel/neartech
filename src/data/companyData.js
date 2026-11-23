@@ -89,6 +89,49 @@ export const suites = [
   }
 ];
 
+export const aiSolutions = [
+  {
+    id: 'ai-customer-service',
+    name: 'AI Customer Service',
+    subtitle: 'Asisten AI untuk Layanan Pelanggan',
+    color: '#0891B2',
+    page: 'Solusi AI',
+    description: 'Bantu pelanggan mendapatkan jawaban atas pertanyaan umum dan arahkan kebutuhan yang lebih kompleks kepada tim layanan Anda.',
+    target: 'Tim layanan pelanggan dan bisnis di berbagai industri',
+    modules: ['Jawaban berbasis FAQ bisnis', 'Informasi produk & layanan', 'Percakapan otomatis', 'Pengalihan ke tim layanan'],
+  },
+  {
+    id: 'ai-sales-agent',
+    name: 'AI Sales Agent',
+    subtitle: 'Asisten AI untuk Mendukung Penjualan',
+    color: '#7C3AED',
+    page: 'Solusi AI',
+    description: 'Dampingi calon pelanggan dalam mengenali produk, memahami kebutuhan mereka, dan menyiapkan tindak lanjut untuk tim penjualan.',
+    target: 'Tim sales, pemasaran, dan pemilik bisnis',
+    modules: ['Kualifikasi calon pelanggan', 'Rekomendasi produk', 'Ringkasan kebutuhan pelanggan', 'Dukungan tindak lanjut penjualan'],
+  },
+  {
+    id: 'ai-dashboard',
+    name: 'AI Dashboard',
+    subtitle: 'Analitik Bisnis dengan Bantuan AI',
+    color: '#2563EB',
+    page: 'Solusi AI',
+    description: 'Ubah data bisnis menjadi ringkasan dan visualisasi yang mudah dipahami untuk membantu tim memantau kinerja dan mengambil keputusan.',
+    target: 'Manajemen, pemilik bisnis, dan tim operasional',
+    modules: ['Visualisasi indikator kinerja', 'Ringkasan data otomatis', 'Analisis tren bisnis', 'Tanya jawab seputar data'],
+  },
+  {
+    id: 'ai-internal-assistant',
+    name: 'AI Internal Assistant',
+    subtitle: 'Asisten AI untuk Produktivitas Tim',
+    color: '#059669',
+    page: 'Solusi AI',
+    description: 'Bantu karyawan mencari informasi internal, memahami SOP, dan merangkum dokumen agar pekerjaan sehari-hari lebih efisien.',
+    target: 'Karyawan, tim HR, dan tim operasional perusahaan',
+    modules: ['Pencarian informasi internal', 'Tanya jawab SOP & kebijakan', 'Ringkasan dokumen', 'Dukungan tugas administrasi'],
+  },
+];
+
 export const services = [
   { id: 1, title: "Software Development", icon: "code", desc: "Aplikasi kustom sesuai kebutuhan spesifik bisnis" },
   { id: 2, title: "Web Development", icon: "globe", desc: "Website korporat, web portal, dan web apps modern" },
@@ -194,8 +237,6 @@ export const testimonial = {
 };
 
 export const whyChooseUs = [
-  { id: 1, title: "Berpengalaman dalam berbagai proyek digital", icon: "award" },
-  { id: 2, title: "Tim Profesional dan bersertifikasi", icon: "user-check" },
   { id: 3, title: "Solusi Fleksibel & Scalable", icon: "maximize-2" },
   { id: 4, title: "Keamanan Data Terjamin", icon: "shield-check" },
   { id: 5, title: "Layanan Support Responsif", icon: "clock" }
