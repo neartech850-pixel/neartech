@@ -1,0 +1,19 @@
+{
+  "generator": "Built-in image_gen",
+  "operation": "Recolor the existing wordmark to match the retro website without changing letterforms",
+  "source": "public/images/neartech-wordmark-transparent-v2.png",
+  "variants": [
+    {
+      "theme": "light",
+      "source": "public/images/neartech-wordmark-light-v3.png",
+      "web": "public/images/neartech-wordmark-light-v3.webp",
+      "prompt": "Use case: precise-object-edit / identity-preserve. Edit only the COLORS of the existing NEARTECH wordmark in the supplied transparent image. Preserve every exact letter outline, rounded geometric ribbon-fold shape, spacing, capitalization NEARTECH, proportions, overall image dimensions and the positions of every letter. Keep the transparent alpha background and all negative spaces between/inside letters fully transparent. No redesign, no different font, no extra symbol, no border, no text additions, no shadow, no glow, no background. Retain a subtle readable distinction between the front ribbon surfaces and the folded diagonal facets. This wordmark is for a playful pastel pink and cream retro website; the current saturated blue/cyan must be completely removed. LIGHT THEME PALETTE: use deep warm charcoal #302a32 for the dominant front ribbon letter surfaces and subdued dark plum #514254 for the folded ribbon facets, with extremely restrained #67556b highlights. The result should read as a clean elegant dark charcoal/plum logo, high contrast on light pink #eaa0df and cream #fffbed. Do not make it pastel light, pink-on-pink, blue, cyan, metallic or rainbow. Keep letterforms exact."
+    },
+    {
+      "theme": "dark",
+      "source": "public/images/neartech-wordmark-dark-v3.png",
+      "web": "public/images/neartech-wordmark-dark-v3.webp",
+      "prompt": "Use case: precise-object-edit / identity-preserve. Edit only the COLORS of the existing NEARTECH wordmark in the supplied transparent image. Preserve every exact letter outline, rounded geometric ribbon-fold shape, spacing, capitalization NEARTECH, proportions, overall image dimensions and the positions of every letter. Keep the transparent alpha background and all negative spaces between/inside letters fully transparent. No redesign, no different font, no extra symbol, no border, no text additions, no shadow, no glow, no background. Retain a subtle readable distinction between the front ribbon surfaces and the folded diagonal facets. This wordmark is for a playful pastel pink and cream retro website; the current saturated blue/cyan must be completely removed. DARK THEME PALETTE: use warm ivory cream #fff2dc for the dominant front ribbon letter surfaces and muted pastel lilac #d6b9db for the folded diagonal ribbon facets, with restrained #e8d5ed highlights. The result should read as a clean elegant light cream/lilac logo, high contrast on deep plum #38283f and charcoal #1f1e24. No blue, cyan, neon, metallic or rainbow colors. Keep letterforms exact."
+    }
+  ]
+}

@@ -143,6 +143,7 @@ export default function NearRetailDashboard() {
             ) : lowStockItems.length === 0 ? (
               <p style={{ color: '#16a34a', fontWeight: '500' }}>Stok aman! Tidak ada barang yang stoknya kritis saat ini.</p>
             ) : (
+              <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #e2e8f0', color: '#64748b', fontSize: '0.9rem' }}>
@@ -161,6 +162,7 @@ export default function NearRetailDashboard() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </div>

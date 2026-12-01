@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:nearchat": "node --test tests/nearchat.integration.test.mjs tests/nearchat-render.test.mjs tests/nearchat-profile.test.mjs tests/nearchat-scope.test.mjs tests/nearchat-email.test.mjs tests/nearchat-provider.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",

@@ -113,7 +113,8 @@ export default function NearRestoStok() {
       )}
 
       <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+        <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
             <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
               <th style={{ padding: '16px', color: '#475569' }}>Nama Bahan Baku</th>
@@ -169,12 +170,13 @@ export default function NearRestoStok() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Modal CRUD */}
       {showModal && canEdit && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '24px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '24px' }}>
             <h3 style={{ margin: '0 0 20px' }}>{editingId ? 'Edit Stok Bahan' : 'Tambah Bahan Baru'}</h3>
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: '16px' }}>

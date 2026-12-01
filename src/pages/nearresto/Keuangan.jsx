@@ -357,8 +357,8 @@ export default function NearRestoKeuangan() {
         const isEnough = received >= totals.grandTotal;
 
         return (
-          <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '32px', textAlign: 'center', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}>
+          <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="suite-modal-panel" style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '32px', textAlign: 'center', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}>
               <h3 style={{ margin: '0 0 8px', color: '#0f172a' }}>Pembayaran Tunai</h3>
               <p style={{ color: '#64748b', margin: '0 0 24px' }}>Meja {selectedOrder.table}</p>
               
@@ -431,8 +431,8 @@ export default function NearRestoKeuangan() {
 
       {/* Modal QRIS */}
       {showQrisModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '32px', textAlign: 'center', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '32px', textAlign: 'center', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}>
             <h3 style={{ margin: '0 0 8px', color: '#0f172a' }}>Scan QRIS untuk Membayar</h3>
             <p style={{ color: '#64748b', margin: '0 0 24px' }}>NMID: ID1234567890 ({settings.restoName})</p>
             
@@ -506,6 +506,7 @@ export default function NearRestoKeuangan() {
               <div>Tanggal  : {new Date().toLocaleString('id-ID')}</div>
             </div>
 
+            <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
             <table style={{ width: '100%', marginBottom: '16px' }}>
               <tbody>
                 {orderToPrint.items.map((item, idx) => (
@@ -516,6 +517,7 @@ export default function NearRestoKeuangan() {
                 ))}
               </tbody>
             </table>
+            </div>
 
             <div style={{ borderTop: '1px dashed black', paddingTop: '8px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>

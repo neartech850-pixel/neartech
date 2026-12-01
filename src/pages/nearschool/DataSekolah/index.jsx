@@ -9,7 +9,7 @@ export default function DataSekolah() {
         <h2 style={{ margin: '0 0 8px', color: '#1e293b' }}>Profil Institusi</h2>
         <p style={{ margin: '0 0 24px', color: '#64748b' }}>Informasi dasar dan infrastruktur sekolah Anda.</p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           
           <div style={{ padding: '24px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc', display: 'flex', gap: '20px' }}>
             <div style={{ width: '80px', height: '80px', borderRadius: '12px', background: '#3b82f6', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -40,7 +40,7 @@ export default function DataSekolah() {
 
           <div style={{ padding: '24px', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
             <h4 style={{ margin: '0 0 16px', color: '#1e293b' }}>Fasilitas Utama</h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               {['32 Ruang Kelas', 'Lab Komputer', 'Perpustakaan', 'Masjid', 'Lapangan Basket', 'Kantin Sehat'].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontSize: '0.9rem' }}>
                   <CheckCircle2 size={16} color="#10b981" />

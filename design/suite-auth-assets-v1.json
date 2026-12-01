@@ -1,0 +1,60 @@
+{
+  "generator": "Built-in image_gen",
+  "created": "2026-11-30",
+  "purpose": "Distinct industry scenes for each application's authentication pages",
+  "palette": {
+    "navy": "#06132e",
+    "blue": "#1763ef",
+    "white": "#ffffff"
+  },
+  "assets": [
+    {
+      "suite": "nearschool",
+      "filename": "neartech-auth-school-v1",
+      "prompt": "Use case: stylized-concept. Asset type: portrait background illustration for the left panel of a premium Indonesian software sign-in page. Create a finished, polished cinematic photorealistic 3D scene, portrait aspect ratio 2:3. Consistent Neartech visual family: midnight navy background #06132e, electric cobalt blue, cyan edge light, white ceramic and brushed silver materials, sophisticated architectural product photography, refined realistic textures, controlled soft volumetric lighting. Composition is essential: upper 45% and upper-left area must be quiet nearly solid midnight navy negative space for large white HTML headings and a logo that will be added in code. Place the main detailed scene in the lower half, spreading from center-bottom to lower-right; visually legible at a narrow portrait crop. Strongly recognizable industry-specific scene. This is artwork only, NOT a web page, NOT a screenshot, NOT a collage or contact sheet. No letters, no typography, no logos, no watermarks, no readable UI, no human faces, no humanoid robots, no repeated robot head. Primary subject: a beautiful modern school learning environment rendered as a carefully crafted architectural miniature: a contemporary white school building with blue glass windows, a small landscaped school courtyard, an open physical book in the foreground, a small blue globe and a white stylus tablet supporting the composition. A few subtle blue luminous knowledge connection paths between the learning objects. Camera is a gentle elevated three-quarter view. School building sits lower-right, open book lower-left, everything grounded on a single realistic navy surface. Education must be immediately recognizable. Spacious, hopeful, intelligent and organized; avoid a toy-like look or a floating icon collection.",
+      "name": "NearSchool",
+      "source": "public/images/blue-ai/auth/neartech-auth-school-v1.png",
+      "web": "public/images/blue-ai/auth/neartech-auth-school-v1.webp",
+      "width": 1024,
+      "height": 1536,
+      "generated_file": "exec-b41c61cf-68ae-4e7f-be22-e647f7eb5d8e.png",
+      "web_bytes": 146528
+    },
+    {
+      "suite": "nearclinic",
+      "filename": "neartech-auth-clinic-v1",
+      "prompt": "Use case: stylized-concept. Asset type: portrait background illustration for the left panel of a premium Indonesian software sign-in page. Create a finished, polished cinematic photorealistic 3D scene, portrait aspect ratio 2:3. Consistent Neartech visual family: midnight navy background #06132e, electric cobalt blue, cyan edge light, white ceramic and brushed silver materials, sophisticated architectural product photography, refined realistic textures, controlled soft volumetric lighting. Composition is essential: upper 45% and upper-left area must be quiet nearly solid midnight navy negative space for large white HTML headings and a logo that will be added in code. Place the main detailed scene in the lower half, spreading from center-bottom to lower-right; visually legible at a narrow portrait crop. Strongly recognizable industry-specific scene. This is artwork only, NOT a web page, NOT a screenshot, NOT a collage or contact sheet. No letters, no typography, no logos, no watermarks, no readable UI, no human faces, no humanoid robots, no repeated robot head. Primary subject: a sophisticated modern clinical consultation space in a compact cinematic still life: white medical examination chair and a refined blue-glass diagnostic monitor on a silver stand, with a beautifully realistic silver stethoscope and a clean white medical case in the near foreground. A subtle small blue luminous anatomical heart visualization is contained on the glass diagnostic monitor, no text or numbers. Clinical architecture curves softly into navy background, glass partition and white cabinetry in the lower-right. Camera at elevated three-quarter angle. Healthcare must be immediately recognizable. Calm, precise, trustworthy and reassuring. No surgery, no blood, no patients, no pills, no red crosses, no floating icon pile.",
+      "name": "NearClinic",
+      "source": "public/images/blue-ai/auth/neartech-auth-clinic-v1.png",
+      "web": "public/images/blue-ai/auth/neartech-auth-clinic-v1.webp",
+      "width": 1024,
+      "height": 1536,
+      "generated_file": "exec-7cc7c286-f85b-416a-b7d8-45cf5e78f2ba.png",
+      "web_bytes": 94356
+    },
+    {
+      "suite": "nearresto",
+      "filename": "neartech-auth-resto-v1",
+      "prompt": "Use case: stylized-concept. Asset type: portrait background illustration for the left panel of a premium Indonesian software sign-in page. Create a finished, polished cinematic photorealistic 3D scene, portrait aspect ratio 2:3. Consistent Neartech visual family: midnight navy background #06132e, electric cobalt blue, cyan edge light, white ceramic and brushed silver materials, sophisticated architectural product photography, refined realistic textures, controlled soft volumetric lighting. Composition is essential: upper 45% and upper-left area must be quiet nearly solid midnight navy negative space for large white HTML headings and a logo that will be added in code. Place the main detailed scene in the lower half, spreading from center-bottom to lower-right; visually legible at a narrow portrait crop. Strongly recognizable industry-specific scene. This is artwork only, NOT a web page, NOT a screenshot, NOT a collage or contact sheet. No letters, no typography, no logos, no watermarks, no readable UI, no human faces, no humanoid robots, no repeated robot head. Primary subject: an elegant contemporary restaurant vignette, white stone dining table with a thoughtfully plated appetizing pasta dish, silver cutlery, a clear water glass and a minimal cobalt-blue upholstered chair, with a small sleek point-of-sale tablet on the table, screen dark with only abstract blue light and no UI or text. In the lower-right background an open restaurant pass with a white ceramic serving plate and a subtle stainless steel chef station. Gentle rich food textures but the overall environment remains midnight navy, cobalt and clean white. Camera at intimate three-quarter restaurant-table height, distinct from an architectural miniature. Food and hospitality must be immediately recognizable. Premium, welcoming and beautifully composed, no floating food, no robots.",
+      "name": "NearResto",
+      "source": "public/images/blue-ai/auth/neartech-auth-resto-v1.png",
+      "web": "public/images/blue-ai/auth/neartech-auth-resto-v1.webp",
+      "width": 1024,
+      "height": 1536,
+      "generated_file": "exec-0c4960e4-5919-4c9d-9a19-2ee274c7b9d6.png",
+      "web_bytes": 94102
+    },
+    {
+      "suite": "nearretail",
+      "filename": "neartech-auth-retail-v1",
+      "prompt": "Use case: stylized-concept. Asset type: portrait background illustration for the left panel of a premium Indonesian software sign-in page. Create a finished, polished cinematic photorealistic 3D scene, portrait aspect ratio 2:3. Consistent Neartech visual family: midnight navy background #06132e, electric cobalt blue, cyan edge light, white ceramic and brushed silver materials, sophisticated architectural product photography, refined realistic textures, controlled soft volumetric lighting. Composition is essential: upper 45% and upper-left area must be quiet nearly solid midnight navy negative space for large white HTML headings and a logo that will be added in code. Place the main detailed scene in the lower half, spreading from center-bottom to lower-right; visually legible at a narrow portrait crop. Strongly recognizable industry-specific scene. This is artwork only, NOT a web page, NOT a screenshot, NOT a collage or contact sheet. No letters, no typography, no logos, no watermarks, no readable UI, no human faces, no humanoid robots, no repeated robot head. Primary subject: a premium modern retail checkout counter and display vignette. A refined white point-of-sale terminal with a dark cobalt-blue glowing blank screen, a silver handheld barcode scanner sitting in a cradle, clean white and cobalt shopping bags with handles, a few carefully arranged plain packaged products on small white risers, and softly lit minimal store shelves in the lower-right background. Everything has physical material realism: thick matte paper bags, ceramic-like white checkout counter, brushed metal scanner details and blue glass accents. Camera is a frontal three-quarter product-photography angle, lower half dominated by checkout terminal and shopping bags, no miniature school building, no medical objects, no food. Retail must be immediately recognizable. Modern, efficient and confident, no letters, barcodes or branded packages.",
+      "name": "NearRetail",
+      "source": "public/images/blue-ai/auth/neartech-auth-retail-v1.png",
+      "web": "public/images/blue-ai/auth/neartech-auth-retail-v1.webp",
+      "width": 1024,
+      "height": 1536,
+      "generated_file": "exec-9ed8afa5-ad48-47f5-85b6-c8f4f3a327ff.png",
+      "web_bytes": 85946
+    }
+  ]
+}

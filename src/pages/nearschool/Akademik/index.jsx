@@ -258,7 +258,7 @@ export default function Akademik() {
 
   return (
     <SuiteLayout role="Admin / Tata Usaha" userName="Admin NearSchool">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px', marginBottom: '24px' }}>
         {[
           { title: 'Total Rombel', value: loading ? '-' : `${classesList.length} Kelas`, icon: <BookOpen size={24} color="#3b82f6" />, bg: '#eff6ff' },
           { title: 'Tahun Ajaran', value: '2025/2026', icon: <Calendar size={24} color="#10b981" />, bg: '#ecfdf5' },
@@ -308,7 +308,7 @@ export default function Akademik() {
             Belum ada data kelas / rombel di Supabase. Silakan tambah kelas.
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
             {classesList.map((kbm) => {
               const rombelName = kbm.name || (kbm.description ? `${kbm.grade} ${kbm.description}` : (kbm.grade || ''));
               const classStudents = students.filter(s => s.class_name === rombelName);
@@ -349,7 +349,7 @@ export default function Akademik() {
                 </div>
                 
                 <div style={{ margin: '12px 0 16px', background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.8rem', color: '#475569' }}>
+                  <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.8rem', color: '#475569' }}>
                     <div><span style={{color: '#94a3b8', display: 'block', fontSize: '0.7rem'}}>Ketua:</span> <strong>{kbm.ketua_kelas || '-'}</strong></div>
                     <div><span style={{color: '#94a3b8', display: 'block', fontSize: '0.7rem'}}>Wakil:</span> <strong>{kbm.wakil_ketua || '-'}</strong></div>
                     <div><span style={{color: '#94a3b8', display: 'block', fontSize: '0.7rem'}}>Sekretaris:</span> <strong>{kbm.sekretaris || '-'}</strong></div>
@@ -433,8 +433,8 @@ export default function Akademik() {
 
       {/* Modal Tambah Rombel */}
       {isModalOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '400px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '400px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{isEditing ? 'Edit Rombel' : 'Tambah Rombel Baru'}</h3>
               <button onClick={() => setIsModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -546,8 +546,8 @@ export default function Akademik() {
 
       {/* Modal Tambah Murid ke Kelas */}
       {isAddStudentModalOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <div style={{ background: 'white', padding: '24px', borderRadius: '12px', width: '90%', maxWidth: '400px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '24px', borderRadius: '12px', width: '90%', maxWidth: '400px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#1e293b' }}>Tambah Murid</h2>
               <button onClick={() => setIsAddStudentModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -587,8 +587,8 @@ export default function Akademik() {
 
       {/* Modal Atur Pengurus Kelas */}
       {isOfficerModalOpen && selectedRombelForOfficers && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <div style={{ background: 'white', padding: '24px', borderRadius: '12px', width: '90%', maxWidth: '500px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '24px', borderRadius: '12px', width: '90%', maxWidth: '500px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#1e293b' }}>
                 Atur Pengurus Kelas <span style={{ color: '#3b82f6' }}>{selectedRombelForOfficers.name || (selectedRombelForOfficers.description ? `${selectedRombelForOfficers.grade} ${selectedRombelForOfficers.description}` : selectedRombelForOfficers.grade)}</span>
@@ -599,7 +599,7 @@ export default function Akademik() {
             </div>
             
             <form onSubmit={handleSaveOfficers}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
+              <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
                 {/* Ketua Kelas */}
                 <div>
                   <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: '#475569' }}>Ketua Kelas</label>

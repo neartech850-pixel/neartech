@@ -82,7 +82,7 @@ export default function MonitorUjian() {
 
   return (
     <SuiteLayout role="Kepala Sekolah" userName="Bpk. Budi Santoso">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '24px', marginBottom: '24px' }}>
         <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ background: '#eff6ff', padding: '16px', borderRadius: '12px', color: '#3b82f6' }}><Users size={24} /></div>
           <div>
@@ -132,7 +132,8 @@ export default function MonitorUjian() {
             <Loader2 size={32} className="spin" style={{ animation: 'spin 1s linear infinite' }} />
           </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+          <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
                 <th style={{ padding: '16px', fontWeight: '600' }}>ID / Nama Murid</th>
@@ -178,6 +179,7 @@ export default function MonitorUjian() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
         
         <style>{`

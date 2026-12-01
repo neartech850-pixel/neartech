@@ -1,0 +1,14 @@
+{
+  "generator": "Built-in image_gen",
+  "operation": "Transparent background extraction of the existing NearTech wordmark",
+  "source": "public/images/neartech-blue-ribbon-wordmark.png",
+  "assets": [
+    "public/images/neartech-wordmark-transparent-v2.png",
+    "public/images/neartech-wordmark-transparent-v2.webp"
+  ],
+  "prompt": "Use case: background-extraction / identity-preserve. Edit the provided existing NEARTECH wordmark. Remove only the off-white image background, including the white negative space inside and between all letters, to produce a genuinely transparent alpha logo. Preserve the exact existing uppercase spelling NEARTECH, the exact rounded geometric ribbon-fold letter silhouettes, spacing, existing cyan-to-royal-blue gradients, dark blue diagonal folded facets, and sharp contours. Do not redesign, reinterpret, add, remove, or change any letter. No extra symbol, tagline, border, glow, shadow, pink background, or replacement background. This is a technical clean transparent cutout of the existing brand asset, not a new logo. Output a wide landscape canvas cropped tightly around the complete wordmark with a small even transparent safety margin on every side, retaining its approximately 7.3:1 wordmark proportions. Make edges clean and anti-aliased, no residual white matte.",
+  "presentation": {
+    "viewBox": "36 195 2096 310",
+    "purpose": "Show the complete wordmark with even transparent safety padding at every responsive size"
+  }
+}

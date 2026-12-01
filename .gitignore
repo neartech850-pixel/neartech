@@ -27,6 +27,10 @@ dist-ssr
 .vercel/
 .env*
 **/.env*
+.nv
+.nv.*
+**/.nv
+**/.nv.*
 
 # Local account credentials, operational documents, and scratch data.
 /create_users.js
@@ -39,3 +43,4 @@ dist-ssr
 # Supabase CLI connection state stays on this machine.
 /supabase/.temp/
 /supabase/.branches/
+/.tmp-nearchat/

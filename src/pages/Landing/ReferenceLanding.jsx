@@ -7,15 +7,14 @@ import {
   Settings2, ShieldCheck, Sparkles, Store, Sun, UtensilsCrossed, X,
 } from 'lucide-react';
 import HeaderShowcase from './HeaderShowcase';
+import LandingLogo from '../../components/LandingLogo';
 import { solutionDetails } from './solutionDetails';
 import SuiteDetailModal from '../../components/SuiteDetailModal';
 import { companyInfo, suites } from '../../data/companyData';
 import { aiProductPresentation } from '../../data/aiProducts';
 import useAiProducts from '../../hooks/useAiProducts';
 import '../../App.css';
-import './home-reference.css';
-import './dark-mode.css';
-import './challenge-reference.css';
+import './retro-reference.css';
 
 const navigation = [
   { label: 'Home', href: '#hero' },
@@ -25,17 +24,11 @@ const navigation = [
   { label: 'About', href: '#tentang-kami' },
 ];
 
-function LandingLogo({ decorative = false }) {
-  return <span className="lp-reference-logo">
-    <img src="/images/neartech-blue-ribbon-wordmark.png" alt={decorative ? '' : 'Neartech'} />
-  </span>;
-}
-
 const applications = [
-  { label: 'NearSchool', path: '/nearschool/login' },
-  { label: 'NearClinic', path: '/nearclinic/login' },
-  { label: 'NearResto', path: '/nearresto/login' },
-  { label: 'NearRetail', path: '/nearretail/login' },
+  { label: 'NearSchool', path: '/nearschool/login', icon: GraduationCap },
+  { label: 'NearClinic', path: '/nearclinic/login', icon: HeartPulse },
+  { label: 'NearResto', path: '/nearresto/login', icon: UtensilsCrossed },
+  { label: 'NearRetail', path: '/nearretail/login', icon: Store },
 ];
 
 const challenges = [
@@ -81,6 +74,14 @@ const steps = [
   { title: 'Build', text: 'Software, AI, dan automation dikembangkan.' },
   { title: 'Integrate', text: 'Terhubung dengan sistem yang sudah digunakan.' },
   { title: 'Improve', text: 'Menggunakan data untuk terus meningkatkan sistem.' },
+];
+
+const processArtwork = [
+  'process-robot-discover-v4.webp',
+  'process-robot-design-v4.webp',
+  'process-robot-build-v4.webp',
+  'process-robot-integrate-v4.webp',
+  'process-robot-improve-v4.webp',
 ];
 
 function SectionHeading({ id, title, description, link, href }) {
@@ -251,7 +252,7 @@ export default function Landing() {
     window.open(`https://wa.me/${companyInfo.phoneRaw}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
-  return <div className={`app-root lp${theme === 'dark' ? ' is-dark-mode' : ''}`} data-theme={theme} ref={landingRef}>
+  return <div className={`app-root lp lp-retro${theme === 'dark' ? ' is-dark-mode' : ''}`} data-theme={theme} ref={landingRef}>
     <header className="lp-header"><div className="lp-header-inner">
       <a className="lp-brand" href="#hero" aria-label="Neartech, kembali ke awal"><LandingLogo decorative /></a>
       <nav className={`lp-nav${menuOpen ? ' is-open' : ''}`} id="lp-nav" aria-label="Navigasi utama">
@@ -259,7 +260,10 @@ export default function Landing() {
         <div className="lp-app-menu" ref={appMenuRef}>
           <button className="lp-app-toggle" type="button" aria-expanded={appsOpen} aria-controls="lp-app-dropdown" onClick={() => setAppsOpen((open) => !open)}>Buka Aplikasi <ChevronDown size={15} aria-hidden="true" /></button>
           {appsOpen && <div className="lp-app-dropdown" id="lp-app-dropdown">
-            {applications.map((app) => <Link key={app.path} to={app.path} onClick={() => { setAppsOpen(false); setMenuOpen(false); }}>{app.label}<ArrowRight size={15} aria-hidden="true" /></Link>)}
+            {applications.map((app) => {
+              const Icon = app.icon;
+              return <Link key={app.path} to={app.path} onClick={() => { setAppsOpen(false); setMenuOpen(false); }}><span className="lp-app-icon" aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></span><span className="lp-app-label">{app.label}</span><span className="lp-app-indicator" aria-hidden="true">+</span></Link>;
+            })}
           </div>}
         </div>
         <button className="lp-contact-button" type="button" onClick={() => { setMenuOpen(false); setAppsOpen(false); openConsultation(); }}>Contact Us</button>
@@ -321,7 +325,7 @@ export default function Landing() {
 
       <section className="lp-section lp-process" id="proses" aria-labelledby="lp-process-title"><div className="lp-container">
         <SectionHeading id="lp-process-title" title="How We Work" description="Proses kolaborasi kami untuk menghadirkan solusi terbaik bagi bisnis Anda." link="Lihat Detail Proses" href="#lp-process-steps" />
-        <div className="lp-process-steps" id="lp-process-steps">{steps.map((step, index) => <article className="lp-process-step" key={step.title}><span className="lp-step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
+        <div className="lp-process-steps" id="lp-process-steps">{steps.map((step, index) => <article className="lp-process-step" key={step.title}><div className="lp-process-artwork" aria-hidden="true"><img src={`/images/retro/${processArtwork[index]}`} alt="" width="1536" height="1024" loading="lazy" /></div><span className="lp-step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
         <div className="lp-process-mobile-visual"><img src="/images/hero-team-landscape.png" alt="Tim berkolaborasi menyusun solusi digital" loading="lazy" /><div className="lp-process-mobile-caption"><span className="lp-process-caption-icon"><Network size={15} /></span><strong>Kolaborasi untuk solusi terbaik</strong><span className="lp-process-caption-icon"><BriefcaseBusiness size={15} /></span></div></div>
       </div></section>
 

@@ -120,6 +120,7 @@ export default function NearRestoDashboard() {
             {activeOrders.length === 0 ? (
               <p style={{ color: '#64748b' }}>Semua pesanan telah disajikan. Dapur saat ini kosong.</p>
             ) : (
+              <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
@@ -149,6 +150,7 @@ export default function NearRestoDashboard() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </div>

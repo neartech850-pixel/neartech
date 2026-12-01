@@ -1,0 +1,29 @@
+{
+  "name": "Neartech AI SOLUTION",
+  "version": 3,
+  "reference": "User-selected N: two rounded vertical pillars, cyan-to-blue gradients, and a darker blue diagonal ribbon behind both pillars.",
+  "production": "Updated the existing native SVG monogram to match the supplied reference. The wordmark, tagline outlines, alignment, dimensions, and theme variants from version 2 are preserved. PNG and WebP are transparent exports of the same layout.",
+  "composition": "N at left; neartech at upper right; AI SOLUTION at lower right.",
+  "dimensions": { "svg_width": 509, "svg_height": 144, "raster_width": 2036, "raster_height": 576 },
+  "assets": [
+    {
+      "variant": "light background",
+      "svg": "/images/brand/neartech-ai-logo-light-v3.svg",
+      "png": "/images/brand/neartech-ai-logo-light-v3.png",
+      "webp": "/images/brand/neartech-ai-logo-light-v3.webp"
+    },
+    {
+      "variant": "dark background",
+      "svg": "/images/brand/neartech-ai-logo-dark-v3.svg",
+      "png": "/images/brand/neartech-ai-logo-dark-v3.png",
+      "webp": "/images/brand/neartech-ai-logo-dark-v3.webp"
+    },
+    {
+      "variant": "N monogram",
+      "svg": "/images/brand/neartech-n-icon-v3.svg",
+      "png": "/images/brand/neartech-n-icon-v3.png",
+      "webp": "/images/brand/neartech-n-icon-v3.webp"
+    }
+  ],
+  "build_script": "design/create_neartech_ai_logo.py"
+}

@@ -216,7 +216,8 @@ export default function DataMuridUpdate() {
             <div style={{ marginBottom: '24px' }}>
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Kata Sandi (Untuk Login)</label>
               <input 
-                type="text" 
+                type="password"
+                autoComplete="new-password"
                 name="password"
                 required
                 value={formData.password}
@@ -269,8 +270,8 @@ export default function DataMuridUpdate() {
 
       {/* Crop Modal */}
       {imageSrc && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ position: 'relative', width: '90%', height: '70%', background: '#333', borderRadius: '8px', overflow: 'hidden' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="suite-modal-panel" style={{ position: 'relative', width: '90%', height: '70%', background: '#333', borderRadius: '8px', overflow: 'hidden' }}>
             <Cropper
               image={imageSrc}
               crop={crop}

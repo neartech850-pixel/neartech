@@ -389,7 +389,7 @@ export default function CustomerMenu() {
       </header>
 
       {/* Menu List */}
-      <div style={{ padding: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '16px' }}>
+      <div style={{ padding: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 160px), 1fr))', gap: '16px' }}>
         {menus.map(menu => {
           const cartItem = cart.find(c => c.menuId === menu.id);
           return (

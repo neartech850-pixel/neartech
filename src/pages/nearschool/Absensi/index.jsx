@@ -224,7 +224,8 @@ export default function Absensi() {
         </div>
         
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+          <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
                 <th style={{ padding: '16px 20px', color: '#64748b', fontWeight: '600', fontSize: '0.85rem' }}>WAKTU SCAN</th>
@@ -282,6 +283,7 @@ export default function Absensi() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </SuiteLayout>

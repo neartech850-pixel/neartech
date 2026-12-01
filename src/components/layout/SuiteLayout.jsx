@@ -8,11 +8,13 @@ import {
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import NearSchoolChatbot from '../chat/NearSchoolChatbot';
+import useMobileDrawer from '../../hooks/useMobileDrawer';
 import './SuiteLayout.css';
+import SuiteBrand from './SuiteBrand';
 
 export default function SuiteLayout({ children, role: propRole = "User", userName = "Guest" }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { mobileMenuOpen, setMobileMenuOpen, isMobile, sidebarRef, toggleRef } = useMobileDrawer(location.pathname);
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
@@ -134,20 +136,15 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
   return (
     <div className="suite-layout-root">
       {/* Mobile Overlay */}
-      {mobileMenuOpen && (
+      {isMobile && mobileMenuOpen && (
         <div className="suite-mobile-overlay" onClick={() => setMobileMenuOpen(false)}></div>
       )}
 
       {/* Sidebar */}
-      <aside className={`suite-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
+      <aside id="suite-mobile-navigation" ref={sidebarRef} tabIndex={-1} className={`suite-sidebar ${mobileMenuOpen ? 'open' : ''}`} inert={isMobile && !mobileMenuOpen} role={isMobile && mobileMenuOpen ? 'dialog' : undefined} aria-modal={isMobile && mobileMenuOpen ? true : undefined} aria-label="Menu aplikasi">
         <div className="suite-sidebar-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div className="suite-sidebar-icon">
-              <School size={20} />
-            </div>
-            <h2>NearSchool</h2>
-          </div>
-          <button className="suite-sidebar-close" onClick={() => setMobileMenuOpen(false)}>
+          <SuiteBrand suite="nearschool" />
+          <button aria-label="Tutup menu" className="suite-sidebar-close" onClick={() => setMobileMenuOpen(false)}>
             <X size={24} />
           </button>
         </div>
@@ -171,11 +168,11 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
       </aside>
 
       {/* Main Content Area */}
-      <div className="suite-main-wrapper">
+      <div className="suite-main-wrapper" inert={isMobile && mobileMenuOpen}>
         {/* Topbar */}
         <header className="suite-topbar">
           <div className="suite-topbar-left">
-            <button className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
+            <button ref={toggleRef} aria-label="Buka menu" aria-controls="suite-mobile-navigation" aria-expanded={mobileMenuOpen} className="suite-mobile-toggle" onClick={() => setMobileMenuOpen(true)}>
               <Menu size={24} />
             </button>
             <Link className="suite-topbar-home-link" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
@@ -191,7 +188,7 @@ export default function SuiteLayout({ children, role: propRole = "User", userNam
             <div className="suite-topbar-date">
               {currentDate}
             </div>
-            <button className="suite-notification-btn">
+            <button className="suite-notification-btn" aria-label="Notifikasi">
               <Bell size={20} />
               <span className="suite-notification-badge"></span>
             </button>

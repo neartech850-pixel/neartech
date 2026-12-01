@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Activity, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function LoginPasien() {
   const navigate = useNavigate();
@@ -74,6 +75,7 @@ export default function LoginPasien() {
             Cek nomor antrean, jadwal periksa, dan riwayat rekam medis Anda dari mana saja.
           </p>
         </div>
+        <SuiteAuthScene suite="nearclinic" />
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>

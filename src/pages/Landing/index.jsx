@@ -1,1 +1,1 @@
-export { default } from './ReferenceLanding';
+export { default } from './BlueLanding';

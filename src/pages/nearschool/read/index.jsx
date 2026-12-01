@@ -363,7 +363,8 @@ function DataMuridReadContent() {
         )}
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+          <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
                 <th style={{ padding: '16px', width: '40px' }}>
@@ -376,7 +377,6 @@ function DataMuridReadContent() {
                 <th style={{ padding: '16px', fontWeight: '600' }}>NIS</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Nama Lengkap</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Kelas</th>
-                <th style={{ padding: '16px', fontWeight: '600' }}>Kata Sandi</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Status</th>
                 <th style={{ padding: '16px', fontWeight: '600', textAlign: 'right' }}>Aksi</th>
               </tr>
@@ -384,14 +384,14 @@ function DataMuridReadContent() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px' }}>
+                  <td colSpan="6" style={{ textAlign: 'center', padding: '40px' }}>
                     <Loader2 size={32} color="#3b82f6" className="spin" style={{ animation: 'spin 1s linear infinite' }} />
                     <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
                   </td>
                 </tr>
               ) : students.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
+                  <td colSpan="6" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
                     Belum ada data murid.
                   </td>
                 </tr>
@@ -420,7 +420,6 @@ function DataMuridReadContent() {
                       </div>
                     </td>
                     <td style={{ padding: '16px', color: '#475569' }}>{student.class_name}</td>
-                    <td style={{ padding: '16px', color: '#475569', fontFamily: 'monospace' }}>{student.password || '123456'}</td>
                     <td style={{ padding: '16px' }}>
                       <span style={{ 
                         padding: '4px 12px', 
@@ -452,13 +451,14 @@ function DataMuridReadContent() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 
       {/* Modal Edit Massal Murid */}
       {isBulkEditOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: '1.2rem' }}>Edit Massal Murid</h3>
@@ -506,7 +506,8 @@ function DataMuridReadContent() {
               <div style={{ marginBottom: '16px' }}>
                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: '#475569' }}>Ubah Password Massal</label>
                 <input 
-                  type="text" 
+                  type="password"
+                  autoComplete="new-password"
                   value={bulkEditData.password}
                   onChange={(e) => setBulkEditData({...bulkEditData, password: e.target.value})}
                   style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}

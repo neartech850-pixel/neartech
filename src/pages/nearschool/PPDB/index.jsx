@@ -38,7 +38,8 @@ export default function PPDB() {
 
       <div className="dashboard-card" style={{ padding: '32px' }}>
         <h3 style={{ margin: '0 0 16px', color: '#1e293b' }}>Pendaftar Terbaru</h3>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+        <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
             <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
               <th style={{ padding: '16px', fontWeight: '600' }}>No. Registrasi</th>
@@ -72,6 +73,7 @@ export default function PPDB() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </SuiteLayout>
   );

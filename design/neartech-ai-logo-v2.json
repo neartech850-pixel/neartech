@@ -1,0 +1,42 @@
+{
+  "name": "Neartech AI SOLUTION",
+  "final_version": 2,
+  "composition": "N biru di kiri; neartech di kanan atas; AI SOLUTION di kanan bawah.",
+  "colors": {
+    "monogram": "#1763ef",
+    "light_wordmark": "#102344",
+    "light_tagline": "#41699d",
+    "dark_wordmark": "#ffffff",
+    "dark_tagline": "#bfd9ff"
+  },
+  "production": "Built-in ImageGen was used for initial logo exploration. The final production assets were rebuilt as native SVG paths for clean transparency, exact spelling, and scalable edges. Typography is outlined, so the SVG files require no installed fonts. PNG/WebP files are exports of the same native layout.",
+  "dimensions": {
+    "svg_width": 509,
+    "svg_height": 144,
+    "raster_width": 2036,
+    "raster_height": 576
+  },
+  "assets": [
+    {
+      "variant": "light background",
+      "svg": "/images/brand/neartech-ai-logo-light-v2.svg",
+      "png": "/images/brand/neartech-ai-logo-light-v2.png",
+      "webp": "/images/brand/neartech-ai-logo-light-v2.webp"
+    },
+    {
+      "variant": "dark background",
+      "svg": "/images/brand/neartech-ai-logo-dark-v2.svg",
+      "png": "/images/brand/neartech-ai-logo-dark-v2.png",
+      "webp": "/images/brand/neartech-ai-logo-dark-v2.webp"
+    },
+    {
+      "variant": "N monogram",
+      "svg": "/images/brand/neartech-n-icon-v2.svg"
+    }
+  ],
+  "build_script": "design/create_neartech_ai_logo.py",
+  "concept_prompts": [
+    "Use case: logo-brand. Create a finished premium horizontal logo asset for an AI company with a genuinely transparent background. Exact composition: a distinctive bold uppercase N monogram in bright royal blue #1763EF on the LEFT; on the RIGHT, two lines of typography, large lowercase \"neartech\" on the TOP line and smaller widely tracked uppercase \"AI SOLUTION\" on the BOTTOM line. Spell the brand n-e-a-r-t-e-c-h exactly. Spell the tagline A-I SPACE S-O-L-U-T-I-O-N exactly, singular SOLUTION, no extra S. The icon is a single instantly readable geometric N, elegantly constructed from two rounded vertical stems joined by one diagonal with a subtle forward motion/ribbon idea, absolutely not an M or lightning bolt. The icon is about the height of the entire two-line wordmark. Main wordmark in solid deep navy #102344, medium-weight contemporary geometric sans-serif, smoothly rounded lowercase letterforms, with high legibility and professional precision. Tagline in medium blue #41699D, clean sans-serif with carefully even generous letterspacing, aligned under neartech and fitting the same visual width. Reference composition is an AI agency logo: icon at left and large brand name with a smaller tracked tagline stacked at right. This is the finished logo artwork alone, not a presentation or mockup. Crisp flat vector-like shapes, excellent optical kerning and professional baseline alignment. Wide horizontal composition, centered logo, minimal transparent padding, generous but controlled gap between icon and type. ONLY blue and navy, no purple, pink, red or multicolor. No lighting, no gradients, no glow, no texture, no shadows, no decorative background, no borders, no additional symbols, no mockup, no watermark. Background must be fully transparent including all negative space.",
+    "Edit target: the supplied transparent Neartech logo. Make ONLY a color variant for use on a dark navy website header. Preserve the exact original canvas dimensions, alpha transparency, every letter shape, the exact lowercase text \"neartech\", the exact uppercase tagline \"AI SOLUTION\", the N monogram outline, the positions, alignment, spacing, baseline, kerning and all negative spaces. Keep the N monogram BLUE, saturated royal blue #1763EF, do not recolor the icon white. Change only the main wordmark \"neartech\" from dark navy to pure WHITE #FFFFFF, and the smaller tagline \"AI SOLUTION\" to light ice blue #BFD9FF. The arrangement must remain N icon on left, neartech upper right, AI SOLUTION below neartech. No redesign, no added elements, no glow, no shadow, no background, no border, no mockup. Preserve the genuinely transparent alpha background."
+  ]
+}

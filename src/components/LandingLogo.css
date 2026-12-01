@@ -1,0 +1,21 @@
+.lp-reference-logo.nt-ai-logo[data-variant] {
+  display: block;
+  aspect-ratio: 509 / 144;
+}
+
+.lp-reference-logo.nt-ai-logo :is(.nt-logo-light, .nt-logo-dark) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lp-reference-logo.nt-ai-logo .nt-logo-dark,
+.lp-reference-logo.nt-ai-logo[data-variant='dark'] .nt-logo-light,
+.is-dark-mode .lp-reference-logo.nt-ai-logo[data-variant='auto'] .nt-logo-light {
+  display: none;
+}
+
+.lp-reference-logo.nt-ai-logo[data-variant='dark'] .nt-logo-dark,
+.is-dark-mode .lp-reference-logo.nt-ai-logo[data-variant='auto'] .nt-logo-dark {
+  display: block;
+}

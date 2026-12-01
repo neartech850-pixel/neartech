@@ -12,6 +12,10 @@
 # Environment files and local credentials must never be uploaded.
 .env*
 **/.env*
+.nv
+.nv.*
+**/.nv
+**/.nv.*
 .git/
 node_modules/
 .vercel/

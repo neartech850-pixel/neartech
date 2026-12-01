@@ -1,0 +1,83 @@
+{
+  "generator": "Built-in image_gen",
+  "request": "Remove the rabbit-ear-shaped dish antennas from every active illustration of this NearTech robot.",
+  "constraints": [
+    "Only remove both large dish antennas, their stalks, tips and raised mounting sockets.",
+    "Preserve the face, pose, artwork style, scene objects, clothes, central head vent and circular side earcup.",
+    "Preserve each original canvas size and transparent alpha channel.",
+    "Retain the original artwork files as previous versions; website references use the new earless assets."
+  ],
+  "webEncoding": "WebP, quality 88, alpha preserved; PNG originals retained.",
+  "assets": [
+    {
+      "id": "hero",
+      "editSource": "public/images/retro/hero-robot-v1.png",
+      "source": "public/images/retro/hero-robot-v2.png",
+      "web": "public/images/retro/hero-robot-v2.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the provided NearTech hero robot illustration. Remove ONLY the two oversized rabbit-ear-shaped satellite dish antennas above the robot's head: both oval coral-and-cream dishes, their long cream stalks, ball tips, and their raised mint mounting sockets. Repair the mustard-yellow top outline of the television head naturally so it is smooth and earless; retain the small central vent. Do not replace the ears with any horns, stalks, antennas, or new decoration. Preserve exactly the same friendly mint screen with two eyes and smile, round side earcup, head shape, body, limbs, raised welcoming hand, backpack, two tiny human technicians, isometric platform, all colors, ink crosshatching, paper texture, pose, subject size and placement. Keep the original square canvas and original framing; leave the vacated space above the head transparent and do not crop or enlarge the robot. Preserve genuine transparent alpha background everywhere outside the existing subjects. This is a surgical removal, not a redesign."
+    },
+    {
+      "id": "discover",
+      "editSource": "public/images/retro/process-robot-discover-v3.png",
+      "source": "public/images/retro/process-robot-discover-v4.png",
+      "web": "public/images/retro/process-robot-discover-v4.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech process illustration. Make only this surgical change: remove BOTH large rabbit-ear-shaped dish antennas above the robot head, including both coral-and-cream oval dishes, cream support stalks, ball tips, and raised mint mounting sockets. Restore the mustard-yellow helmet's smooth top contour. Keep its existing small central vent and round side earcup. Do not add replacement ears, horns, antennas, or new objects. Preserve the face with two friendly eyes and smile, exact head/body proportions, pose, limb positions, palette, dark ink outlines, crosshatching, paper texture, and every other scene object unchanged. Keep the identical 1536 by 1024 landscape canvas, framing, scale, and positions: do not zoom, recenter, crop, or redraw the composition. Leave the removed-ear area empty and transparent. Preserve a genuine transparent alpha background; no opaque backdrop or added fog. Scene objects that must remain exactly intact: research documents, handheld magnifying glass, research desk, lamp, and human researcher."
+    },
+    {
+      "id": "design",
+      "editSource": "public/images/retro/process-robot-design-v3.png",
+      "source": "public/images/retro/process-robot-design-v4.png",
+      "web": "public/images/retro/process-robot-design-v4.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech process illustration. Make only this surgical change: remove BOTH large rabbit-ear-shaped dish antennas above the robot head, including both coral-and-cream oval dishes, cream support stalks, ball tips, and raised mint mounting sockets. Restore the mustard-yellow helmet's smooth top contour. Keep its existing small central vent and round side earcup. Do not add replacement ears, horns, antennas, or new objects. Preserve the face with two friendly eyes and smile, exact head/body proportions, pose, limb positions, palette, dark ink outlines, crosshatching, paper texture, and every other scene object unchanged. Keep the identical 1536 by 1024 landscape canvas, framing, scale, and positions: do not zoom, recenter, crop, or redraw the composition. Leave the removed-ear area empty and transparent. Preserve a genuine transparent alpha background; no opaque backdrop or added fog. Scene objects that must remain exactly intact: stylus, wireframe drafting tablet, ruler, sketch sheets, and human designer."
+    },
+    {
+      "id": "build",
+      "editSource": "public/images/retro/process-robot-build-v3.png",
+      "source": "public/images/retro/process-robot-build-v4.png",
+      "web": "public/images/retro/process-robot-build-v4.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech process illustration. Make only this surgical change: remove BOTH large rabbit-ear-shaped dish antennas above the robot head, including both coral-and-cream oval dishes, cream support stalks, ball tips, and raised mint mounting sockets. Restore the mustard-yellow helmet's smooth top contour. Keep its existing small central vent and round side earcup. Do not add replacement ears, horns, antennas, or new objects. Preserve the face with two friendly eyes and smile, exact head/body proportions, pose, limb positions, palette, dark ink outlines, crosshatching, paper texture, and every other scene object unchanged. Keep the identical 1536 by 1024 landscape canvas, framing, scale, and positions: do not zoom, recenter, crop, or redraw the composition. Leave the removed-ear area empty and transparent. Preserve a genuine transparent alpha background; no opaque backdrop or added fog. Scene objects that must remain exactly intact: screwdriver, circuit board, computer on the workbench, tools, and human engineer."
+    },
+    {
+      "id": "integrate",
+      "editSource": "public/images/retro/process-robot-integrate-v3.png",
+      "source": "public/images/retro/process-robot-integrate-v4.png",
+      "web": "public/images/retro/process-robot-integrate-v4.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech process illustration. Make only this surgical change: remove BOTH large rabbit-ear-shaped dish antennas above the robot head, including both coral-and-cream oval dishes, cream support stalks, ball tips, and raised mint mounting sockets. Restore the mustard-yellow helmet's smooth top contour. Keep its existing small central vent and round side earcup. Do not add replacement ears, horns, antennas, or new objects. Preserve the face with two friendly eyes and smile, exact head/body proportions, pose, limb positions, palette, dark ink outlines, crosshatching, paper texture, and every other scene object unchanged. Keep the identical 1536 by 1024 landscape canvas, framing, scale, and positions: do not zoom, recenter, crop, or redraw the composition. Leave the removed-ear area empty and transparent. Preserve a genuine transparent alpha background; no opaque backdrop or added fog. Scene objects that must remain exactly intact: two computer terminals, connection plugs and cables, and human technician."
+    },
+    {
+      "id": "improve",
+      "editSource": "public/images/retro/process-robot-improve-v3.png",
+      "source": "public/images/retro/process-robot-improve-v4.png",
+      "web": "public/images/retro/process-robot-improve-v4.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech process illustration. Make only this surgical change: remove BOTH large rabbit-ear-shaped dish antennas above the robot head, including both coral-and-cream oval dishes, cream support stalks, ball tips, and raised mint mounting sockets. Restore the mustard-yellow helmet's smooth top contour. Keep its existing small central vent and round side earcup. Do not add replacement ears, horns, antennas, or new objects. Preserve the face with two friendly eyes and smile, exact head/body proportions, pose, limb positions, palette, dark ink outlines, crosshatching, paper texture, and every other scene object unchanged. Keep the identical 1536 by 1024 landscape canvas, framing, scale, and positions: do not zoom, recenter, crop, or redraw the composition. Leave the removed-ear area empty and transparent. Preserve a genuine transparent alpha background; no opaque backdrop or added fog. Scene objects that must remain exactly intact: analytics monitor with ascending bars and trend line, tools, and human teammate with clipboard."
+    },
+    {
+      "id": "nearschool",
+      "editSource": "public/images/retro/suites/nearschool-mascot-v1.png",
+      "source": "public/images/retro/suites/nearschool-mascot-v2.png",
+      "web": "public/images/retro/suites/nearschool-mascot-v2.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech product mascot illustration. Remove ONLY both large rabbit-ear-shaped satellite dish antennas: remove the two coral-and-cream oval dishes, their long cream stalks, round ball tips, and raised mint mounting sockets above the robot's television head. Restore the mustard helmet's natural smooth top contour, keeping its small central vent and circular side earcup. Add no replacement antenna, ear, horn or decoration. Preserve all other details exactly: robot face with two eyes and smile, its proportions and pose, clothing, hands, feet, tools, human character, props, pastel palette, ink outlines, crosshatching, paper grain and isometric platform. Keep the original 1536x1024 landscape canvas and the exact subject scale, placement and framing. Leave the removed ears' area transparent; do not enlarge or recenter the robot. Preserve genuinely transparent alpha outside the illustration; no solid backdrop, added glow or fog. In particular preserve unchanged: teacher holding an open book and pointing to a geometric chalkboard, student, stacked books, pencils and classroom workstation. "
+    },
+    {
+      "id": "nearclinic",
+      "editSource": "public/images/retro/suites/nearclinic-mascot-v1.png",
+      "source": "public/images/retro/suites/nearclinic-mascot-v2.png",
+      "web": "public/images/retro/suites/nearclinic-mascot-v2.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech product mascot illustration. Remove ONLY both large rabbit-ear-shaped satellite dish antennas: remove the two coral-and-cream oval dishes, their long cream stalks, round ball tips, and raised mint mounting sockets above the robot's television head. Restore the mustard helmet's natural smooth top contour, keeping its small central vent and circular side earcup. Add no replacement antenna, ear, horn or decoration. Preserve all other details exactly: robot face with two eyes and smile, its proportions and pose, clothing, hands, feet, tools, human character, props, pastel palette, ink outlines, crosshatching, paper grain and isometric platform. Keep the original 1536x1024 landscape canvas and the exact subject scale, placement and framing. Leave the removed ears' area transparent; do not enlarge or recenter the robot. Preserve genuinely transparent alpha outside the illustration; no solid backdrop, added glow or fog. In particular preserve unchanged: medical coat and stethoscope, clinician, medical trolley, medical case, stool and monitor. "
+    },
+    {
+      "id": "nearresto",
+      "editSource": "public/images/retro/suites/nearresto-mascot-v2.png",
+      "source": "public/images/retro/suites/nearresto-mascot-v3.png",
+      "web": "public/images/retro/suites/nearresto-mascot-v3.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech product mascot illustration. Remove ONLY both large rabbit-ear-shaped satellite dish antennas: remove the two coral-and-cream oval dishes, their long cream stalks, round ball tips, and raised mint mounting sockets above the robot's television head. Restore the mustard helmet's natural smooth top contour, keeping its small central vent and circular side earcup. Add no replacement antenna, ear, horn or decoration. Preserve all other details exactly: robot face with two eyes and smile, its proportions and pose, clothing, hands, feet, tools, human character, props, pastel palette, ink outlines, crosshatching, paper grain and isometric platform. Keep the original 1536x1024 landscape canvas and the exact subject scale, placement and framing. Leave the removed ears' area transparent; do not enlarge or recenter the robot. Preserve genuinely transparent alpha outside the illustration; no solid backdrop, added glow or fog. In particular preserve unchanged: cream professional chef hat, full cream double-breasted chef jacket, coral neckerchief, waist apron, plate of food, tiny server, kitchen counter, cookware and plants. The existing cream chef toque MUST stay intact at the exact same location above the center of the head; remove only the two dishes beside it."
+    },
+    {
+      "id": "nearretail",
+      "editSource": "public/images/retro/suites/nearretail-mascot-v1.png",
+      "source": "public/images/retro/suites/nearretail-mascot-v2.png",
+      "web": "public/images/retro/suites/nearretail-mascot-v2.webp",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied NearTech product mascot illustration. Remove ONLY both large rabbit-ear-shaped satellite dish antennas: remove the two coral-and-cream oval dishes, their long cream stalks, round ball tips, and raised mint mounting sockets above the robot's television head. Restore the mustard helmet's natural smooth top contour, keeping its small central vent and circular side earcup. Add no replacement antenna, ear, horn or decoration. Preserve all other details exactly: robot face with two eyes and smile, its proportions and pose, clothing, hands, feet, tools, human character, props, pastel palette, ink outlines, crosshatching, paper grain and isometric platform. Keep the original 1536x1024 landscape canvas and the exact subject scale, placement and framing. Leave the removed ears' area transparent; do not enlarge or recenter the robot. Preserve genuinely transparent alpha outside the illustration; no solid backdrop, added glow or fog. In particular preserve unchanged: barcode scanner, shopping bag, customer, point-of-sale terminal, checkout counter and stock boxes. "
+    }
+  ]
+}

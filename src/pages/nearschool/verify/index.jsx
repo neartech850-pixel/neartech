@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle, ArrowRight, Loader2, School } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function NearschoolVerify() {
   const navigate = useNavigate();
@@ -45,6 +46,7 @@ export default function NearschoolVerify() {
             Langkah terakhir telah selesai. Selamat bergabung dalam ekosistem digital pendidikan masa depan.
           </p>
         </div>
+        <SuiteAuthScene suite="nearschool" />
         <div style={{ opacity: 0.8, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>

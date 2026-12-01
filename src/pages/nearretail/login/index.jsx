@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function NearretailLogin() {
   const navigate = useNavigate();
@@ -82,6 +83,7 @@ export default function NearretailLogin() {
             Kendali penuh untuk transaksi, inventori, dan analitik toko Anda.
           </p>
         </div>
+        <SuiteAuthScene suite="nearretail" />
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>

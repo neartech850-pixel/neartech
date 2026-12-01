@@ -1,0 +1,35 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "User-provided retro design-agency layout",
+  "assets": [
+    {
+      "path": "public/images/retro/hero-robot-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent website hero illustration. Create an original friendly retro-futurist robot for NearTech, a digital software studio. A tall charming modular robot with a small rounded television face, two oversized antenna ears, a turquoise screen, chunky salmon-pink arms, mustard yellow body panels, little teal mechanical details, cream screws and deep charcoal outlines. Robot stands on a tiny isometric mint-and-lavender platform with two tiny human technicians for scale. Three-quarter isometric view, hand-drawn 1980s editorial ink illustration, precise thin crosshatching, slightly wonky lovable geometry, flat pastel screenprint colors, crisp dark ink outlines, subtle paper grain inside the colored shapes. Strong simple silhouette, beautiful small mechanical details, approachable expressive face. Inspired by playful retro design-agency editorial illustrations, not glossy 3D. Palette: butter yellow, dusty coral, pastel lilac, aqua mint, dark brown charcoal. Full robot, feet and antenna visible with generous transparent padding, square canvas. No lettering, no words, no logos, no UI, no solid backdrop. Genuine transparent alpha background. This is a new original character illustration, not a webpage screenshot."
+    },
+    {
+      "path": "public/images/retro/studio-robot-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent website section illustration. Create an original retro-futurist creative workshop machine robot for NearTech, matching a hand-drawn 1980s editorial ink illustration style. A squat friendly boxy robot with a large mint television face and two warm cream eyes, coral pink chunky legs and articulated salmon arms, mustard yellow machine housing, small lavender computer stacked on top with a tiny plant, cables and a little drafting tablet. Two tiny human creative technicians stand on small pastel platforms beside it, one holding a sketch sheet, one waving. Three-quarter isometric view, crisp charcoal ink contour lines, fine crosshatch shading and restrained screenprint paper grain within colored shapes. Charming whimsical precise editorial illustration, no glossy 3D. Harmonious pastel mustard yellow, dusty coral pink, lilac and mint teal palette with cream accents. Full machine and characters visible with generous transparent padding, landscape 4:3 composition. No lettering, no text, no logos, no UI, no solid backdrop, no ground plane extending to edge. Genuine transparent alpha background. A standalone original illustration for a playful technology studio website."
+    },
+    {
+      "path": "public/images/retro/process-spark.svg",
+      "method": "Original SVG artwork, lightning symbol"
+    },
+    {
+      "path": "public/images/retro/process-send.svg",
+      "method": "Original SVG artwork, paper airplane"
+    }
+  ],
+  "webDerivatives": [
+    {
+      "path": "public/images/retro/hero-robot-v1.webp",
+      "source": "public/images/retro/hero-robot-v1.png",
+      "format": "WebP, quality 88, alpha preserved"
+    },
+    {
+      "path": "public/images/retro/studio-robot-v1.webp",
+      "source": "public/images/retro/studio-robot-v1.png",
+      "format": "WebP, quality 88, alpha preserved"
+    }
+  ],
+  "workflowArtworkManifest": "design/workflow-robot-assets-v3.json"
+}

@@ -317,7 +317,7 @@ export default function NearRetailTransaksi() {
             ) : filteredProducts.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>Produk tidak ditemukan atau stok kosong.</div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '16px' }}>
                 {filteredProducts.map(p => (
                   <div 
                     key={p.id} 

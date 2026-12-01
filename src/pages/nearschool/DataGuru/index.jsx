@@ -395,7 +395,8 @@ function DataGuruContent() {
         )}
 
         <div style={{ overflowX: 'auto', paddingBottom: '120px' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+          <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
                 <th style={{ padding: '16px', width: '40px' }}>
@@ -409,7 +410,6 @@ function DataGuruContent() {
                 <th style={{ padding: '16px', fontWeight: '600' }}>Kode Login</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>NIP / NUPTK</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Mata Pelajaran</th>
-                <th style={{ padding: '16px', fontWeight: '600' }}>Password</th>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Status Sistem</th>
                 <th style={{ padding: '16px', fontWeight: '600', textAlign: 'right' }}>Aksi</th>
               </tr>
@@ -417,14 +417,14 @@ function DataGuruContent() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="8" style={{ textAlign: 'center', padding: '40px' }}>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px' }}>
                     <Loader2 size={32} color="#3b82f6" className="spin" style={{ animation: 'spin 1s linear infinite' }} />
                     <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
                   </td>
                 </tr>
               ) : teachers.length === 0 ? (
                 <tr>
-                  <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
                     Belum ada data guru.
                   </td>
                 </tr>
@@ -454,9 +454,6 @@ function DataGuruContent() {
                     </td>
                     <td style={{ padding: '16px', color: '#475569' }}>
                       {teacher.specialization || '-'}
-                    </td>
-                    <td style={{ padding: '16px', color: '#475569', fontFamily: 'monospace' }}>
-                      {teacher.password || '-'}
                     </td>
                     <td style={{ padding: '16px' }}>
                       <span style={{ 
@@ -523,13 +520,14 @@ function DataGuruContent() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 
       {/* Modal Edit Massal */}
       {isBulkEditOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: '1.2rem' }}>Edit Massal Guru</h3>
@@ -572,7 +570,8 @@ function DataGuruContent() {
               <div style={{ marginBottom: '16px' }}>
                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: '#475569' }}>Ubah Password Massal</label>
                 <input 
-                  type="text" 
+                  type="password"
+                  autoComplete="new-password"
                   value={bulkEditData.password}
                   onChange={(e) => setBulkEditData({...bulkEditData, password: e.target.value})}
                   style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
@@ -618,8 +617,8 @@ function DataGuruContent() {
 
       {/* Modal Tambah Guru */}
       {isModalOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '400px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="suite-modal-panel" style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '100%', maxWidth: '400px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{editingTeacherId ? 'Edit Data Guru' : 'Tambah Guru Baru'}</h3>
               <button onClick={() => setIsModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -679,7 +678,8 @@ function DataGuruContent() {
               <div style={{ marginBottom: '24px' }}>
                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: '#475569' }}>Password</label>
                 <input 
-                  type="text" 
+                  type="password"
+                  autoComplete="new-password"
                   required
                   value={newTeacher.password}
                   onChange={(e) => setNewTeacher({...newTeacher, password: e.target.value})}

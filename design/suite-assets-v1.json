@@ -1,0 +1,51 @@
+{
+  "imageGenerator": "Built-in image_gen",
+  "vectorMethod": "Original code-native SVG artwork",
+  "reference": "public/images/retro/hero-robot-v1.png",
+  "constraints": [
+    "Preserve all existing content, routes, handlers, and data",
+    "Two-eye robot characters; no single-eye logo",
+    "Decorative interface assets only"
+  ],
+  "illustrations": [
+    {
+      "product": "nearschool",
+      "source": "public/images/retro/suites/nearschool-mascot-v1.png",
+      "web": "public/images/retro/suites/nearschool-mascot-v1.webp",
+      "prompt": "Edit the supplied NearTech robot into an industry-specific mascot illustration. Preserve its identity: chunky mustard-yellow mechanical body, coral pink articulated arms and boots, mint TV face with TWO friendly oval eyes and smiling mouth, lavender joints, two dish antenna ears, cream screws and mint/lilac isometric platform. Exactly match the reference's detailed retro-futurist editorial ink illustration, hand-drawn dark charcoal outlines, fine crosshatching and restrained screenprint texture inside colored shapes. Original pastel mustard, coral, mint, lilac and cream palette; no glossy 3D, no minimal flat icon. Compose a full-body robot with a compact themed workstation on one small isometric platform, wide 3:2 landscape frame, all antennae, hands and feet visible, generous transparent safety padding, subject fills around 80% of canvas. Genuine transparent alpha background, no colored fog, glow, solid backdrop or large ground plane. No lettering, logo, watermark, readable interface text, product claims or real personal data. Every robot has TWO eyes; no single-eye emblem or isolated eye graphic. NEARSCHOOL EDUCATION: the friendly robot is a teacher in a creative classroom, holding a cream open book and pointing at a small lilac-framed mint chalkboard showing only simple geometric learning shapes. A neat stack of coral and cream books and a tiny pencil cup sit on a low lavender desk. Add one tiny student or teaching assistant beside the desk for scale. Emphasize curiosity, learning and school organization. Lilac and mint accents."
+    },
+    {
+      "product": "nearclinic",
+      "source": "public/images/retro/suites/nearclinic-mascot-v1.png",
+      "web": "public/images/retro/suites/nearclinic-mascot-v1.webp",
+      "prompt": "Edit the supplied NearTech robot into an industry-specific mascot illustration. Preserve its identity: chunky mustard-yellow mechanical body, coral pink articulated arms and boots, mint TV face with TWO friendly oval eyes and smiling mouth, lavender joints, two dish antenna ears, cream screws and mint/lilac isometric platform. Exactly match the reference's detailed retro-futurist editorial ink illustration, hand-drawn dark charcoal outlines, fine crosshatching and restrained screenprint texture inside colored shapes. Original pastel mustard, coral, mint, lilac and cream palette; no glossy 3D, no minimal flat icon. Compose a full-body robot with a compact themed workstation on one small isometric platform, wide 3:2 landscape frame, all antennae, hands and feet visible, generous transparent safety padding, subject fills around 80% of canvas. Genuine transparent alpha background, no colored fog, glow, solid backdrop or large ground plane. No lettering, logo, watermark, readable interface text, product claims or real personal data. Every robot has TWO eyes; no single-eye emblem or isolated eye graphic. NEARCLINIC HEALTHCARE: the friendly robot is a caring clinic assistant, with a small cream medical coat or cream chest apron and a mint stethoscope, beside a compact lavender clinic workstation with a cream medical case bearing a small mint plus sign. The monitor displays only an abstract heartbeat line, no words or numbers. Add a tiny human clinician with a clipboard for scale. Warm reassuring atmosphere; mint and cream accents. Do not use a red cross or any real medical organization insignia."
+    },
+    {
+      "product": "nearresto",
+      "source": "public/images/retro/suites/nearresto-mascot-v2.png",
+      "web": "public/images/retro/suites/nearresto-mascot-v2.webp",
+      "prompt": "Use case: precise-object-edit, identity-preserve. Edit ONLY THE CLOTHING of the large robot chef in the supplied NearResto illustration. Dress this robot in a proper complete professional chef uniform: a cream-white double-breasted chef jacket with a clearly folded collar, TWO neat rows of dark charcoal buttons, cream-white sleeves covering the shoulders and upper arms, rolled white cuffs at the mechanical wrists, and a small coral-red neckerchief. Replace the existing coral bib apron over exposed yellow torso with this real chef jacket; a short cream-white waist apron tied at the waist is okay. Keep the existing cream chef toque between the two dish antenna ears. The chef clothing must visibly cover the upper body instead of merely adding an apron to a bare robot. Preserve the robot identity, the mint face with TWO eyes and smile, antennae, head, coral mechanical hands, yellow/coral legs and boots, pose and plate of food exactly. Keep the tiny human server, kitchen counter, cookware, plants, platform, composition, proportions, retro hand-inked linework, crosshatching and warm pastel palette unchanged. Preserve the transparent alpha background; no solid backdrop or added glow. No new words, logos, watermarks, objects or symbols. Change only the robot's outfit into a chef jacket, neckerchief and waist apron.",
+      "editSource": "public/images/retro/suites/nearresto-mascot-v1.png"
+    },
+    {
+      "product": "nearretail",
+      "source": "public/images/retro/suites/nearretail-mascot-v1.png",
+      "web": "public/images/retro/suites/nearretail-mascot-v1.webp",
+      "prompt": "Edit the supplied NearTech robot into an industry-specific mascot illustration. Preserve its identity: chunky mustard-yellow mechanical body, coral pink articulated arms and boots, mint TV face with TWO friendly oval eyes and smiling mouth, lavender joints, two dish antenna ears, cream screws and mint/lilac isometric platform. Exactly match the reference's detailed retro-futurist editorial ink illustration, hand-drawn dark charcoal outlines, fine crosshatching and restrained screenprint texture inside colored shapes. Original pastel mustard, coral, mint, lilac and cream palette; no glossy 3D, no minimal flat icon. Compose a full-body robot with a compact themed workstation on one small isometric platform, wide 3:2 landscape frame, all antennae, hands and feet visible, generous transparent safety padding, subject fills around 80% of canvas. Genuine transparent alpha background, no colored fog, glow, solid backdrop or large ground plane. No lettering, logo, watermark, readable interface text, product claims or real personal data. Every robot has TWO eyes; no single-eye emblem or isolated eye graphic. NEARRETAIL SHOP: the friendly robot is a helpful cashier beside a small lilac checkout counter with a cream and mint point-of-sale terminal, a handheld barcode scanner, two simple cream shopping bags and tidy pastel stock boxes. It hands a bag toward a tiny cheerful human customer standing on the same compact platform. No real brands, labels, prices, numbers or readable receipts. Mustard yellow and lilac accents; approachable organized neighborhood-store mood."
+    }
+  ],
+  "icons": [
+    "public/images/retro/suites/nearschool-emblem.svg",
+    "public/images/retro/suites/nearclinic-emblem.svg",
+    "public/images/retro/suites/nearresto-emblem.svg",
+    "public/images/retro/suites/nearretail-emblem.svg",
+    "public/images/retro/suites/dashboard.svg",
+    "public/images/retro/suites/people.svg",
+    "public/images/retro/suites/wallet.svg",
+    "public/images/retro/suites/calendar.svg",
+    "public/images/retro/suites/document.svg",
+    "public/images/retro/suites/settings.svg",
+    "public/images/retro/suites/bell.svg",
+    "public/images/retro/suites/inventory.svg"
+  ]
+}

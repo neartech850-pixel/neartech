@@ -1,0 +1,59 @@
+{
+  "generator": "Built-in image_gen",
+  "created": "2026-11-30",
+  "direction": "Flat 2D explainer illustrations: a profession character and its matching building, inspired by the supplied architectural cartoon reference.",
+  "assets": [
+    {
+      "suite": "nearschool",
+      "name": "NearSchool",
+      "filename": "nearschool-character-v1",
+      "prompt": "Use case: illustration-story. Asset type: original transparent raster illustration for the left side of a Neartech application sign-in page. Visual direction: crisp flat 2D architectural explainer animation artwork, like a friendly editorial vector cartoon of a modern building surrounded by stylized trees and broad grassy shapes. Clean simplified geometric forms, gently angled architectural perspective, solid color planes, limited soft cel shading, precise smooth edges, friendly rounded cartoon human proportions with natural limbs. NOT photorealistic, NOT glossy 3D, NOT isometric toy diorama, NOT robot art. Palette: primarily cobalt blue, light sky blue, white and deep navy outlines or shadows, with soft leafy green landscaping and very small warm coral accents. Create a single cohesive scene with one prominent full-body friendly professional character in the foreground, and an industry-specific building behind and beside them. The character must be a real focal point, about 55% of image height, with a visible pleasant face, two eyes, simple expressive hands and complete feet. Keep all architecture, head and feet inside frame with 7% transparent padding. Wide 3:2 landscape composition, visually readable at 400px wide. Genuine transparent alpha outside the illustrated character, architecture, grass and a few small pale sky accent shapes. No rectangular background, no gradients fading into white, no dark backdrop, no text, no letters, no logos, no watermarks, no video controls, no UI screenshot, no collage. Primary scene: a welcoming modern SCHOOL with two floors, a tall blue-glass central window, white and cobalt facade, small roof solar panels, coral-accent entrance steps and two stylized leafy trees. Foreground character: friendly adult woman TEACHER with dark shoulder-length hair, a pale blue blouse, cobalt trousers and navy shoes, holding two books against her side and gesturing toward the school. A small pencil and open-book motif near the foreground grass supports the education theme. Place teacher lower-left and school middle-right, with well-organized landscaping. Match a clean education explainer cartoon style.",
+      "source": "public/images/blue-ai/characters/nearschool-character-v1.png",
+      "web": "public/images/blue-ai/characters/nearschool-character-v1.webp",
+      "generated_file": "exec-b048a618-196f-4515-a08b-3d9c7626855e.png",
+      "width": 1536,
+      "height": 1024,
+      "has_alpha": true,
+      "web_bytes": 186552
+    },
+    {
+      "suite": "nearclinic",
+      "name": "NearClinic",
+      "filename": "nearclinic-character-v1",
+      "prompt": "Use case: illustration-story. Asset type: original transparent raster illustration for the left side of a Neartech application sign-in page. Visual direction: crisp flat 2D architectural explainer animation artwork, like a friendly editorial vector cartoon of a modern building surrounded by stylized trees and broad grassy shapes. Clean simplified geometric forms, gently angled architectural perspective, solid color planes, limited soft cel shading, precise smooth edges, friendly rounded cartoon human proportions with natural limbs. NOT photorealistic, NOT glossy 3D, NOT isometric toy diorama, NOT robot art. Palette: primarily cobalt blue, light sky blue, white and deep navy outlines or shadows, with soft leafy green landscaping and very small warm coral accents. Create a single cohesive scene with one prominent full-body friendly professional character in the foreground, and an industry-specific building behind and beside them. The character must be a real focal point, about 55% of image height, with a visible pleasant face, two eyes, simple expressive hands and complete feet. Keep all architecture, head and feet inside frame with 7% transparent padding. Wide 3:2 landscape composition, visually readable at 400px wide. Genuine transparent alpha outside the illustrated character, architecture, grass and a few small pale sky accent shapes. No rectangular background, no gradients fading into white, no dark backdrop, no text, no letters, no logos, no watermarks, no video controls, no UI screenshot, no collage. Primary scene: a welcoming neighborhood CLINIC with a clean white facade, cobalt glass entrance canopy, large pale-blue windows, a subtle BLUE medical plus symbol above the doorway and landscaped shrubs. Foreground character: friendly adult man DOCTOR with short dark hair, white medical coat over a light blue shirt, cobalt trousers, navy shoes, a clearly visible stethoscope and a small pale-blue clipboard in hand. Place doctor lower-right and clinic middle-left. A small white medical bag with a blue plus sits near his feet. Reassuring healthcare explainer cartoon style. No red cross, no patient, no blood or surgery.",
+      "source": "public/images/blue-ai/characters/nearclinic-character-v1.png",
+      "web": "public/images/blue-ai/characters/nearclinic-character-v1.webp",
+      "generated_file": "exec-b238e900-f29d-443f-adc4-f9690cccac59.png",
+      "width": 1536,
+      "height": 1024,
+      "has_alpha": true,
+      "web_bytes": 152766
+    },
+    {
+      "suite": "nearresto",
+      "name": "NearResto",
+      "filename": "nearresto-character-v1",
+      "prompt": "Use case: illustration-story. Asset type: original transparent raster illustration for the left side of a Neartech application sign-in page. Visual direction: crisp flat 2D architectural explainer animation artwork, like a friendly editorial vector cartoon of a modern building surrounded by stylized trees and broad grassy shapes. Clean simplified geometric forms, gently angled architectural perspective, solid color planes, limited soft cel shading, precise smooth edges, friendly rounded cartoon human proportions with natural limbs. NOT photorealistic, NOT glossy 3D, NOT isometric toy diorama, NOT robot art. Palette: primarily cobalt blue, light sky blue, white and deep navy outlines or shadows, with soft leafy green landscaping and very small warm coral accents. Create a single cohesive scene with one prominent full-body friendly professional character in the foreground, and an industry-specific building behind and beside them. The character must be a real focal point, about 55% of image height, with a visible pleasant face, two eyes, simple expressive hands and complete feet. Keep all architecture, head and feet inside frame with 7% transparent padding. Wide 3:2 landscape composition, visually readable at 400px wide. Genuine transparent alpha outside the illustrated character, architecture, grass and a few small pale sky accent shapes. No rectangular background, no gradients fading into white, no dark backdrop, no text, no letters, no logos, no watermarks, no video controls, no UI screenshot, no collage. Primary scene: an attractive contemporary RESTAURANT with white facade, large glass windows, cobalt and light-blue striped awning, an open entrance, a small outdoor table and two chairs, and small leafy plants. Foreground character: friendly adult man CHEF wearing a proper white chef toque, white double-breasted chef jacket with two rows of blue buttons, cobalt apron and dark blue shoes. He presents a white plate with a stylized appetizing pasta dish in one hand, and holds a serving towel over the other arm. Place chef lower-left and restaurant middle-right. Small warm coral accents on a chair or planter. Inviting food-and-hospitality explainer cartoon style.",
+      "source": "public/images/blue-ai/characters/nearresto-character-v1.png",
+      "web": "public/images/blue-ai/characters/nearresto-character-v1.webp",
+      "generated_file": "exec-9114e703-1bc8-496d-95fb-2e4e7473f424.png",
+      "width": 1536,
+      "height": 1024,
+      "has_alpha": true,
+      "web_bytes": 214778
+    },
+    {
+      "suite": "nearretail",
+      "name": "NearRetail",
+      "filename": "nearretail-character-v1",
+      "prompt": "Use case: illustration-story. Asset type: original transparent raster illustration for the left side of a Neartech application sign-in page. Visual direction: crisp flat 2D architectural explainer animation artwork, like a friendly editorial vector cartoon of a modern building surrounded by stylized trees and broad grassy shapes. Clean simplified geometric forms, gently angled architectural perspective, solid color planes, limited soft cel shading, precise smooth edges, friendly rounded cartoon human proportions with natural limbs. NOT photorealistic, NOT glossy 3D, NOT isometric toy diorama, NOT robot art. Palette: primarily cobalt blue, light sky blue, white and deep navy outlines or shadows, with soft leafy green landscaping and very small warm coral accents. Create a single cohesive scene with one prominent full-body friendly professional character in the foreground, and an industry-specific building behind and beside them. The character must be a real focal point, about 55% of image height, with a visible pleasant face, two eyes, simple expressive hands and complete feet. Keep all architecture, head and feet inside frame with 7% transparent padding. Wide 3:2 landscape composition, visually readable at 400px wide. Genuine transparent alpha outside the illustrated character, architecture, grass and a few small pale sky accent shapes. No rectangular background, no gradients fading into white, no dark backdrop, no text, no letters, no logos, no watermarks, no video controls, no UI screenshot, no collage. Primary scene: a modern friendly RETAIL STORE with a broad blue-glass storefront, white and cobalt facade, pale-blue awning, simple product silhouettes visible through the glass, a compact white checkout counter and blue-screen POS terminal near the entrance. Foreground character: friendly adult woman SHOPKEEPER or CASHIER with dark tied-back hair, pale-blue shirt, cobalt apron and navy shoes, smiling as she holds a large white shopping bag with blue handles. Place shopkeeper lower-right and store middle-left. A small stack of clean blue-and-white stock boxes and a stylized leafy tree complete the coherent scene. Efficient approachable retail explainer cartoon style. No brands, prices, readable labels or barcodes.",
+      "source": "public/images/blue-ai/characters/nearretail-character-v1.png",
+      "web": "public/images/blue-ai/characters/nearretail-character-v1.webp",
+      "generated_file": "exec-27b3b050-1290-4671-bb9c-68bdf8017d02.png",
+      "width": 1536,
+      "height": 1024,
+      "has_alpha": true,
+      "web_bytes": 169846
+    }
+  ]
+}

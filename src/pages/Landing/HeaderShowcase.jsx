@@ -1,7 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 
-const jumbotronImage = '/images/landing-jumbotron-clean.png';
 
 export default function HeaderShowcase({ darkMode, onOpenConsultation, onOpenSoftware }) {
   const sectionRef = useRef(null);
@@ -49,52 +47,19 @@ export default function HeaderShowcase({ darkMode, onOpenConsultation, onOpenSof
     };
   }, []);
 
-  if (darkMode) return <section className="lp-showcase lp-jumbotron lp-jumbotron-dark" id="hero" aria-labelledby="lp-jumbotron-title" ref={sectionRef}>
-    <div className="lp-dark-hero-panel">
-      <div className="lp-dark-hero-copy">
-        <span className="lp-dark-hero-eyebrow">Technology &amp; AI Solutions</span>
-        <h1 id="lp-jumbotron-title">Technology &amp; AI<br /><span>Solutions for</span><br />Modern Business</h1>
+  return <section className="lp-showcase lp-retro-hero" id="hero" aria-labelledby="lp-jumbotron-title" ref={sectionRef} data-hero-theme={darkMode ? 'dark' : 'light'}>
+    <div className="lp-container lp-retro-hero-layout">
+      <div className="lp-retro-hero-copy">
+        <span className="lp-retro-hero-eyebrow">Technology &amp; AI Solutions</span>
+        <h1 id="lp-jumbotron-title">Technology &amp; AI<br />Solutions for<br /><span>Modern Business</span></h1>
         <p>Kami membantu bisnis mengotomatisasi proses, mengelola data, dan membangun sistem digital yang lebih efisien melalui Software, AI, dan Automation.</p>
-        <div className="lp-dark-hero-actions">
-          <button className="lp-primary-button" type="button" onClick={onOpenConsultation}>Konsultasikan Kebutuhan Bisnis Anda <ArrowRight size={17} /></button>
-          <button className="lp-dark-hero-secondary" type="button" onClick={onOpenSoftware}>Lihat Solusi Kami <ArrowRight size={17} /></button>
+        <div className="lp-retro-hero-actions">
+          <button className="lp-primary-button" type="button" onClick={onOpenConsultation}>Konsultasikan Kebutuhan Bisnis Anda</button>
+          <button className="lp-retro-hero-secondary" type="button" onClick={onOpenSoftware}>Lihat Solusi Kami</button>
         </div>
       </div>
-      <div className="lp-dark-hero-visual" aria-hidden="true"><img src="/images/landing-hero-robot.webp" alt="" /></div>
+      <div className="lp-retro-hero-art" aria-hidden="true"><img src="/images/retro/hero-robot-v2.webp" alt="" width="1254" height="1254" fetchPriority="high" /></div>
     </div>
-  </section>;
-
-  return <section className="lp-showcase lp-jumbotron" id="hero" aria-labelledby="lp-jumbotron-title" ref={sectionRef}>
-    <h1 className="lp-jumbotron-sr-only" id="lp-jumbotron-title">Technology &amp; AI Solutions for Modern Business</h1>
-
-    <div className="lp-jumbotron-mobile">
-      <div className="lp-jumbotron-mobile-copy">
-        <span className="lp-jumbotron-eyebrow">Technology &amp; AI Solutions</span>
-        <p className="lp-jumbotron-mobile-title" aria-hidden="true">Technology &amp; AI Solutions for Modern Business</p>
-        <p className="lp-jumbotron-mobile-description">Kami membantu bisnis mengotomatisasi proses, mengelola data, dan membangun sistem digital yang lebih efisien melalui Software, AI, dan Automation.</p>
-      </div>
-    </div>
-
-    <div className="lp-jumbotron-desktop">
-      <div className="lp-jumbotron-media">
-        <div className="lp-jumbotron-art">
-          <img src={jumbotronImage} alt="NearTech membantu bisnis meningkatkan produktivitas dengan solusi AI, otomasi, dan teknologi untuk berbagai industri." fetchPriority="high" />
-          <img className="lp-jumbotron-face-retouch" src="/images/landing-jumbotron-natural-face.png" alt="" aria-hidden="true" />
-          <img className="lp-jumbotron-card-patch" src="/images/landing-jumbotron-no-time-card.png" alt="" aria-hidden="true" />
-          <button className="lp-jumbotron-cta lp-jumbotron-cta-consult" type="button" aria-label="Konsultasikan Kebutuhan Bisnis Anda" onClick={onOpenConsultation}>
-            <span>Konsultasikan Kebutuhan Bisnis Anda</span><ArrowRight aria-hidden="true" />
-          </button>
-          <button className="lp-jumbotron-cta lp-jumbotron-cta-solutions" type="button" aria-label="Lihat Solusi Kami" onClick={onOpenSoftware}>
-            <span>Lihat Solusi Kami</span><span className="lp-jumbotron-cta-arrow"><ArrowRight aria-hidden="true" /></span>
-          </button>
-        </div>
-      </div>
-      <div className="lp-jumbotron-chef-depth" aria-hidden="true" />
-    </div>
-
-    <div className="lp-jumbotron-mobile-actions lp-jumbotron-mobile-actions-below">
-      <button className="lp-primary-button" type="button" onClick={onOpenConsultation}>Konsultasikan Kebutuhan Bisnis Anda <ArrowRight size={17} /></button>
-      <button className="lp-jumbotron-mobile-secondary" type="button" onClick={onOpenSoftware}>Lihat Solusi Kami <ArrowRight size={17} /></button>
-    </div>
+    <svg className="lp-retro-wave" viewBox="0 0 1440 45" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 20 Q40 45 85 20 T175 20 T265 20 T355 20 T445 20 T535 20 T625 20 T715 20 T805 20 T895 20 T985 20 T1075 20 T1165 20 T1255 20 T1345 20 T1435 20 L1445 50 H-5Z" /></svg>
   </section>;
 }

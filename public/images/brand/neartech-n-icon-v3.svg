@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136" role="img" aria-label="Neartech N">
+<defs>
+<linearGradient id="nt-pillar" x1="0" y1="0" x2="0" y2="652" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#00c9ec"/>
+<stop offset="42%" stop-color="#009df8"/>
+<stop offset="76%" stop-color="#006bff"/>
+<stop offset="100%" stop-color="#0046ff"/>
+</linearGradient>
+<linearGradient id="nt-fold" x1="0" y1="0" x2="0" y2="652" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#07309b"/>
+<stop offset="48%" stop-color="#003db2"/>
+<stop offset="100%" stop-color="#0058dc"/>
+</linearGradient>
+</defs>
+<g transform="translate(10 10) scale(0.1779141104)">
+<path d="M 102 0 C 140 0 176 22 195 60 L 542 384 L 542 652 L 204 315 L 102 211 Z" fill="url(#nt-fold)"/>
+<rect x="0" y="0" width="204" height="652" rx="102" fill="url(#nt-pillar)"/>
+<rect x="440" y="0" width="204" height="652" rx="102" fill="url(#nt-pillar)"/>
+</g>
+</svg>

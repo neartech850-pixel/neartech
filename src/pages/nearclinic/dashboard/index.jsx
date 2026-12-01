@@ -130,6 +130,7 @@ export default function NearClinicDashboard() {
                 <Loader2 size={18} className="spin" /> Memuat antrean...
               </div>
             ) : liveQueue.length > 0 ? (
+              <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ borderBottom: '2px solid #e2e8f0' }}>
@@ -148,6 +149,7 @@ export default function NearClinicDashboard() {
                   ))}
                 </tbody>
               </table>
+              </div>
             ) : (
               <p style={{ color: '#64748b' }}>Belum ada pasien dalam antrean saat ini.</p>
             )}

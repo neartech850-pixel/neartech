@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Utensils, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function NearrestoLogin() {
   const navigate = useNavigate();
@@ -78,6 +79,7 @@ export default function NearrestoLogin() {
             Platform cerdas untuk mengelola pesanan, stok bahan, hingga laporan penjualan resto.
           </p>
         </div>
+        <SuiteAuthScene suite="nearresto" />
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>
@@ -126,15 +128,7 @@ export default function NearrestoLogin() {
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Masuk Sebagai (Role)</label>
               <select
                 value={role}
-                onChange={(e) => {
-                  const newRole = e.target.value;
-                  setRole(newRole);
-                  // Auto-fill demo credentials
-                  if (newRole === 'Admin') { setEmail('admin@nearresto.com'); setPassword('admin123'); }
-                  else if (newRole === 'Kasir') { setEmail('kasir@nearresto.com'); setPassword('kasir123'); }
-                  else if (newRole === 'Koki') { setEmail('koki@nearresto.com'); setPassword('koki123'); }
-                  else if (newRole === 'Pelayan') { setEmail('pelayan@nearresto.com'); setPassword('pelayan123'); }
-                }}
+                onChange={(e) => setRole(e.target.value)}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
               >
                 <option value="Admin">Manajer / Owner</option>

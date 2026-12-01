@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { School, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function MuridLogin() {
   const navigate = useNavigate();
@@ -58,6 +59,7 @@ export default function MuridLogin() {
             Lihat jadwal kelas, nilai, absensi, dan ujian Anda dengan mudah.
           </p>
         </div>
+        <SuiteAuthScene suite="nearschool" />
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>

@@ -57,7 +57,7 @@ export default function Keuangan() {
 
   return (
     <SuiteLayout role="Kepala Sekolah" userName="Bpk. Budi Santoso">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px', marginBottom: '24px' }}>
         <div style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', padding: '24px', borderRadius: '16px', color: 'white' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h3 style={{ margin: 0, fontWeight: 'normal', opacity: 0.9 }}>Total Pemasukan</h3>
@@ -98,7 +98,8 @@ export default function Keuangan() {
         )}
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="table-scroll" role="region" aria-label="Tabel data, dapat digeser horizontal" tabIndex={0}>
+          <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
                 <th style={{ padding: '16px', fontWeight: '600' }}>Kode Transaksi</th>
@@ -164,6 +165,7 @@ export default function Keuangan() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </SuiteLayout>

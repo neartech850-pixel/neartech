@@ -1,0 +1,147 @@
+.nca-app { display:flex; min-height:100dvh; background:#f5f8fd; }
+.nca-sidebar { position:fixed; z-index:10; inset:0 auto 0 0; display:flex; flex-direction:column; width:246px; padding:28px 19px 0; border-right:1px solid #e3eaf5; background:#fff; }
+.nca-logo { display:block; width:174px; margin:0 10px 33px; }
+.nca-logo .landing-logo { width:100%; }
+.nca-workspace { display:flex; align-items:center; gap:10px; padding:12px 9px 22px; border-bottom:1px solid #eaf0f8; }
+.nca-workspace-icon { display:grid; place-items:center; width:38px; height:38px; border:1px solid #d9e6ff; border-radius:11px; color:#1763ef; background:#f0f5ff; }
+.nca-workspace > div { flex:1; }
+.nca-workspace strong { display:block; color:#263b5a; font-size:15px; }
+.nca-workspace div > span { display:block; color:#9aa8bb; font-size:11px; }
+.nca-workspace > svg { color:#7599cf; }
+.nca-nav-label { margin:30px 12px 14px; color:#a1adc0; font-size:9px; font-weight:600; letter-spacing:1.4px; }
+.nca-sidebar nav { display:flex; flex-direction:column; gap:6px; }
+.nca-sidebar nav a { display:flex; align-items:center; gap:11px; min-height:46px; padding:11px 13px; border:1px solid transparent; border-radius:10px; color:#7a8ba4; font-size:14px; font-weight:500; }
+.nca-sidebar nav a.active { border-color:#e4edff; color:#1763ef; background:#edf4ff; font-weight:650; }
+.nca-sidebar nav a > span { margin-left:auto; padding:1px 7px; border-radius:6px; color:#1763ef; background:#dce9ff; font-size:11px; }
+.nca-sidebar-note { display:flex; flex-direction:column; gap:11px; margin-top:auto; padding:20px 14px 27px; color:#91a9cb; }
+.nca-sidebar-note strong { color:#4d6c98; font-size:12px; }
+.nca-sidebar-note p { max-width:170px; color:#8699b4; font-size:16px; line-height:1.8; }
+.nca-account { display:flex; align-items:center; gap:10px; min-height:86px; margin:0 -19px; padding:14px 19px; border-top:1px solid #edf1f8; }
+.nca-avatar { display:grid; flex-shrink:0; place-items:center; width:35px; height:35px; border-radius:50%; color:#507dbd; background:#edf3fc; font-size:12px; font-weight:650; }
+.nca-account > div { flex:1; min-width:0; }
+.nca-account strong { display:block; overflow:hidden; color:#405979; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.nca-account div > span { color:#9babc0; font-size:10px; }
+.nca-account .nc-icon-button { width:36px; height:40px; }
+.nca-main { width:calc(100% - 246px); min-width:0; margin-left:246px; }
+.nca-topbar { display:flex; align-items:center; justify-content:space-between; gap:25px; min-height:97px; padding:19px 34px; border-bottom:1px solid #e3eaf5; background:#fff; }
+.nca-label { display:block; color:#8a9dbb; font-size:9px; font-weight:600; letter-spacing:1.5px; }
+.nca-topbar h1 { margin-top:5px; font-family:'Outfit',sans-serif; font-size:25px; font-weight:500; letter-spacing:-.5px; }
+.nca-topbar-right { display:flex; align-items:center; gap:23px; }
+.nca-connection { display:flex; align-items:center; gap:7px; color:#7c8da6; font-size:11px; }
+.nca-connection-lost i { background:#eda54c; }
+.nca-site-link { display:flex; align-items:center; gap:8px; min-height:40px; padding:8px 14px; border:1px solid #e5ebf6; border-radius:9px; color:#6a84a7; font-size:12px; font-weight:500; }
+.nca-mobile-logout { display:none; }
+.nca-body { padding:28px 33px 24px; }
+.nca-page-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:24px; }
+.nca-page-heading h2 { color:#263c5d; font-family:'Outfit',sans-serif; font-size:27px; font-weight:500; letter-spacing:-.5px; line-height:1.3; }
+.nca-page-heading p { margin-top:9px; color:#7d8da7; font-size:16px; line-height:1.75; }
+.nca-date { flex-shrink:0; color:#97a6bc; font-size:11px; }
+.nca-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:25px; }
+.nca-metric { display:flex; align-items:flex-start; gap:14px; min-width:0; padding:20px; border:1px solid #e3eaf5; border-radius:14px; background:#fff; text-align:left; box-shadow:0 3px 12px #193c6b03; }
+.nca-metric:hover,.nca-metric.selected { border-color:#a9caff; }
+.nca-metric-icon { display:grid; flex-shrink:0; place-items:center; width:43px; height:43px; border-radius:11px; color:#4e84d6; background:#eef4ff; }
+.nca-metric-waiting_admin { color:#cf9d4a; background:#fff7e9; }
+.nca-metric-admin_active { color:#5886b2; background:#eef6fd; }
+.nca-metric-closed { color:#53a087; background:#edf8f4; }
+.nca-metric > span:last-child { display:flex; min-width:0; flex-direction:column; gap:8px; color:#8393ac; font-size:11px; }
+.nca-metric strong { color:#263c5a; font-family:'Outfit',sans-serif; font-size:32px; font-weight:500; line-height:1; }
+.nca-inbox { display:grid; grid-template-columns:345px minmax(0,1fr); height:calc(100dvh - 345px); min-height:540px; max-height:1000px; overflow:hidden; border:1px solid #e1e9f5; border-radius:16px; background:#fff; box-shadow:0 5px 25px #1c3e7104; }
+.nca-list { display:flex; min-height:0; flex-direction:column; border-right:1px solid #e6ecf6; background:#fff; }
+.nca-list-head { flex-shrink:0; padding:20px 19px 17px; border-bottom:1px solid #edf1f8; }
+.nca-list-head h3 { display:flex; align-items:center; gap:8px; margin-bottom:17px; color:#3b5375; font-size:14px; font-weight:650; }
+.nca-list-head h3 > span { padding:1px 7px; border-radius:6px; color:#7895bd; background:#f0f5fc; font-size:10px; }
+.nca-search { display:flex; align-items:center; gap:9px; padding:10px 11px; border:1px solid #e4ebf6; border-radius:9px; color:#9aacbf; background:#f9fbff; }
+.nca-search input { width:100%; min-width:0; padding:0; border:0; outline:none; color:#425f83; background:transparent; font-size:13px; }
+.nca-search input::placeholder { color:#a1afc3; }
+.nca-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:11px; }
+.nca-filters :is(select,input) { width:100%; min-width:0; height:35px; padding:7px; border:1px solid #e4ebf5; border-radius:7px; color:#7890b2; background:#fff; font-size:10px; }
+.nca-filters label { color:#9aaac1; font-size:9px; }
+.nca-filters label input { display:block; margin-top:3px; }
+.nca-conversation-list { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#d9e5f6 transparent; }
+.nca-conversation { display:flex; align-items:flex-start; gap:11px; width:100%; padding:19px 17px; border:0; border-bottom:1px solid #eef2f8; border-left:3px solid transparent; color:inherit; background:#fff; text-align:left; }
+.nca-conversation:hover { background:#f8fbff; }
+.nca-conversation.selected { border-left-color:#1763ef; background:#f1f6ff; }
+.nca-visitor-avatar { display:grid; flex-shrink:0; place-items:center; width:38px; height:38px; border:1px solid #e0eafa; border-radius:12px; color:#5d84bb; background:#edf4ff; font-size:13px; font-weight:600; }
+.nca-conversation-copy { flex:1; min-width:0; }
+.nca-conversation-title { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; }
+.nca-conversation-title strong { overflow:hidden; font-size:12px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
+.nca-conversation-title time { flex-shrink:0; color:#9cabc0; font-size:8px; }
+.nca-preview { display:block; overflow:hidden; margin-bottom:9px; color:#8295b0; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.nca-conversation-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.nc-status { display:inline-flex; align-items:center; width:fit-content; padding:3px 7px; border-radius:5px; color:#6c8ebd; background:#edf4ff; font-size:9px; line-height:1.5; }
+.nc-status-waiting_admin { color:#c19140; background:#fff5e3; }
+.nc-status-admin_active { color:#4c81b8; background:#eaf3ff; }
+.nc-status-closed { color:#60967f; background:#edf7f1; }
+.nca-assignee { display:flex; align-items:center; gap:3px; max-width:90px; overflow:hidden; color:#869bb9; font-size:9px; text-overflow:ellipsis; }
+.nca-unread { display:grid; place-items:center; min-width:18px; height:18px; margin-left:auto; padding:0 5px; border-radius:50px; color:#fff; background:#1763ef; font-size:9px; font-weight:500; }
+.nca-pagination { display:flex; flex-shrink:0; align-items:center; justify-content:space-between; min-height:55px; padding:5px 13px; border-top:1px solid #edf1f8; color:#9aabc2; font-size:10px; }
+.nca-pagination button { width:35px; height:40px; }
+.nca-thread { display:flex; flex-direction:column; min-width:0; min-height:0; background:#fff; }
+.nca-thread-empty { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:17px; padding:45px; text-align:center; }
+.nca-thread-empty > span:first-child:not(.nca-label) { display:grid; place-items:center; width:91px; height:91px; margin-bottom:7px; border:1px solid #e3edfc; border-radius:27px; color:#6c9ce2; background:#f1f6ff; transform:rotate(-5deg); }
+.nca-thread-empty > span:first-child svg { transform:rotate(5deg); }
+.nca-thread-empty h3 { color:#375479; font-family:'Outfit',sans-serif; font-size:27px; font-weight:500; letter-spacing:-.5px; }
+.nca-thread-empty p { max-width:370px; color:#92a2bb; font-size:16px; line-height:1.85; }
+.nca-thread-empty > div { display:flex; align-items:center; gap:7px; margin-top:8px; color:#a1b1c8; font-size:11px; }
+.nca-empty-small { display:flex; flex-direction:column; align-items:center; gap:10px; padding:50px 25px; color:#a8b9d1; text-align:center; }
+.nca-empty-small h4 { font-size:14px; font-weight:600; color:#7892b4; }
+.nca-empty-small p { font-size:16px; color:#92a6c0; }
+.nca-thread-head { display:flex; flex-shrink:0; align-items:center; gap:12px; min-height:83px; padding:17px 23px; border-bottom:1px solid #e9eff8; }
+.nca-thread-head h3 { color:#3d587d; font-size:14px; font-weight:600; }
+.nca-visitor-info { flex:1; min-width:0; }
+.nca-visitor-email { display:block; max-width:100%; overflow:hidden; margin-top:3px; color:#7188aa; font-size:16px; line-height:1.7; text-overflow:ellipsis; white-space:nowrap; }
+.nca-visitor-email:hover { color:#1763ef; }
+.nca-thread-head .nc-status { margin-top:4px; }
+.nca-claim { margin-left:auto; padding:9px 12px; font-size:11px; }
+.nca-control-banner { display:flex; flex-shrink:0; align-items:center; gap:9px; min-height:45px; padding:11px 22px; border-bottom:1px solid #ecf1f9; color:#8ca0bc; background:#fafcff; font-size:11px; }
+.nca-control-banner svg { flex-shrink:0; }
+.nca-control-owned { color:#5c87bc; background:#f3f8ff; }
+.nca-thread-messages { padding:24px; background:#fbfdff; }
+.nca-thread-messages .nc-message { max-width:80%; }
+.nca-thread-messages .nc-message-system { max-width:100%; }
+.nca-owner-actions { display:flex; flex-shrink:0; flex-wrap:wrap; align-items:center; gap:7px; padding:12px 20px 0; border-top:1px solid #edf1f8; }
+.nca-owner-actions button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 16px; border:1px solid #c9dbff; border-radius:8px; color:#245fd1; background:#fff; font-size:.875rem; font-weight:600; cursor:pointer; }
+.nca-owner-actions button:hover:not(:disabled) { background:#f2f7ff; border-color:#97b9ff; }
+.nca-owner-actions button:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
+.nca-owner-actions button:disabled { opacity:.6; cursor:wait; }
+.nca-composer { flex-shrink:0; padding:17px 22px; border-top:1px solid #f0f4fa; }
+.nca-composer > label { display:block; margin-bottom:8px; color:#7189aa; font-size:11px; font-weight:600; }
+.nca-composer textarea { width:100%; min-height:68px; max-height:145px; padding:10px 12px; border:1px solid #e2eaf7; border-radius:10px; color:#354e70; background:#fff; resize:vertical; font-size:16px; line-height:1.7; }
+.nca-composer textarea::placeholder { color:#b2bed0; }
+.nca-composer textarea:disabled { background:#f8fafc; }
+.nca-composer > div { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; }
+.nca-composer > div > span { color:#a5b2c6; font-size:10px; }
+.nca-composer .nc-primary { flex-shrink:0; font-size:12px; }
+.nca-page-error { position:fixed; right:25px; bottom:17px; left:275px; z-index:100; margin:0; box-shadow:0 9px 30px #213e6915; }
+.nca-page-error > span { flex:1; }
+.nca-thread-back, .nca-mobile-tabs { display:none; }
+.nca-loading { display:flex; min-height:100svh; flex-direction:column; align-items:center; justify-content:center; gap:15px; color:#6791ca; background:#f6f9ff; }
+.nca-loading p { color:#6f88ab; font-size:16px; }
+/* Staff sign-in */
+.nca-login { display:flex; min-height:100svh; background:#f7faff; }
+.nca-login-story { display:flex; flex:0 0 45%; flex-direction:column; justify-content:space-between; gap:45px; padding:40px 53px; color:#fff; background:linear-gradient(140deg,#07172df5,#0b2f70e8),url('/images/blue-ai/neartech-ai-hero-v1.webp') 75% center/cover; }
+.nca-login-story > a { width:212px; }
+.nca-login-story > div { padding:30px 0; }
+.nca-login-story .nca-label { color:#769bd0; font-size:10px; }
+.nca-login-story h1 { margin-top:20px; font-family:'Outfit',sans-serif; font-size:clamp(35px,3.4vw,51px); font-weight:500; letter-spacing:-1px; line-height:1.2; }
+.nca-login-story p { max-width:460px; margin:25px 0 36px; color:#a9c2e3; font-size:17px; line-height:1.85; }
+.nca-login-feature { display:flex; align-items:center; gap:13px; margin-top:18px; color:#b1c9e9; font-size:14px; }
+.nca-login-feature svg { color:#70aeff; }
+.nca-login-foot { color:#6987b1; font-size:11px; letter-spacing:1px; }
+.nca-login-main { position:relative; display:flex; flex:1; align-items:center; justify-content:center; padding:95px 40px 50px; }
+.nca-back { position:absolute; top:35px; left:40px; display:flex; align-items:center; gap:8px; color:#8299ba; font-size:12px; }
+.nca-login-card { width:100%; max-width:450px; padding:35px; border:1px solid #e3ebf8; border-radius:20px; background:#fff; box-shadow:0 20px 80px #12356907; }
+.nca-login-lock { display:grid; place-items:center; width:56px; height:56px; margin-bottom:26px; border:1px solid #e1ebff; border-radius:16px; color:#4f8ced; background:#eff5ff; }
+.nca-login-card h2 { margin:10px 0 12px; color:#233d64; font-family:'Outfit',sans-serif; font-size:33px; font-weight:500; letter-spacing:-.8px; line-height:1.25; }
+.nca-login-card > p { margin-bottom:27px; color:#8397b3; font-size:16px; line-height:1.85; }
+.nca-login-card form { display:flex; flex-direction:column; }
+.nca-login-card label { margin-bottom:8px; color:#647d9f; font-size:13px; font-weight:600; }
+.nca-login-card input { width:100%; min-height:49px; margin-bottom:22px; padding:12px 14px; border:1px solid #dde7f5; border-radius:10px; color:#2f4a70; background:#fff; font-size:16px; }
+.nca-login-card input::placeholder { color:#acbbcf; font-size:14px; }
+.nca-login-card form .nc-primary { min-height:49px; margin-top:5px; font-size:14px; }
+.nca-login-note { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:25px; color:#a6b4c8; font-size:10px; }
+.nca-login-card .nc-error { margin:0 0 18px; }
+@media(min-width:1600px) { .nca-inbox { grid-template-columns:395px minmax(0,1fr); } }
+@media(max-width:1200px) { .nca-sidebar { width:218px; padding-inline:14px; } .nca-main { width:calc(100% - 218px); margin-left:218px; } .nca-account { margin-inline:-14px; padding-inline:14px; } .nca-body { padding:25px 23px; } .nca-topbar { padding-inline:24px; } .nca-inbox { grid-template-columns:310px minmax(0,1fr); } .nca-metrics { gap:10px; } .nca-metric { gap:10px; padding:17px 12px; } .nca-metric-icon { width:36px; height:36px; } .nca-date { display:none; } .nca-owner-actions { padding-inline:12px; } .nca-page-error { left:240px; } }
+@media(max-width:1024px) { .nca-sidebar { display:none; } .nca-main { width:100%; margin-left:0; } .nca-topbar { min-height:88px; } .nca-topbar h1 { font-size:23px; } .nca-mobile-logout { display:inline-flex; } .nca-mobile-tabs { display:flex; gap:10px; margin:0 0 17px; } .nca-mobile-tabs a { display:flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid #e0e9f7; border-radius:8px; color:#6d8bb5; background:#fff; font-size:12px; } .nca-inbox { height:calc(100dvh - 385px); } .nca-page-error { left:22px; } .nca-login-story { padding:35px; } .nca-login-main { padding-inline:28px; } .nca-login-card { padding:28px; } }
+@media(max-width:740px) { .nca-topbar { gap:12px; min-height:81px; padding:16px 19px; } .nca-topbar .nca-label { font-size:7px; letter-spacing:1px; } .nca-topbar h1 { font-size:21px; } .nca-topbar-right { gap:5px; } .nca-site-link { display:none; } .nca-connection { font-size:9px; } .nca-body { padding:22px 15px; } .nca-page-heading { margin-bottom:20px; } .nca-page-heading h2 { font-size:25px; } .nca-page-heading p { font-size:16px; } .nca-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-bottom:18px; } .nca-metric { padding:16px; gap:12px; } .nca-metric strong { font-size:28px; } .nca-inbox { display:flex; height:650px; min-height:570px; max-height:none; } .nca-list { flex:1; border:0; } .nca-thread { display:none; } .nca-inbox.nca-has-thread .nca-list { display:none; } .nca-inbox.nca-has-thread .nca-thread { display:flex; flex:1; } .nca-thread-back { display:inline-flex; width:30px; } .nca-thread-head { gap:9px; padding:13px; } .nca-thread-head > .nca-visitor-avatar { display:none; } .nca-thread-head h3 { font-size:14px; } .nca-claim { min-height:40px; padding-inline:10px; font-size:11px; } .nca-control-banner { padding:12px 15px; } .nca-thread-messages { padding:17px; } .nca-composer { padding:15px; } .nca-composer > div > span { font-size:9px; } .nca-composer .nc-primary { font-size:11px; padding-inline:11px; } .nca-owner-actions { gap:6px; padding:11px 12px 0; } .nca-page-error { right:15px; left:15px; bottom:15px; } .nca-conversation-title strong { font-size:14px; } .nca-conversation-title time { font-size:10px; } .nca-preview { font-size:13px; } .nca-filters :is(select,input) { min-height:41px; font-size:12px; } .nca-search input { font-size:16px; } .nca-login { flex-direction:column; } .nca-login-story { flex:none; gap:30px; padding:30px 25px; } .nca-login-story > a { width:190px; } .nca-login-story > div { padding:0; } .nca-login-story h1 { font-size:35px; } .nca-login-story p { margin-bottom:0; font-size:16px; } .nca-login-feature,.nca-login-foot { display:none; } .nca-login-main { padding:70px 16px 35px; } .nca-back { top:25px; left:22px; } .nca-login-card { max-width:500px; padding:29px 25px; } }

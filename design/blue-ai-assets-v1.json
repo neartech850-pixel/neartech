@@ -1,0 +1,34 @@
+{
+  "direction": "Neartech — cinematic AI, blue and white",
+  "palette": {
+    "navy": "#06132e",
+    "blue": "#1763ef",
+    "cyan": "#8addff",
+    "white": "#ffffff"
+  },
+  "assets": [
+    {
+      "name": "AI hero",
+      "source": "/images/blue-ai/neartech-ai-hero-v1.png",
+      "web": "/images/blue-ai/neartech-ai-hero-v1.webp",
+      "use": "Hero background and about detail",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "Neural connection",
+      "source": "/images/blue-ai/neartech-ai-network-v1.png",
+      "web": "/images/blue-ai/neartech-ai-network-v1.webp",
+      "use": "About section",
+      "width": 1122,
+      "height": 1402
+    }
+  ],
+  "notes": "Generated specifically for this design before implementation. Original PNG files are retained; the page uses optimized WebP assets. Existing Neartech branding, industry illustrations, product catalog and application destinations are reused.",
+  "reencoded_industry_assets": [
+    "/images/blue-ai/neartech-industry-school-v1.webp",
+    "/images/blue-ai/neartech-industry-resto-v1.webp",
+    "/images/blue-ai/neartech-industry-retail-v1.webp",
+    "/images/blue-ai/neartech-industry-clinic-v1.webp"
+  ]
+}

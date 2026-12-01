@@ -77,6 +77,9 @@ import EditSoal from './pages/nearschool/cbt/EditSoal';
 import JadwalUjian from './pages/nearschool/cbt/JadwalUjian';
 import MonitorUjian from './pages/nearschool/cbt/MonitorUjian';
 import UjianMurid from './pages/nearschool/cbt/UjianMurid'; // will rename file or just change display text
+import SuiteDesign from './components/layout/SuiteDesign';
+import { NearChatAdminRoot, NearChatAdminLogin, RequireChatAdmin } from './pages/admin/chat/NearChatAdminAuth';
+import NearChatAdminPage from './pages/admin/chat/NearChatAdminPage';
 
 function SuitePathMask() {
   const location = useLocation();
@@ -108,9 +111,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <SuitePathMask />
+      <SuiteDesign>
       <SuiteBackHomeButton />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/admin/chat" element={<NearChatAdminRoot />}>
+          <Route path="login" element={<NearChatAdminLogin />} />
+          <Route index element={<RequireChatAdmin><NearChatAdminPage /></RequireChatAdmin>} />
+          <Route path="history" element={<RequireChatAdmin><NearChatAdminPage history /></RequireChatAdmin>} />
+          <Route path="conversations/:id" element={<RequireChatAdmin><NearChatAdminPage /></RequireChatAdmin>} />
+        </Route>
         <Route path="/ai" element={<AISuitePage />} />
         <Route path="/ai/:slug/login" element={<AIAuthPage mode="login" />} />
         <Route path="/ai/:slug/register" element={<AIAuthPage mode="register" />} />
@@ -198,6 +208,7 @@ export default function App() {
         <Route path="/nearretail/promo" element={<NearRetailPromo />} />
 
       </Routes>
+      </SuiteDesign>
     </BrowserRouter>
   );
 }

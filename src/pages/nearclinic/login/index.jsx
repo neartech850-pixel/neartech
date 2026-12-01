@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Activity, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../../../lib/supabaseClient';
 import '../../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../../components/layout/SuiteAuthScene';
 
 export default function NearclinicLogin() {
   const navigate = useNavigate();
@@ -110,6 +111,7 @@ export default function NearclinicLogin() {
             Solusi lengkap untuk operasional klinik dari rekam medis hingga keuangan.
           </p>
         </div>
+        <SuiteAuthScene suite="nearclinic" />
         <div style={{ opacity: 0.7, fontSize: '0.9rem' }}>
           © {new Date().getFullYear()} NearTech Solutions
         </div>
@@ -126,31 +128,12 @@ export default function NearclinicLogin() {
             </div>
           )}
 
-          <div style={{ padding: '12px', background: '#e0f2fe', border: '1px solid #bae6fd', color: '#0369a1', borderRadius: '8px', marginBottom: '24px', fontSize: '0.9rem' }}>
-            <strong>Kredensial Demo:</strong>
-            <ul style={{ margin: '8px 0 0', paddingLeft: '20px' }}>
-              <li>Admin: admin@nearclinic.com / admin123</li>
-              <li>Dokter: dokter@nearclinic.com / dokter123</li>
-              <li>Resepsionis: resepsionis@nearclinic.com / resep123</li>
-              <li>Perawat: perawat@nearclinic.com / perawat123</li>
-              <li>Apoteker: apoteker@nearclinic.com / apoteker123</li>
-            </ul>
-          </div>
-
           <form onSubmit={handleLogin}>
             <div style={{ marginBottom: '24px' }}>
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: '#1e293b', fontSize: '0.9rem' }}>Masuk Sebagai (Role)</label>
               <select
                 value={role}
-                onChange={(e) => {
-                  const newRole = e.target.value;
-                  setRole(newRole);
-                  if (newRole === 'Admin') { setEmail('admin@nearclinic.com'); setPassword('admin123'); }
-                  else if (newRole === 'Dokter') { setEmail('dokter@nearclinic.com'); setPassword('dokter123'); }
-                  else if (newRole === 'Resepsionis') { setEmail('resepsionis@nearclinic.com'); setPassword('resep123'); }
-                  else if (newRole === 'Perawat') { setEmail('perawat@nearclinic.com'); setPassword('perawat123'); }
-                  else if (newRole === 'Apoteker') { setEmail('apoteker@nearclinic.com'); setPassword('apoteker123'); }
-                }}
+                onChange={(e) => setRole(e.target.value)}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '1rem', boxSizing: 'border-box', background: 'white' }}
               >
                 <option value="Admin">Admin Klinik</option>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import '../../components/layout/SuiteLayout.css';
+import SuiteAuthScene from '../../components/layout/SuiteAuthScene';
 
 export default function NearRetailResetPassword() {
   const [searchParams] = useSearchParams();
@@ -98,6 +99,7 @@ export default function NearRetailResetPassword() {
           <h1 style={{ fontSize: '2.5rem', lineHeight: 1.2 }}>NearRetail Suite</h1>
           <p style={{ fontSize: '1.1rem', opacity: 0.8 }}>Pemulihan akses akun pegawai.</p>
         </div>
+        <SuiteAuthScene suite="nearretail" />
       </div>
 
       <div className="auth-content">

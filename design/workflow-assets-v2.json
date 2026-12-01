@@ -1,0 +1,41 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "User-provided How We Work section",
+  "constraints": [
+    "Preserve all existing copy, stages, routes, and controls",
+    "Do not use a single-eye logo or eye artwork"
+  ],
+  "assets": [
+    {
+      "key": "discover",
+      "source": "public/images/retro/process-discover-v2.png",
+      "web": "public/images/retro/process-discover-v2.webp",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent illustration for a website process card. Style: minimal retro editorial paper-cut illustration, crisp thin dark charcoal hand-inked outlines, simple flat pastel shapes, restrained geometric paper-fold depth. Match a pastel design-agency page with pink image panels, yellow page background and cream cards. Palette strictly cream #fff7df, mint #b8d9c7, lilac #d2c1e4, butter yellow #f9db49, dark charcoal #302b31. Landscape 3:2 composition with the subject centered and fully visible, occupying the central 65% of the canvas with generous transparent padding. Genuine transparent alpha backdrop. No text, letters, logo, watermark, frame, background color, photorealism, gradients, or glossy 3D. Absolutely no eyes, pupils, iris, faces, eye symbols, occult symbols, triangles containing eyes, or all-seeing-eye imagery. Subject: one friendly magnifying glass placed diagonally over a small cream research document with three short charcoal horizontal line marks and a tiny mustard rectangular tab. The glass has a mint ring frame, a pale transparent blue glass center with one simple cream reflection stroke, and a chunky lilac handle pointing to the lower right. The document is a small angled flat folded sheet. The magnifying glass must clearly look like a handheld research tool, not like an eye. Small two hand-drawn spark dashes. Clean accessible discovery and business research concept."
+    },
+    {
+      "key": "design",
+      "source": "public/images/retro/process-design-v2.png",
+      "web": "public/images/retro/process-design-v2.webp",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent illustration for a website process card. Style: minimal retro editorial paper-cut illustration, crisp thin dark charcoal hand-inked outlines, simple flat pastel shapes, subtle geometric depth, charming and carefully drawn. Match a pastel design-agency page with pink image panels, yellow page background and cream cards. Palette strictly cream #fff7df, mint #b8d9c7, lilac #d2c1e4, butter yellow #f9db49, dark charcoal #302b31. Landscape 3:2 composition with the subject centered and fully visible, occupying the central 65% of the canvas, generous clear transparent padding. Genuine transparent alpha backdrop. No text, no letters, no logo, no watermark, no frame, no card, no background color, no photorealism, no gradients, no glossy 3D. Subject: a single sharply folded cream paper airplane pointing diagonally toward the upper right. A large triangular cream top wing, mint teal underside central fold, dark charcoal edge lines, tiny lilac shadow fold, with three short hand-drawn motion dashes behind it. Slight three-quarter isometric paper-fold view, friendly and airy. A short faint charcoal horizontal baseline beneath it. Keep it very simple and readable at a small card size."
+    },
+    {
+      "key": "build",
+      "source": "public/images/retro/process-build-v2.png",
+      "web": "public/images/retro/process-build-v2.webp",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent illustration for a website process card. Style: minimal retro editorial paper-cut illustration, crisp thin dark charcoal hand-inked outlines, simple flat pastel shapes, subtle geometric depth, charming and carefully drawn. Match a pastel design-agency page with pink image panels, yellow page background and cream cards. Palette strictly cream #fff7df, mint #b8d9c7, lilac #d2c1e4, butter yellow #f9db49, dark charcoal #302b31. Landscape 3:2 composition with the subject centered and fully visible, occupying the central 65% of the canvas, generous clear transparent padding. Genuine transparent alpha backdrop. No text, no letters, no logo, no watermark, no frame, no card, no background color, no photorealism, no gradients, no glossy 3D. Subject: one bold upright zigzag lightning bolt, tilted slightly to the right, cut from butter-yellow thick paper with a narrow cream folded right edge giving restrained isometric depth. Dark charcoal ink outlines and four small sparse energetic hand-drawn spark lines around it. A short faint charcoal horizontal baseline behind the lower center. Keep the bolt silhouette dominant, very simple and readable at a small card size."
+    },
+    {
+      "key": "improve",
+      "source": "public/images/retro/process-improve-v2.png",
+      "web": "public/images/retro/process-improve-v2.webp",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent illustration for a website process card. Style: minimal retro editorial paper-cut illustration, crisp thin dark charcoal hand-inked outlines, simple flat pastel shapes, restrained geometric paper-fold depth. Match a pastel design-agency page with pink image panels, yellow page background and cream cards. Palette strictly cream #fff7df, mint #b8d9c7, lilac #d2c1e4, butter yellow #f9db49, dark charcoal #302b31. Landscape 3:2 composition with the subject centered and fully visible, occupying the central 65% of the canvas with generous transparent padding. Genuine transparent alpha backdrop. No text, letters, logo, watermark, frame, background color, photorealism, gradients, or glossy 3D. Absolutely no eyes, pupils, iris, faces, eye symbols, occult symbols, triangles containing eyes, or all-seeing-eye imagery. Subject: a simple small three-column business growth chart, with ascending chunky pastel columns in lilac, mint and butter yellow, resting on a cream paper chart sheet tilted in a subtle three-quarter view. One charcoal upward-trending curved line floats above the three columns, ending in a small arrowhead at the upper right. Two tiny four-point cream sparkles indicate progress. The bars are clear flat paper shapes with narrow folded cream side edges. A simple optimistic icon for continuous improvement and measurable business growth."
+    }
+  ],
+  "stageAssets": {
+    "Discover": "discover",
+    "Design": "design",
+    "Build": "build",
+    "Integrate": "design",
+    "Improve": "improve"
+  }
+}

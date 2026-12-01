@@ -169,7 +169,7 @@ export default function NearRestoPesanan() {
     return (
       <div>
         <h2 style={{ marginBottom: '20px', color: '#1e293b' }}>Peta Meja (Input Pesanan)</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 150px), 1fr))', gap: '16px' }}>
           {tables.map(t => {
             const activeOrder = orders.find(o => o.table === t && o.status !== 'Lunas');
             const isAvailable = !activeOrder;
@@ -220,7 +220,7 @@ export default function NearRestoPesanan() {
     return (
       <div>
         <h2 style={{ marginBottom: '20px', color: '#1e293b' }}>Kitchen Display System (KDS)</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
           {activeOrders.map(order => (
             <div key={order.id} style={{ 
               background: 'white', 
@@ -297,8 +297,8 @@ export default function NearRestoPesanan() {
 
       {/* Modal Pesanan Baru untuk Pelayan */}
       {showOrderModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'white', width: '90%', maxWidth: '800px', borderRadius: '16px', display: 'flex', overflow: 'hidden', height: '80vh' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', width: '90%', maxWidth: '800px', borderRadius: '16px', display: 'flex', overflow: 'hidden', height: '80vh' }}>
             
             {/* Kiri: Daftar Menu */}
             <div style={{ flex: 2, borderRight: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
@@ -306,7 +306,7 @@ export default function NearRestoPesanan() {
                 <h3 style={{ margin: 0 }}>Pilih Menu</h3>
               </div>
               <div style={{ padding: '20px', overflowY: 'auto', flex: 1 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                   {availableMenus.length === 0 ? (
                     <div style={{ gridColumn: 'span 2', color: '#64748b' }}>Belum ada menu yang tersedia.</div>
                   ) : (

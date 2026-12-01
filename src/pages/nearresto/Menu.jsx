@@ -163,7 +163,7 @@ export default function NearRestoMenu() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
         {menus.map(menu => (
           <div key={menu.id} style={{ background: 'white', borderRadius: '12px', overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
             <div style={{ padding: '20px' }}>
@@ -218,8 +218,8 @@ export default function NearRestoMenu() {
 
       {/* Modal CRUD Admin */}
       {showModal && role === 'Admin' && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '24px' }}>
+        <div className="suite-modal-layer" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="suite-modal-panel" style={{ background: 'white', width: '400px', borderRadius: '16px', padding: '24px' }}>
             <h3 style={{ margin: '0 0 20px' }}>{editingId ? 'Edit Menu' : 'Tambah Menu Baru'}</h3>
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: '16px' }}>
