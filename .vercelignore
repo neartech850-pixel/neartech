@@ -1,7 +1,9 @@
 # Upload only the files required to build the application.
 /*
-!/src/
-!/public/
+!/src
+!/src/**
+!/public
+!/public/**
 !/index.html
 !/package.json
 !/package-lock.json
