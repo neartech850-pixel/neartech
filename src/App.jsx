@@ -2,7 +2,7 @@ import React, { useLayoutEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { maskSuitePathInAddressBar } from './lib/suitePathMask';
-import './components/layout/BackHomeButton.css';
+import LandingLogo from './components/LandingLogo';
 import Landing from './pages/Landing';
 import NearschoolLogin from './pages/nearschool/login';
 import MuridLogin from './pages/nearschool/login/MuridLogin';
@@ -91,19 +91,21 @@ function SuitePathMask() {
   return null;
 }
 
-function SuiteBackHomeButton() {
+function SuiteEntryHeader() {
   const { pathname } = useLocation();
   const suitePrefixes = ['/nearschool', '/nearclinic', '/nearresto', '/nearretail'];
   const isSuitePage = suitePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-  const isEntryPage = pathname.includes('/login') || pathname.endsWith('/register') || pathname.endsWith('/verify');
+  const isEntryPage = pathname.includes('/login') || pathname.endsWith('/register') || pathname.endsWith('/verify') || pathname.endsWith('/reset-password');
 
   if (!isSuitePage || !isEntryPage) return null;
 
   return (
-    <Link className="suite-home-return" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
-      <ArrowLeft size={19} aria-hidden="true" />
-      <span>Halaman Awal</span>
-    </Link>
+    <header className="suite-entry-header">
+      <Link className="suite-entry-back" to="/" aria-label="Kembali ke halaman awal" title="Kembali ke halaman awal">
+        <ArrowLeft size={20} aria-hidden="true" />
+      </Link>
+      <LandingLogo variant="dark" />
+    </header>
   );
 }
 
@@ -112,7 +114,7 @@ export default function App() {
     <BrowserRouter>
       <SuitePathMask />
       <SuiteDesign>
-      <SuiteBackHomeButton />
+      <SuiteEntryHeader />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/admin/chat" element={<NearChatAdminRoot />}>

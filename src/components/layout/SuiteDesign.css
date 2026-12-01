@@ -1,5 +1,6 @@
 /* Shared blue and white interface for NearSchool, NearClinic, NearResto and NearRetail. */
 .suite-design {
+  position: relative;
   --suite-ink: #132340;
   --suite-muted: #65758e;
   --suite-line: #dce5f3;
@@ -73,7 +74,6 @@
 .suite-design .suite-topbar-actions > button[title='Keluar']:hover { background: #fff5f5 !important; }
 .suite-design :is(.suite-mobile-toggle, .suite-sidebar-close) { border-radius: 10px; color: #3d5a83; }
 .suite-design .suite-content-area { min-width: 0; padding: 30px 32px 44px; background: var(--suite-canvas); scrollbar-width: thin; scrollbar-color: #d7e2f3 transparent; }
-.suite-design .suite-home-return { top: 24px; right: 28px; left: auto; border: 1px solid var(--suite-border); border-radius: 999px; color: #406593; background: #fff; box-shadow: var(--suite-shadow); font-size: 13px; }
 
 /* Dashboard cards and module headings. */
 .suite-design .dashboard-grid { gap: 20px; }
@@ -98,10 +98,14 @@
 .suite-design .page-header-actions button { min-height: 44px; padding: 11px 17px; border-radius: 11px !important; font-size: 14px !important; font-weight: 600 !important; }
 
 /* Generated 2D profession characters sit below the copy on authentication pages. */
+.suite-design .suite-entry-header { position: absolute; z-index: 2; top: 0; left: 0; display: flex; align-items: center; gap: 20px; width: 44%; min-height: 112px; padding: 28px 48px; }
+.suite-design .suite-entry-back { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid #ffffff30; border-radius: 14px; color: #d5e6ff; background: #ffffff0b; text-decoration: none; transition: background .18s, border-color .18s; }
+.suite-design .suite-entry-back:hover { border-color: #ffffff60; background: #ffffff1a; }
+.suite-design .suite-entry-back:focus-visible { outline: 3px solid #8dc8ff; outline-offset: 4px; }
+.suite-design .suite-entry-header > .nt-ai-logo { flex: 0 1 216px; width: 216px; min-width: 0; }
 .suite-design .auth-container { min-height: 100svh; background: #f7faff; }
 .suite-design .auth-sidebar { position: relative; isolation: isolate; flex: 0 0 44%; min-width: 0; gap: 25px; padding: 133px 48px 36px; border: 0; background: #06132e !important; color: #fff; overflow: hidden; }
 .suite-design .auth-sidebar::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 55% 75%, #17478c66, transparent 65%), linear-gradient(160deg, #06132e, #09234b); pointer-events: none; }
-.suite-design .auth-sidebar::after { content: ''; position: absolute; top: 37px; left: 48px; width: 216px; height: 62px; background: url('/images/brand/neartech-ai-logo-dark-v3.svg') left center / contain no-repeat; pointer-events: none; }
 .suite-design .suite-auth-scene { position: relative; flex-shrink: 0; align-self: center; width: calc(100% + 40px); max-width: 650px; margin: 16px -20px 6px; }
 .suite-design .suite-auth-scene img { display: block; width: 100%; height: auto; max-height: 350px; object-fit: contain; }
 .suite-design .auth-sidebar > div:first-child { position: relative; z-index: 1; }
@@ -176,7 +180,7 @@
   .suite-design .stat-card-icon { flex-basis: 43px; width: 43px; height: 43px; padding: 10px; }
   .suite-design .stat-card-info .stat-value { font-size: 31px; }
   .suite-design .auth-sidebar { padding-inline: 37px; }
-  .suite-design .auth-sidebar::after { left: 37px; }
+  .suite-design .suite-entry-header { padding-inline: 37px; }
 }
 @media (max-width: 1280px) {
   .suite-design .suite-sidebar { width: 244px; }
@@ -197,7 +201,7 @@
   .suite-design .suite-content-area { padding: 24px 21px 34px; }
   .suite-design .dashboard-row { grid-template-columns: minmax(0, 1fr); }
   .suite-design .auth-sidebar { flex-basis: 43%; padding: 128px 28px 32px; }
-  .suite-design .auth-sidebar::after { left: 28px; width: 200px; }
+  .suite-design .suite-entry-header { width: 43%; gap: 16px; padding-inline: 28px; }
   .suite-design .auth-sidebar h1 { font-size: 36px !important; }
   .suite-design .auth-content { padding-inline: 27px; }
   .suite-design .auth-form-wrapper { padding: 30px 27px; }
@@ -221,16 +225,16 @@
   .suite-design .page-header { flex-wrap: wrap; margin-bottom: 23px; padding-bottom: 21px; }
   .suite-design .page-header :is(h1, h2) { font-size: 30px !important; }
   .suite-design .auth-container { flex-direction: column; }
-  .suite-design .auth-sidebar { flex: none; padding: 109px 25px 30px; }
+  .suite-design .suite-entry-header { position: relative; width: 100%; min-height: 88px; gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 16px max(22px, env(safe-area-inset-left)); background: #06132e; }
+  .suite-design .suite-entry-header > .nt-ai-logo { flex-basis: 196px; width: 196px; }
+  .suite-design .auth-sidebar { flex: none; padding: 16px 22px 30px; }
   .suite-design .suite-auth-scene { width: min(100%, 280px); margin: 0 auto; }
   .suite-design .suite-auth-scene img { max-height: 180px; }
-  .suite-design .auth-sidebar::after { top: 23px; left: 77px; width: 183px; height: 52px; }
   .suite-design .auth-sidebar h1 { max-width: 620px; font-size: 35px !important; }
   .suite-design .auth-sidebar p { max-width: 580px; font-size: 16px !important; }
   .suite-design .auth-sidebar > div:first-child > div:first-child { margin-bottom: 21px !important; }
   .suite-design .auth-content { padding: 29px 20px 38px; }
   .suite-design .auth-form-wrapper { max-width: 540px; padding: 30px; border-radius: 18px; }
-  .suite-design .suite-home-return { top: max(24px, env(safe-area-inset-top)); left: 20px; right: auto; width: 44px; height: 44px; color: #d4e7ff; background: #ffffff10; border-color: #ffffff30; box-shadow: none; }
 }
 @media (max-width: 560px) {
   .suite-design[data-theme='light'] .dashboard-grid { grid-template-columns: minmax(0, 1fr) !important; }
@@ -254,7 +258,7 @@
 }
 @media print {
   .suite-design { color-scheme: light; background: #fff; }
-  .suite-design :is(.suite-sidebar, .suite-topbar, .suite-home-return) { display: none; }
+  .suite-design :is(.suite-sidebar, .suite-topbar, .suite-entry-header) { display: none; }
   .suite-design :is(.stat-card, .dashboard-card, .auth-form-wrapper) { box-shadow: none; }
   .suite-design .suite-content-area { padding: 0; }
 }
